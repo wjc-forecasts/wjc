@@ -99,6 +99,8 @@ table.st,table.ch{width:100%;border-collapse:collapse;font-variant-numeric:tabul
 .gw td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}.gw td:first-child{text-align:left}.gw td small{color:var(--mut);font-size:13px;margin-left:8px;display:inline-block;min-width:3em}
 .gw .o{display:inline-block;min-width:3.2em;padding:3px 8px;border-radius:8px;background:light-dark(#e9eefc,#1d2440);color:var(--acc);font-size:21px;font-weight:600;text-align:center}.gw .o.none{background:none;color:var(--mut)}
 .gw.stale{opacity:.55}
+.ts{max-width:560px}.ts th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:6px}.ts th:first-child{text-align:left}.ts td.gs{font-size:17px}.ts td small{display:block;margin:3px 0 0}
+.slist{display:flex;flex-wrap:wrap;gap:8px;max-height:60vh;overflow:auto}.slist .pill{font-size:15px}.slist .other{opacity:.8}
 .ch th:nth-child(3),.ch td:nth-child(3){background:light-dark(#f5f7fd,#171a26)}
 .ch td:first-child small{font-size:12px}
 .ch.stale{opacity:.55;transition:opacity .2s}
@@ -163,6 +165,9 @@ footer{color:var(--mut);font-size:14px}
   <div id="chances" class="scroll"></div>
   <h3 id="gwTitle" class="gwt"></h3>
   <div id="gwin" class="gwg"></div>
+  <h3 id="tsTitle" class="gwt"></h3>
+  <p id="tsNote" class="mut note"></p>
+  <div id="tsBox"></div>
 </div></section>
 
 <section class="band soft"><div class="in">
@@ -189,6 +194,11 @@ footer{color:var(--mut);font-size:14px}
   </fieldset>
   <p id="ferr"></p>
   <menu><button type="button" class="pill" id="fcancel"></button><button type="submit" class="pill solid" id="fok"></button></menu>
+</form></dialog>
+<dialog id="sdlg"><form method="dialog">
+  <h3 id="sdlgT"></h3>
+  <div id="slist" class="slist"></div>
+  <menu><button type="submit" class="pill">Cancel</button></menu>
 </form></dialog>
 <dialog id="ldlg"><form id="lform" class="lf">
   <h3>Sign in to edit</h3>

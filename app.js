@@ -30,6 +30,9 @@ const TXT = {
     standings: 'Standings', standNote: 'IIHF rules: points 3-2-1-0; ties by head-to-head points, goal difference and goals, then results against the best team outside the tie, then seeding.',
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
     gwTitle: 'Group winner', group: 'Group',
+    tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
+    tsNote: 'Each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
+    whoScored: 'Who scored?', otherScorer: 'Other / not sure',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
@@ -62,6 +65,7 @@ const pref = {
 };
 const t = (k) => TXT.en[k] ?? k;
 
+let PLAYERS = null, PNAME = {};
 let M, E, EO = null, EB = null, MB = null, LOG = {}, CLOCK = {}, NUDGE = {}, nudgeKey = '{}', GS = {}, IDS = [], EV = null, SIM = null, simSeq = 0, simTimer = null;
 let store = null, user = null, connected = true, worker = null;
 const gameById = {};
@@ -160,9 +164,18 @@ function runSim() {
   const id = ++simSeq;
   SIM = SIM ? { ...SIM, stale: true } : null;
   renderChances();
-  if (worker) worker.postMessage({ type: 'run', id, view: pref.view, gs: GS, clock: CLOCK, n: N_SIM });
-  else setTimeout(() => { if (id === simSeq) { SIM = E.simulate(EV, N_SIM); renderChances(); renderGamesIfTbd(); } }, 0);
+  const players = playersArg();
+  if (worker) worker.postMessage({ type: 'run', id, view: pref.view, gs: GS, clock: CLOCK, n: N_SIM, players });
+  else setTimeout(() => { if (id === simSeq) { SIM = E.simulate(EV, N_SIM, 2027, players); renderChances(); renderGamesIfTbd(); } }, 0);
 }
+
+// goals per player from the entered goals that name a scorer
+function scoredByPlayer() {
+  const out = {};
+  for (const g of Object.values(GS)) for (const x of g.goals || []) if (x.p) out[x.p] = (out[x.p] || 0) + 1;
+  return out;
+}
+function playersArg() { return PLAYERS ? { list: PLAYERS.players.map(({ id, team, share }) => ({ id, team, share })), scored: scoredByPlayer() } : null; }
 
 function days() { return [...new Set(M.games.map((g) => g.date))].sort(); }
 function defaultDay() {
@@ -245,12 +258,15 @@ function lineCtl(g, k, label) {
 function scoreRows(r) {
   const L = linesFor(r), mk = r.mk;
   const ph1 = E.pOver(mk.margin, -L.h), po = E.pOver(mk.total, L.t);
-  const cell = (p, lab) => `<td><b class="o">${price(p)}</b><small>${lab} · ${pct(p)}</small></td>`;
-  return `<tr><th>${t('hcap')}</th>${cell(ph1, `${r.t1} ${fmtH(L.h)}`)}${lineCtl(r.g.id, 'h', fmtH(L.h))}${cell(1 - ph1, `${r.t2} ${fmtH(-L.h)}`)}</tr>
-    <tr><th>${t('total')}</th>${cell(po, `${t('over')} ${L.t}`)}${lineCtl(r.g.id, 't', L.t)}${cell(1 - po, `${t('under')} ${L.t}`)}</tr>`;
+  const cell = (p, q, lab) => `<td><b class="o">${priceQ(q)}</b><small>${lab} · ${pct(p)}</small></td>`;
+  const qh = mq([ph1, 1 - ph1]), qt = mq([po, 1 - po]);
+  return `<tr><th>${t('hcap')}</th>${cell(ph1, qh[0], `${r.t1} ${fmtH(L.h)}`)}${lineCtl(r.g.id, 'h', fmtH(L.h))}${cell(1 - ph1, qh[1], `${r.t2} ${fmtH(-L.h)}`)}</tr>
+    <tr><th>${t('total')}</th>${cell(po, qt[0], `${t('over')} ${L.t}`)}${lineCtl(r.g.id, 't', L.t)}${cell(1 - po, qt[1], `${t('under')} ${L.t}`)}</tr>`;
 }
 
-function oddsCell(p) { return `<td><b class="o">${price(p)}</b><small>${pct(p)}</small></td>`; }
+// match markets: the margin is spread over the outcomes by the power method, as for the chances
+const mq = (ps) => powerMargin(ps, pref.margin / 100);
+function oddsCell(p, q) { return `<td><b class="o">${priceQ(q)}</b><small>${pct(p)}</small></td>`; }
 
 function gameCard(r) {
   const g = r.g, ed = store && store.canEdit();
@@ -282,15 +298,16 @@ function gameCard(r) {
     const showReg = !(r.status === 'live' && r.live.ot);
     body = `<div class="split" aria-hidden="true"><i style="width:${(P.win1 * 100).toFixed(1)}%"></i></div>
       <table class="mk"><thead><tr><th></th><th>${r.t1}</th><th>${showReg ? t('draw') : ''}</th><th>${r.t2}</th></tr></thead><tbody>
-      <tr><th>${t('win')}</th>${oddsCell(P.win1)}<td></td>${oddsCell(1 - P.win1)}</tr>
-      ${showReg ? `<tr><th>${t('reg')}</th>${oddsCell(P.rw1)}${oddsCell(P.tie)}${oddsCell(P.rw2)}</tr>` : ''}
+      ${(() => { const w = mq([P.win1, 1 - P.win1]), x = mq([P.rw1, P.tie, P.rw2]);
+        return `<tr><th>${t('win')}</th>${oddsCell(P.win1, w[0])}<td></td>${oddsCell(1 - P.win1, w[1])}</tr>
+      ${showReg ? `<tr><th>${t('reg')}</th>${oddsCell(P.rw1, x[0])}${oddsCell(P.tie, x[1])}${oddsCell(P.rw2, x[2])}</tr>` : ''}`; })()}
       ${scoreRows(r)}
       </tbody></table>
       ${r.status === 'live' ? `<p class="pre">${t('before')}: ${r.t1} ${pct(r.pre.win1)} · ${r.t2} ${pct(1 - r.pre.win1)}</p>` : ''}`;
   }
   let goals = '';
   if (r.status === 'live' && r.goals.length) {
-    goals = `<ol class="goals">${[...r.goals].sort((a, b) => a.min - b.min).map((x) => `<li>${x.min}′ ${x.t === 1 ? r.t1 : r.t2}${ed ? ` <button class="x" data-act="ungoal" data-g="${g.id}" data-goal="${x.id}" aria-label="remove">×</button>` : ''}</li>`).join('')}</ol>`;
+    goals = `<ol class="goals">${[...r.goals].sort((a, b) => a.min - b.min).map((x) => `<li>${x.min}′ ${x.t === 1 ? r.t1 : r.t2}${x.p && PNAME[x.p] ? ` ${esc(PNAME[x.p].name)}` : ''}${ed ? ` <button class="x" data-act="ungoal" data-g="${g.id}" data-goal="${x.id}" aria-label="remove">×</button>` : ''}</li>`).join('')}</ol>`;
   }
   let ctl = '';
   if (ed) {
@@ -348,6 +365,31 @@ function nudgeCtl(k) {
   return `<div class="nd"><button data-act="nudge" data-k="${k}" data-d="-0.05" aria-label="${t('nudgeDown')}">−</button><button data-act="nudge" data-k="${k}" data-d="0.05" aria-label="${t('nudgeUp')}">+</button>${tag}${v ? `<button class="link" data-act="nudge" data-k="${k}" data-d="0">${t('nudgeReset')}</button>` : ''}</div>`;
 }
 
+function goalClick(g, side) {
+  const row = EV.rows.find((r) => r.g.id === g), tm = side === 1 ? row.t1 : row.t2;
+  const list = PLAYERS ? PLAYERS.players.filter((q) => q.team === tm) : [];
+  if (!list.length) { act(() => store.add({ a: 'goal', g, t: side, min: CLOCK[g] ?? 0 })); return; }
+  const d = $('#sdlg');
+  d.dataset.g = g; d.dataset.t = side;
+  $('#sdlgT').innerHTML = `${flag(tm)} ${t('whoScored')} · ${esc(team(tm))} ${CLOCK[g] ?? 0}′`;
+  $('#slist').innerHTML = [...list].sort((x, y) => x.name.localeCompare(y.name)).map((q) => `<button type="button" class="pill" data-act="scorer" data-p="${q.id}">${esc(q.name)}</button>`).join('')
+    + `<button type="button" class="pill other" data-act="scorer" data-p="">${t('otherScorer')}</button>`;
+  d.showModal();
+}
+
+function renderScorers(C) {
+  const box = $('#tsBox');
+  if (!PLAYERS || !SIM || !SIM.topScorer) { box.innerHTML = ''; $('#tsTitle').textContent = ''; $('#tsNote').textContent = ''; return; }
+  $('#tsTitle').textContent = t('tsTitle');
+  $('#tsNote').textContent = t('tsNote');
+  const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
+  const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 40);
+  box.innerHTML = `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
+    return `<tr><td><div class="tn">${flag(pl.team)}<div><b>${esc(pl.name)}</b><small>${pl.team}</small></div></div></td><td class="gs">${sc[r.id] || 0}</td>
+      <td>${r.p >= 0.001 && r.p < 1 ? `<b class="o">${priceQ(r.q)}</b>` : '<b class="o none">—</b>'}<small>${pct(r.p)}</small></td></tr>`; }).join('')}</tbody></table>`;
+}
+
 function renderChances() {
   $('#chTitle').textContent = t('chances');
   $('#chNote').textContent = t('chNote').replace('{n}', N_SIM.toLocaleString(pref.lang)) + (pref.view === 'book' ? ` ${t('chNoteBook')}` : '');
@@ -374,6 +416,7 @@ function renderChances() {
     return `<table class="gw ${SIM.stale ? 'stale' : ''}"><caption>${t('group')} ${g}</caption><tbody>${ks.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b></div></div></td>
       <td>${C[k].first > 0 && C[k].first < 1 ? `<b class="o">${priceQ(Q[k].first)}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k].first)}</small></td></tr>`).join('')}</tbody></table>`;
   }).join('');
+  renderScorers(C);
 }
 
 function label(id) {
@@ -384,7 +427,7 @@ function label(id) {
   const m = `${A}–${B}`;
   switch (e.a) {
     case 'live': return `${t('hLive')}: ${m}`;
-    case 'goal': return `${t('hGoal')} ${e.t === 1 ? A : B}, ${e.min}′ · ${m}`;
+    case 'goal': return `${t('hGoal')} ${e.t === 1 ? A : B}${e.p && PNAME[e.p] ? ` (${PNAME[e.p].name})` : ''}, ${e.min}′ · ${m}`;
     case 'ungoal': return `${t('hUngoal')} · ${m}`;
     case 'final': return `${t('hFinal')}: ${A} ${e.g1}:${e.g2} ${B}${e.dec !== 'REG' ? ` ${t(e.dec === 'OT' ? 'ot' : 'so')}` : ''}`;
     case 'reopen': return `${t('hReopen')}: ${m}`;
@@ -474,7 +517,8 @@ document.addEventListener('click', (ev) => {
     case 'signin': $('#lerr').textContent = ''; $('#ldlg').showModal(); break;
     case 'signout': act(() => store.signOut()); break;
     case 'live': act(() => store.add({ a: 'live', g })); break;
-    case 'goal': act(() => store.add({ a: 'goal', g, t: +b.dataset.t, min: CLOCK[g] ?? 0 })); break;
+    case 'goal': goalClick(g, +b.dataset.t); break;
+    case 'scorer': { const d = $('#sdlg'); const p = b.dataset.p; d.close(); act(() => store.add({ a: 'goal', g: d.dataset.g, t: +d.dataset.t, min: CLOCK[d.dataset.g] ?? 0, ...(p ? { p } : {}) })); break; }
     case 'ungoal': act(() => store.add({ a: 'ungoal', g, goal: b.dataset.goal })); break;
     case 'min': setMinute(g, (CLOCK[g] ?? 0) + +b.dataset.d); break;
     case 'minto': setMinute(g, +b.dataset.v); break;
@@ -525,6 +569,10 @@ async function main() {
     const b = await fetch('data/book.json', { cache: 'no-cache' });
     if (b.ok) { const bj = await b.json(); MB = { ...M, teams: Object.fromEntries(Object.entries(M.teams).map(([k, v]) => [k, { ...v, ...bj.teams[k] }])) }; EB = makeEngine(MB); }
   } catch { EB = null; }
+  try {
+    const pr = await fetch('data/players.json', { cache: 'no-cache' });
+    if (pr.ok) { PLAYERS = await pr.json(); for (const q of PLAYERS.players) PNAME[q.id] = q; }
+  } catch { PLAYERS = null; }
   if (!EB) pref.view = 'ours';
   E = pref.view === 'book' ? EB : EO;
   for (const g of M.games) gameById[g.id] = g;

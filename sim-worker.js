@@ -8,6 +8,6 @@ onmessage = (e) => {
   const E = d.view === 'book' && EB ? EB : EO;
   if (d.type === 'run' && E) {
     const ev = E.evaluate(d.gs, d.clock);
-    postMessage({ id: d.id, ...E.simulate(ev, d.n) });
+    postMessage({ id: d.id, ...E.simulate(ev, d.n, 2027, d.players || null) });
   }
 };

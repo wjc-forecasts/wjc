@@ -273,7 +273,11 @@ export function makeEngine(M) {
     };
   }
 
-  function simulate(ev, n = 20000, seedValue = 2027) {
+  // players (optional): {list: [{id, team, share}], scored: {id: goals}, field: F} -> also returns topScorer
+  // {id: chance, _field: chance of an unlisted player}, dead heat shared. The rest of each team's share goes to F
+  // equal unlisted players (default 8), who also compete. New goals of a team in a run are given to its players by their shares (the rest to others);
+  // the extra goal of a game won after regulation is a real goal with chance P_OT_GOAL, else a shootout.
+  function simulate(ev, n = 20000, seedValue = 2027, players = null) {
     const rng = mulberry32(seedValue);
     const normal = () => { let u = 0; while (u === 0) u = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rng()); };
     const pois = (lam) => { const L = Math.exp(-lam); let k = 0, p = 1; do { k++; p *= rng(); } while (p > L); return k - 1; };
@@ -283,6 +287,18 @@ export function makeEngine(M) {
     const C = Object.fromEntries(teams.map((t) => [t, Object.fromEntries(keys.map((k) => [k, 0]))]));
     const pairs = {};
     const s = {};
+    const P_OT_GOAL = 0.6;
+    const newG = {};
+    const PL = players && players.list && players.list.length ? players.list : null;
+    const byTeam = {}, topS = {};
+    if (PL) for (const q of PL) { (byTeam[q.team] ||= []).push(q); topS[q.id] = 0; }
+    const FIELD = PL ? (players.field ?? 8) : 0;
+    if (PL) topS._field = 0;
+    const credit = (t1, t2, r, b1, b2) => {      // goals scored in this run on top of the b1:b2 already entered
+      let x = r.g1, y = r.g2;
+      if (r.dec !== 'REG') { if (x > y) x -= 1; else y -= 1; if (rng() < P_OT_GOAL) { if (r.g1 > r.g2) x += 1; else y += 1; } }
+      newG[t1] += Math.max(0, x - b1); newG[t2] += Math.max(0, y - b2);
+    };
 
     function scoreGiven(l1, l2, want) {          // want: 1 team1 wins, 2 team2 wins, 0 level
       for (let i = 0; i < 400; i++) {
@@ -319,14 +335,34 @@ export function makeEngine(M) {
       const row = byId[g.id];
       if (row && row.t1 === t1 && row.t2 === t2) {
         if (row.status === 'final') return { g1: row.g1, g2: row.g2, dec: row.dec };
-        if (row.status === 'live') return rest(row);
+        if (row.status === 'live') { const r = rest(row); if (PL) credit(t1, t2, r, row.s1, row.s2); return r; }
       }
-      return fresh(t1, t2);
+      const r = fresh(t1, t2);
+      if (PL) credit(t1, t2, r, 0, 0);
+      return r;
     };
 
     for (let it = 0; it < n; it++) {
-      for (const t of teams) s[t] = ev.ratings[t].m + Math.sqrt(ev.ratings[t].P) * normal();
+      for (const t of teams) { s[t] = ev.ratings[t].m + Math.sqrt(ev.ratings[t].P) * normal(); newG[t] = 0; }
       const o = tournament(resultOf);
+      if (PL) {
+        const goals = {};
+        for (const q of PL) goals[q.id] = (players.scored && players.scored[q.id]) || 0;
+        let best = -1, lead = [];
+        const see = (id, v) => { if (v > best) { best = v; lead = [id]; } else if (v === best) lead.push(id); };
+        for (const t of teams) {
+          const list = byTeam[t] || [], rest = Math.max(0, 1 - list.reduce((a, q) => a + q.share, 0));
+          const fg = new Array(FIELD).fill(0);
+          for (let k = 0; k < (newG[t] || 0); k++) {
+            let u = rng(), hit = false;
+            for (const q of list) { if (u < q.share) { goals[q.id]++; hit = true; break; } u -= q.share; }
+            if (!hit && FIELD && rest > 0) fg[Math.min(FIELD - 1, Math.floor((u / rest) * FIELD))]++;
+          }
+          for (const v of fg) see('_field', v);
+        }
+        for (const q of PL) see(q.id, goals[q.id]);
+        for (const id of lead) topS[id] += 1 / lead.length;
+      }
       C[o.orders.A[0].team].first++; C[o.orders.B[0].team].first++;
       for (const g of ko) {
         const [a, b] = o.teams[g.id];
@@ -350,7 +386,8 @@ export function makeEngine(M) {
       (top[id] ||= []).push([pr, c / n]);
     }
     for (const id of Object.keys(top)) top[id].sort((x, y) => y[1] - x[1]);
-    return { chances: C, pairs: top, n };
+    if (PL) for (const id of Object.keys(topS)) topS[id] /= n;
+    return { chances: C, pairs: top, n, topScorer: PL ? topS : null };
   }
 
   return { games, prelim, ko, GROUPS, seed, outcome, pregame, kalman, live, liveRaw, scoreMarkets, pOver, rates, rankGroup, tally,
@@ -371,7 +408,7 @@ export function foldLog(log) {
       case 'live': if (g.status === 'scheduled') g.status = 'live'; break;
       case 'goal':
         if (g.status === 'final') break;
-        g.goals = [...g.goals, { id, t: e.t, min: e.min }];
+        g.goals = [...g.goals, { id, t: e.t, min: e.min, ...(e.p ? { p: e.p } : {}) }];
         g.status = 'live';
         break;
       case 'ungoal': g.goals = g.goals.filter((x) => x.id !== e.goal); break;
