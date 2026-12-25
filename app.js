@@ -29,6 +29,7 @@ const TXT = {
     minute: 'Minute', ot: 'OT', so: 'SO', otWon: 'overtime', regWon: 'regulation',
     standings: 'Standings', standNote: 'IIHF rules: points 3-2-1-0; ties by head-to-head points, goal difference and goals, then results against the best team outside the tie, then seeding.',
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
+    gwTitle: 'Group winner', group: 'Group',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
@@ -365,6 +366,14 @@ function renderChances() {
       <td>${pref.view === 'book' ? nudgeCtl(k) : ''}${signed(EV.ratings[k].m)}<small>± ${Math.sqrt(EV.ratings[k].P).toFixed(2)}</small></td>
       ${cols.map((c) => `<td class="${C[k][c] === 1 ? 'sure' : ''}">${C[k][c] >= 0.001 && C[k][c] < 1 ? `<b class="o">${priceQ(Q[k][c])}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k][c])}</small></td>`).join('')}</tr>`).join('')}
     </tbody></table>`;
+  // Group winner market: same numbers as the 'first in group' column, one list per group, margin spread per group
+  $('#gwTitle').textContent = t('gwTitle');
+  const groups = [...new Set(Object.values(M.teams).map((x) => x.group))].sort();
+  $('#gwin').innerHTML = groups.map((g) => {
+    const ks = Object.keys(C).filter((k) => M.teams[k].group === g).sort((a, b) => C[b].first - C[a].first || M.teams[a].seed - M.teams[b].seed);
+    return `<table class="gw ${SIM.stale ? 'stale' : ''}"><caption>${t('group')} ${g}</caption><tbody>${ks.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b></div></div></td>
+      <td>${C[k].first > 0 && C[k].first < 1 ? `<b class="o">${priceQ(Q[k].first)}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k].first)}</small></td></tr>`).join('')}</tbody></table>`;
+  }).join('');
 }
 
 function label(id) {
