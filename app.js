@@ -32,9 +32,10 @@ const TXT = {
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
     gwTitle: 'Group winner', group: 'Group',
     tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
-    tsNote: 'Each listed player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); other squad players share the rest by club scoring; goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
+    tsNoteBook: 'Book\u2019s thoughts: each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices, for the whole tournament and for each team where given (margins removed); unlisted players share the rest by club scoring. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from this view. Dead heat shared. Margin as for tournament chances.',
+    tsNoteOurs: 'Our model: each player\u2019s share of his team\u2019s goals comes only from his club scoring this season and the strength of his league; no bookmaker prices. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from our model. Dead heat shared. Margin as for tournament chances.',
     ttTitle: 'Top goalscorer by team', fwdShort: 'forward', defShort: 'defence',
-    u18Tip: 'Under 18: born 2009 or later', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
+    u18Tip: 'Aged under 18 on 25 December 2026', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
     whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
@@ -62,7 +63,7 @@ const pref = {
   margin: Math.min(30, Math.max(0, +(localStorage.getItem('wjc.margin.v2') ?? 7))),
   marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut.v2') ?? 20))),
   withLive: localStorage.getItem('wjc.withLive') !== '0',
-  view: localStorage.getItem('wjc.view') === 'book' ? 'book' : 'ours',
+  view: localStorage.getItem('wjc.view.v2') === 'ours' ? 'ours' : 'book',          // Book's thoughts by default
   tsTeam: localStorage.getItem('wjc.tsTeam') || null,
   lines: (() => { try { return JSON.parse(localStorage.getItem('wjc.lines')) || {}; } catch { return {}; } })(),
   day: null,
@@ -78,9 +79,9 @@ const team = (c) => (c ? M.teams[c].en : '');
 const pct = (p) => (p == null ? '—' : p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 const price = (p) => formatOdds(priceDecimal(p, pref.margin / 100), pref.odds);
 const priceQ = (q) => formatOdds(q > 0 && q < 1 ? 1 / q : null, pref.odds);
-// U18 badge: born 2009 or later (still eligible for the U18 Worlds in 2027)
-const U18_BORN = 2009;
-const u18 = (pl) => (pl && pl.born >= U18_BORN ? ` <span class="u18" title="${t('u18Tip')}">U18</span>` : '');
+// U18 badge: aged under 18 on 25 December 2026 (age on the squad page, not the birth year)
+const isU18 = (pl) => !!(pl && pl.u18 && !(pl.turns18 && new Date().toLocaleDateString('sv') >= pl.turns18));
+const u18 = (pl) => (isU18(pl) ? ` <span class="u18" title="${t('u18Tip')}">U18</span>` : '');
 // implied probabilities for every outright cell, power method per column over the whole field (per group for
 // 'first'); each column carries the same total overround: implied probabilities add up to fair total + margin
 function impliedOut(C, cols) {
@@ -182,7 +183,8 @@ function scoredByPlayer() {
   for (const g of Object.values(GS)) for (const x of g.goals || []) if (x.p) out[x.p] = (out[x.p] || 0) + 1;
   return out;
 }
-function playersArg() { return PLAYERS ? { list: PLAYERS.players.map(({ id, team, share }) => ({ id, team, share })), scored: scoredByPlayer(), fullTeams: PLAYERS.fullTeams || [] } : null; }
+// two separate share sets: 'share' (fitted to bookmaker prices) for Book's thoughts, 'own' (club scoring only) for Our model
+function playersArg() { return PLAYERS ? { list: PLAYERS.players.map(({ id, team, share, own }) => ({ id, team, share: pref.view === 'book' ? share : own ?? share })), scored: scoredByPlayer(), fullTeams: PLAYERS.fullTeams || [] } : null; }
 
 function days() { return [...new Set(M.games.map((g) => g.date))].sort(); }
 function defaultDay() {
@@ -393,7 +395,7 @@ function renderScorers(C) {
   xb.hidden = xt.hidden = !(PLAYERS && SIM && SIM.topScorer);
   if (!PLAYERS || !SIM || !SIM.topScorer) { box.innerHTML = ''; $('#tsTitle').textContent = ''; $('#tsNote').textContent = ''; return; }
   $('#tsTitle').textContent = t('tsTitle');
-  $('#tsNote').textContent = t('tsNote');
+  $('#tsNote').textContent = t(pref.view === 'book' ? 'tsNoteBook' : 'tsNoteOurs');
   const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
   const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 60);
@@ -448,7 +450,7 @@ function xlGroupWinner() {
   return { name: 'Group winner', freeze: top.length + 1, cols: [7, 16, 6, 9, 8, 8],
     rows: [...top, H('Group', 'Team', 'Code', 'Win %', 'Fair', 'Odds'), ...ks.map((k) => [M.teams[k].group, team(k), k, xlP(C[k].first), ...xlO(C[k].first, Q[k].first)])] };
 }
-const plCols = (pl, sc) => [pl.name, pl.team, pl.pos === 'D' ? 'D' : 'F', pl.born ?? null, pl.born >= U18_BORN ? 'U18' : null, sc[pl.id] || 0];
+const plCols = (pl, sc) => [pl.name, pl.team, pl.pos === 'D' ? 'D' : 'F', pl.born ?? null, isU18(pl) ? 'U18' : null, sc[pl.id] || 0];
 function xlTopScorer() {
   const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
   const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
@@ -601,7 +603,7 @@ document.addEventListener('click', (ev) => {
   if (!b || b.tagName === 'INPUT') return;
   const a = b.dataset.act, g = b.dataset.g;
   switch (a) {
-    case 'view': if (EB) { pref.view = b.dataset.v; localStorage.setItem('wjc.view', pref.view); E = pref.view === 'book' ? EB : EO; SIM = null; onData(); } break;
+    case 'view': if (EB) { pref.view = b.dataset.v; localStorage.setItem('wjc.view.v2', pref.view); E = pref.view === 'book' ? EB : EO; SIM = null; onData(); } break;
     case 'odds': pref.odds = b.dataset.v; localStorage.setItem('wjc.odds', pref.odds); renderAll(); break;
     case 'day': pref.day = b.dataset.v; renderDays(); renderGames(); break;
     case 'signin': $('#lerr').textContent = ''; $('#ldlg').showModal(); break;

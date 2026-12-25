@@ -13,7 +13,7 @@
   "CAN",
   "NOR"
  ],
- "note": "Book players: shares fitted to one bookmaker’s top-scorer prices (margin removed). Other squad players: rest of the team’s goals by club scoring.",
+ "note": "share: Book’s thoughts view, fitted to one bookmaker’s tournament and team top-scorer prices (margins removed). own: Our model view, club scoring and league strength only, no bookmaker prices.",
  "players": [
   {
    "id": "CAN-cole-reschny",
@@ -21,8 +21,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1105
+   "teamList": true,
+   "share": 0.0884,
+   "own": 0.0728
   },
   {
    "id": "CZE-adam-novotny",
@@ -30,8 +33,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1484
+   "teamList": true,
+   "share": 0.1103,
+   "own": 0.0825
   },
   {
    "id": "CAN-dima-zhilkin",
@@ -39,8 +45,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1041
+   "teamList": true,
+   "share": 0.0803,
+   "own": 0.0556
   },
   {
    "id": "CZE-adam-benak",
@@ -48,8 +57,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1372
+   "teamList": true,
+   "share": 0.1058,
+   "own": 0.0759
   },
   {
    "id": "CAN-brady-martin",
@@ -57,8 +69,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.098
+   "teamList": true,
+   "share": 0.0752,
+   "own": 0.0728
   },
   {
    "id": "CAN-braeden-cootes",
@@ -66,8 +81,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.0971
+   "teamList": true,
+   "share": 0.0734,
+   "own": 0.0676
   },
   {
    "id": "CZE-vojtech-cihar",
@@ -75,8 +93,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1375
+   "teamList": true,
+   "share": 0.0917,
+   "own": 0.0262
   },
   {
    "id": "CAN-caleb-desnoyers",
@@ -84,8 +105,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.0945
+   "teamList": true,
+   "share": 0.0629,
+   "own": 0.0393
   },
   {
    "id": "USA-ethan-wyttenbach",
@@ -93,8 +117,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1235
+   "teamList": true,
+   "share": 0.0964,
+   "own": 0.0822
   },
   {
    "id": "USA-wyatt-cullen",
@@ -102,8 +129,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1224
+   "teamList": true,
+   "share": 0.0973,
+   "own": 0.0936
   },
   {
    "id": "SWE-eddie-genborg",
@@ -111,8 +141,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1206
+   "teamList": true,
+   "share": 0.0958,
+   "own": 0.1012
   },
   {
    "id": "CAN-mathis-preston",
@@ -120,8 +153,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.0882
+   "teamList": true,
+   "share": 0.0652,
+   "own": 0.0969
   },
   {
    "id": "USA-mikey-berchild",
@@ -129,8 +165,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1195
+   "teamList": true,
+   "share": 0.0845,
+   "own": 0.0562
   },
   {
    "id": "CZE-tomas-poletin",
@@ -138,8 +177,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1268
+   "teamList": true,
+   "share": 0.0838,
+   "own": 0.0628
   },
   {
    "id": "CZE-vaclav-nestrasil",
@@ -147,8 +189,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1247
+   "teamList": true,
+   "share": 0.099,
+   "own": 0.0639
   },
   {
    "id": "SWE-eric-nilson",
@@ -156,8 +201,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1173
+   "teamList": true,
+   "share": 0.0899,
+   "own": 0.0751
   },
   {
    "id": "USA-cullen-potter",
@@ -165,8 +213,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1085
+   "teamList": true,
+   "share": 0.0744,
+   "own": 0.0469
   },
   {
    "id": "FIN-matias-vanhanen",
@@ -174,8 +225,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1411
+   "teamList": true,
+   "share": 0.101,
+   "own": 0.0822
   },
   {
    "id": "FIN-oliver-suvanto",
@@ -183,8 +237,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1456
+   "teamList": true,
+   "share": 0.1048,
+   "own": 0.0489
   },
   {
    "id": "USA-sammy-nelson",
@@ -192,8 +249,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1094
+   "teamList": true,
+   "share": 0.0733,
+   "own": 0.0581
   },
   {
    "id": "USA-carter-sanderson",
@@ -201,8 +261,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.105
+   "teamList": true,
+   "share": 0.0714,
+   "own": 0.1049
   },
   {
    "id": "FIN-max-westergard",
@@ -210,8 +273,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1413
+   "teamList": true,
+   "share": 0.0993,
+   "own": 0.0806
   },
   {
    "id": "SVK-adam-nemec",
@@ -219,8 +285,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1702
+   "teamList": true,
+   "share": 0.1157,
+   "own": 0.0862
   },
   {
    "id": "FIN-jeremi-virtanen",
@@ -228,8 +297,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1344
+   "teamList": true,
+   "share": 0.0896,
+   "own": 0.0876
   },
   {
    "id": "SVK-tomas-chrenko",
@@ -237,8 +309,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1722
+   "teamList": true,
+   "share": 0.1323,
+   "own": 0.0518
   },
   {
    "id": "SWE-gustav-hillstrom",
@@ -246,8 +321,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1003
+   "teamList": true,
+   "share": 0.0634,
+   "own": 0.0682
   },
   {
    "id": "SWE-theo-stockselius",
@@ -255,8 +333,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.0996
+   "teamList": true,
+   "share": 0.0708,
+   "own": 0.0514
   },
   {
    "id": "SWE-viktor-klingsell",
@@ -264,8 +345,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.0981
+   "teamList": true,
+   "share": 0.0774,
+   "own": 0.0879
   },
   {
    "id": "SUI-lars-steiner",
@@ -273,8 +357,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1714
+   "teamList": false,
+   "share": 0.1212,
+   "own": 0.081
   },
   {
    "id": "NOR-tinus-luc-koblar",
@@ -282,8 +369,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.2821
+   "teamList": true,
+   "share": 0.2176,
+   "own": 0.0546
   },
   {
    "id": "SWE-alexander-command",
@@ -291,8 +381,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.0883
+   "teamList": true,
+   "share": 0.0573,
+   "own": 0.0568
   },
   {
    "id": "GER-david-lewandowski",
@@ -300,8 +393,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.2619
+   "teamList": false,
+   "share": 0.1782,
+   "own": 0.058
   },
   {
    "id": "FIN-jesse-parssinen",
@@ -309,8 +405,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1134
+   "teamList": true,
+   "share": 0.0743,
+   "own": 0.0564
   },
   {
    "id": "SWE-loke-krantz",
@@ -318,8 +417,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.089
+   "teamList": true,
+   "share": 0.0538,
+   "own": 0.0625
   },
   {
    "id": "FIN-rasmus-kamarainen",
@@ -327,8 +429,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.1159
+   "teamList": true,
+   "share": 0.075,
+   "own": 0.0467
   },
   {
    "id": "SWE-sascha-boumedienne",
@@ -336,8 +441,11 @@
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.0894
+   "teamList": true,
+   "share": 0.0589,
+   "own": 0.039
   },
   {
    "id": "GER-timo-kose",
@@ -345,8 +453,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.2571
+   "teamList": false,
+   "share": 0.1809,
+   "own": 0.0719
   },
   {
    "id": "NOR-mikkel-eriksen",
@@ -354,8 +465,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": true,
-   "share": 0.2554
+   "teamList": true,
+   "share": 0.1734,
+   "own": 0.1062
   },
   {
    "id": "NOR-niklas-aaram-olsen",
@@ -363,8 +477,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.2467
+   "teamList": true,
+   "share": 0.1741,
+   "own": 0.0673
   },
   {
    "id": "LAT-rudolfs-berzkalns",
@@ -372,8 +489,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": true,
-   "share": 0.1796
+   "teamList": true,
+   "share": 0.1247,
+   "own": 0.0795
   },
   {
    "id": "SVK-michal-capos",
@@ -381,8 +501,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0105
+   "teamList": false,
+   "share": 0.0229,
+   "own": 0.0148
   },
   {
    "id": "SVK-jakub-floris",
@@ -390,8 +513,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0405
+   "teamList": false,
+   "share": 0.0297,
+   "own": 0.0428
   },
   {
    "id": "SVK-adam-goljer",
@@ -399,8 +525,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0483
+   "teamList": false,
+   "share": 0.0301,
+   "own": 0.0485
   },
   {
    "id": "SVK-adam-kalman",
@@ -408,8 +537,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0125
+   "teamList": false,
+   "share": 0.0266,
+   "own": 0.0172
   },
   {
    "id": "SVK-filip-kovalcik",
@@ -417,8 +549,12 @@
    "team": "SVK",
    "pos": "D",
    "born": 2008,
+   "u18": true,
+   "turns18": "2026-12-31",
    "book": false,
-   "share": 0.0175
+   "teamList": false,
+   "share": 0.03,
+   "own": 0.0204
   },
   {
    "id": "SVK-luka-radivojevic",
@@ -426,8 +562,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0017
+   "teamList": true,
+   "share": 0.0408,
+   "own": 0.0094
   },
   {
    "id": "SVK-patrik-rusznyak",
@@ -435,8 +574,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0068
+   "teamList": false,
+   "share": 0.0164,
+   "own": 0.0106
   },
   {
    "id": "SVK-patryk-zubek",
@@ -444,8 +586,11 @@
    "team": "SVK",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0167
+   "teamList": false,
+   "share": 0.0292,
+   "own": 0.0189
   },
   {
    "id": "SVK-ivan-bercik",
@@ -453,8 +598,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0619
+   "teamList": false,
+   "share": 0.0306,
+   "own": 0.0763
   },
   {
    "id": "SVK-lucian-bernat",
@@ -462,8 +610,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0311
+   "teamList": true,
+   "share": 0.0377,
+   "own": 0.0463
   },
   {
    "id": "SVK-jan-chovan",
@@ -471,8 +622,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0654
+   "teamList": true,
+   "share": 0.0781,
+   "own": 0.0767
   },
   {
    "id": "SVK-jakub-dubravik",
@@ -480,8 +634,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0337
+   "teamList": true,
+   "share": 0.0321,
+   "own": 0.0469
   },
   {
    "id": "SVK-samuel-karsay",
@@ -489,8 +646,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0518
+   "teamList": false,
+   "share": 0.0303,
+   "own": 0.0644
   },
   {
    "id": "SVK-timothy-kazda",
@@ -498,8 +658,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0569
+   "teamList": true,
+   "share": 0.0591,
+   "own": 0.0691
   },
   {
    "id": "SVK-ivan-matta",
@@ -507,8 +670,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0166
+   "teamList": true,
+   "share": 0.0301,
+   "own": 0.0395
   },
   {
    "id": "SVK-samuel-murin",
@@ -516,8 +682,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0112
+   "teamList": true,
+   "share": 0.0531,
+   "own": 0.0284
   },
   {
    "id": "SVK-andreas-straka",
@@ -525,8 +694,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0401
+   "teamList": true,
+   "share": 0.0316,
+   "own": 0.0534
   },
   {
    "id": "SVK-michal-svrcek",
@@ -534,8 +706,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0543
+   "teamList": true,
+   "share": 0.0651,
+   "own": 0.0666
   },
   {
    "id": "SVK-tobias-tomik",
@@ -543,8 +718,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0559
+   "teamList": true,
+   "share": 0.0448,
+   "own": 0.0681
   },
   {
    "id": "SVK-lukas-tomka",
@@ -552,8 +730,11 @@
    "team": "SVK",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0241
+   "teamList": true,
+   "share": 0.0337,
+   "own": 0.0437
   },
   {
    "id": "FIN-samu-alalauri",
@@ -561,8 +742,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0055
+   "teamList": false,
+   "share": 0.0022,
+   "own": 0.0158
   },
   {
    "id": "FIN-lasse-boelius",
@@ -570,8 +754,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0006
+   "teamList": true,
+   "share": 0.0385,
+   "own": 0.0085
   },
   {
    "id": "FIN-lenni-kokkonen",
@@ -579,8 +766,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0059
+   "teamList": false,
+   "share": 0.0021,
+   "own": 0.0154
   },
   {
    "id": "FIN-jesper-kotajarvi",
@@ -588,8 +778,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0006
+   "teamList": true,
+   "share": 0.0289,
+   "own": 0.0061
   },
   {
    "id": "FIN-max-laatikainen",
@@ -597,8 +790,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0166
+   "teamList": false,
+   "share": 0.0032,
+   "own": 0.0355
   },
   {
    "id": "FIN-veeti-ruotsalainen",
@@ -606,8 +802,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0262
+   "teamList": true,
+   "share": 0.0314,
+   "own": 0.0561
   },
   {
    "id": "FIN-julius-saari",
@@ -615,8 +814,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0048
+   "teamList": false,
+   "share": 0.0019,
+   "own": 0.0134
   },
   {
    "id": "FIN-vertti-svensk",
@@ -624,8 +826,11 @@
    "team": "FIN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0067
+   "teamList": true,
+   "share": 0.0292,
+   "own": 0.019
   },
   {
    "id": "FIN-paavo-fugleberg",
@@ -633,8 +838,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0266
+   "teamList": false,
+   "share": 0.0033,
+   "own": 0.066
   },
   {
    "id": "FIN-oscar-hemming",
@@ -642,8 +850,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0347
+   "teamList": true,
+   "share": 0.1027,
+   "own": 0.0823
   },
   {
    "id": "FIN-atte-joki",
@@ -651,8 +862,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0019
+   "teamList": true,
+   "share": 0.0393,
+   "own": 0.0253
   },
   {
    "id": "FIN-aapo-katavisto",
@@ -660,8 +874,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0116
+   "teamList": true,
+   "share": 0.0562,
+   "own": 0.0433
   },
   {
    "id": "FIN-eetu-orpana",
@@ -669,8 +886,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0074
+   "teamList": true,
+   "share": 0.0576,
+   "own": 0.0372
   },
   {
    "id": "FIN-luca-santala",
@@ -678,8 +898,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0328
+   "teamList": false,
+   "share": 0.0034,
+   "own": 0.0802
   },
   {
    "id": "FIN-jere-somervuori",
@@ -687,8 +910,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0126
+   "teamList": true,
+   "share": 0.0528,
+   "own": 0.0466
   },
   {
    "id": "FIN-anttoni-uronen",
@@ -696,8 +922,11 @@
    "team": "FIN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0139
+   "teamList": false,
+   "share": 0.0033,
+   "own": 0.0468
   },
   {
    "id": "GER-max-bleicher",
@@ -705,8 +934,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0108
+   "teamList": false,
+   "share": 0.0144,
+   "own": 0.0195
   },
   {
    "id": "GER-niclas-hempel",
@@ -714,8 +946,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0091
+   "teamList": false,
+   "share": 0.0121,
+   "own": 0.0165
   },
   {
    "id": "GER-carlos-handel",
@@ -723,8 +958,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0108
+   "teamList": false,
+   "share": 0.0144,
+   "own": 0.0195
   },
   {
    "id": "GER-fabio-kose",
@@ -732,8 +970,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0108
+   "teamList": false,
+   "share": 0.0144,
+   "own": 0.0195
   },
   {
    "id": "GER-felix-kruger",
@@ -741,8 +982,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0091
+   "teamList": false,
+   "share": 0.0121,
+   "own": 0.0165
   },
   {
    "id": "GER-gordejs-radionovs",
@@ -750,8 +994,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.007
+   "teamList": false,
+   "share": 0.0093,
+   "own": 0.0126
   },
   {
    "id": "GER-gregor-stocker",
@@ -759,8 +1006,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0065
+   "teamList": false,
+   "share": 0.0086,
+   "own": 0.0117
   },
   {
    "id": "GER-moritz-warnecke",
@@ -768,8 +1018,11 @@
    "team": "GER",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0108
+   "teamList": false,
+   "share": 0.0144,
+   "own": 0.0195
   },
   {
    "id": "GER-luis-becker",
@@ -777,8 +1030,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0255
+   "teamList": false,
+   "share": 0.0339,
+   "own": 0.0461
   },
   {
    "id": "GER-max-calce",
@@ -786,8 +1042,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.032
+   "teamList": false,
+   "share": 0.0427,
+   "own": 0.058
   },
   {
    "id": "GER-gustavs-griva",
@@ -795,8 +1054,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0281
+   "teamList": false,
+   "share": 0.0375,
+   "own": 0.0509
   },
   {
    "id": "GER-rihards-griva",
@@ -804,8 +1066,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0398
+   "teamList": false,
+   "share": 0.053,
+   "own": 0.0719
   },
   {
    "id": "GER-nikita-knaus",
@@ -813,8 +1078,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0335
+   "teamList": false,
+   "share": 0.0446,
+   "own": 0.0605
   },
   {
    "id": "GER-tobias-krestan",
@@ -822,8 +1090,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0398
+   "teamList": false,
+   "share": 0.053,
+   "own": 0.0719
   },
   {
    "id": "GER-pepino-langmeier",
@@ -831,8 +1102,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0335
+   "teamList": false,
+   "share": 0.0446,
+   "own": 0.0605
   },
   {
    "id": "GER-elias-schneider",
@@ -840,8 +1114,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0305
+   "teamList": false,
+   "share": 0.0407,
+   "own": 0.0553
   },
   {
    "id": "GER-jonas-schwarz",
@@ -849,8 +1126,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0398
+   "teamList": false,
+   "share": 0.053,
+   "own": 0.0719
   },
   {
    "id": "GER-maxim-schafer",
@@ -858,8 +1138,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0305
+   "teamList": false,
+   "share": 0.0407,
+   "own": 0.0553
   },
   {
    "id": "GER-lukas-steinhauser",
@@ -867,8 +1150,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0335
+   "teamList": false,
+   "share": 0.0446,
+   "own": 0.0605
   },
   {
    "id": "GER-dustin-willhoft",
@@ -876,8 +1162,11 @@
    "team": "GER",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0398
+   "teamList": false,
+   "share": 0.053,
+   "own": 0.0719
   },
   {
    "id": "SWE-karl-annborn",
@@ -885,8 +1174,11 @@
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0175
+   "teamList": true,
+   "share": 0.0271,
+   "own": 0.0295
   },
   {
    "id": "SWE-axel-elofsson",
@@ -894,17 +1186,23 @@
    "team": "SWE",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0076
+   "teamList": false,
+   "share": 0.0274,
+   "own": 0.0154
   },
   {
    "id": "SWE-malte-gustafsson",
    "name": "Malte Gustafsson",
    "team": "SWE",
    "pos": "D",
-   "born": 2007,
+   "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0007
+   "teamList": false,
+   "share": 0.0164,
+   "own": 0.0072
   },
   {
    "id": "SWE-william-hakansson",
@@ -912,8 +1210,11 @@
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0007
+   "teamList": false,
+   "share": 0.0148,
+   "own": 0.0065
   },
   {
    "id": "SWE-rocky-langvardt",
@@ -921,8 +1222,11 @@
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0047
+   "teamList": false,
+   "share": 0.0253,
+   "own": 0.0111
   },
   {
    "id": "SWE-liam-pettersson",
@@ -930,17 +1234,23 @@
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0119
+   "teamList": true,
+   "share": 0.0271,
+   "own": 0.0227
   },
   {
-   "id": "SWE-oliver-sjostrom",
-   "name": "Oliver Sjöström",
+   "id": "SWE-oliwer-sjostrom",
+   "name": "Oliwer Sjöström",
    "team": "SWE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0145
+   "teamList": false,
+   "share": 0.0274,
+   "own": 0.026
   },
   {
    "id": "SWE-morgan-anderberg",
@@ -948,8 +1258,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0021
+   "teamList": false,
+   "share": 0.0266,
+   "own": 0.0251
   },
   {
    "id": "SWE-milton-gastrin",
@@ -957,8 +1270,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.018
+   "teamList": true,
+   "share": 0.0316,
+   "own": 0.0472
   },
   {
    "id": "SWE-casper-juustovaara-karlsson",
@@ -966,8 +1282,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0021
+   "teamList": true,
+   "share": 0.0354,
+   "own": 0.0244
   },
   {
    "id": "SWE-david-lovgren",
@@ -975,8 +1294,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0227
+   "teamList": true,
+   "share": 0.0353,
+   "own": 0.0528
   },
   {
    "id": "SWE-bosse-meijer",
@@ -984,8 +1306,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.035
+   "teamList": true,
+   "share": 0.0728,
+   "own": 0.0701
   },
   {
    "id": "SWE-leo-sundqvist",
@@ -993,8 +1318,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0294
+   "teamList": true,
+   "share": 0.0383,
+   "own": 0.0592
   },
   {
    "id": "SWE-milan-sundstrom",
@@ -1002,8 +1330,11 @@
    "team": "SWE",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0306
+   "teamList": false,
+   "share": 0.0269,
+   "own": 0.0608
   },
   {
    "id": "USA-carter-amico",
@@ -1011,8 +1342,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0287
+   "teamList": false,
+   "share": 0.0241,
+   "own": 0.0391
   },
   {
    "id": "USA-asher-barnett",
@@ -1020,8 +1354,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0139
+   "teamList": false,
+   "share": 0.0201,
+   "own": 0.0212
   },
   {
    "id": "USA-sean-barnhill",
@@ -1029,8 +1366,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0008
+   "teamList": false,
+   "share": 0.007,
+   "own": 0.0074
   },
   {
    "id": "USA-tommy-bleyl",
@@ -1038,8 +1378,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0008
+   "teamList": false,
+   "share": 0.0063,
+   "own": 0.0067
   },
   {
    "id": "USA-henry-brzustewicz",
@@ -1047,8 +1390,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0073
+   "teamList": false,
+   "share": 0.0135,
+   "own": 0.0143
   },
   {
    "id": "USA-chase-reid",
@@ -1056,8 +1402,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0217
+   "teamList": true,
+   "share": 0.0533,
+   "own": 0.0296
   },
   {
    "id": "USA-jacob-rombach",
@@ -1065,8 +1414,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0008
+   "teamList": false,
+   "share": 0.006,
+   "own": 0.0063
   },
   {
    "id": "USA-drew-schock",
@@ -1074,8 +1426,11 @@
    "team": "USA",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0336
+   "teamList": true,
+   "share": 0.0375,
+   "own": 0.0433
   },
   {
    "id": "USA-jack-hextall",
@@ -1083,8 +1438,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0164
+   "teamList": false,
+   "share": 0.0247,
+   "own": 0.0393
   },
   {
    "id": "USA-jacob-kvasnicka",
@@ -1092,8 +1450,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0397
+   "teamList": true,
+   "share": 0.0745,
+   "own": 0.0652
   },
   {
    "id": "USA-cole-mckinney",
@@ -1101,8 +1462,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0484
+   "teamList": true,
+   "share": 0.0638,
+   "own": 0.0748
   },
   {
    "id": "USA-l-j-mooney",
@@ -1110,8 +1474,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0234
+   "teamList": true,
+   "share": 0.0458,
+   "own": 0.0469
   },
   {
    "id": "USA-teddy-mutryn",
@@ -1119,8 +1486,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0156
+   "teamList": true,
+   "share": 0.029,
+   "own": 0.038
   },
   {
    "id": "USA-victor-plante",
@@ -1128,8 +1498,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0192
+   "teamList": true,
+   "share": 0.0487,
+   "own": 0.0413
   },
   {
    "id": "USA-brooks-rogowski",
@@ -1137,8 +1510,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0249
+   "teamList": false,
+   "share": 0.0239,
+   "own": 0.0453
   },
   {
    "id": "USA-mason-west",
@@ -1146,8 +1522,11 @@
    "team": "USA",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0164
+   "teamList": false,
+   "share": 0.0243,
+   "own": 0.0393
   },
   {
    "id": "SUI-simon-bar",
@@ -1155,8 +1534,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0159
+   "teamList": false,
+   "share": 0.0168,
+   "own": 0.0176
   },
   {
    "id": "SUI-laurin-fuhrer",
@@ -1164,8 +1546,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0122
+   "teamList": false,
+   "share": 0.0129,
+   "own": 0.0135
   },
   {
    "id": "SUI-gael-haas",
@@ -1173,8 +1558,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0159
+   "teamList": false,
+   "share": 0.0168,
+   "own": 0.0176
   },
   {
    "id": "SUI-nik-lehmann",
@@ -1182,8 +1570,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0198
+   "teamList": false,
+   "share": 0.021,
+   "own": 0.022
   },
   {
    "id": "SUI-luca-nappiot",
@@ -1191,8 +1582,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0145
+   "teamList": false,
+   "share": 0.0154,
+   "own": 0.0161
   },
   {
    "id": "SUI-elia-pedrotti",
@@ -1200,8 +1594,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0138
+   "teamList": false,
+   "share": 0.0146,
+   "own": 0.0153
   },
   {
    "id": "SUI-guus-van-der-kaaij",
@@ -1209,8 +1606,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0198
+   "teamList": false,
+   "share": 0.021,
+   "own": 0.022
   },
   {
    "id": "SUI-dennis-van-gessel",
@@ -1218,8 +1618,11 @@
    "team": "SUI",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0122
+   "teamList": false,
+   "share": 0.0129,
+   "own": 0.0135
   },
   {
    "id": "SUI-niklas-aebli",
@@ -1227,8 +1630,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0443
+   "teamList": false,
+   "share": 0.047,
+   "own": 0.0491
   },
   {
    "id": "SUI-mike-aeschlimann",
@@ -1236,8 +1642,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0582
+   "teamList": false,
+   "share": 0.0617,
+   "own": 0.0645
   },
   {
    "id": "SUI-thierry-andrey",
@@ -1245,8 +1654,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0504
+   "teamList": false,
+   "share": 0.0534,
+   "own": 0.0559
   },
   {
    "id": "SUI-anton-besanidis",
@@ -1254,8 +1666,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0582
+   "teamList": false,
+   "share": 0.0617,
+   "own": 0.0645
   },
   {
    "id": "SUI-marc-bissig",
@@ -1263,8 +1678,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0504
+   "teamList": false,
+   "share": 0.0534,
+   "own": 0.0559
   },
   {
    "id": "SUI-lionel-dedial",
@@ -1272,8 +1690,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2010,
+   "u18": true,
    "book": false,
-   "share": 0.0582
+   "teamList": false,
+   "share": 0.0617,
+   "own": 0.0645
   },
   {
    "id": "SUI-noah-franzina",
@@ -1281,8 +1702,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0409
+   "teamList": false,
+   "share": 0.0434,
+   "own": 0.0453
   },
   {
    "id": "SUI-sol-fueter",
@@ -1290,8 +1714,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0443
+   "teamList": false,
+   "share": 0.047,
+   "own": 0.0491
   },
   {
    "id": "SUI-cyrill-henry",
@@ -1299,8 +1726,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.073
+   "teamList": false,
+   "share": 0.0774,
+   "own": 0.081
   },
   {
    "id": "SUI-jan-kneubuhler",
@@ -1308,8 +1738,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0504
+   "teamList": false,
+   "share": 0.0534,
+   "own": 0.0559
   },
   {
    "id": "SUI-jonah-neuenschwander",
@@ -1317,8 +1750,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.073
+   "teamList": false,
+   "share": 0.0774,
+   "own": 0.081
   },
   {
    "id": "SUI-maxime-sauthier",
@@ -1326,8 +1762,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0531
+   "teamList": false,
+   "share": 0.0563,
+   "own": 0.0589
   },
   {
    "id": "SUI-florian-schenk",
@@ -1335,8 +1774,11 @@
    "team": "SUI",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0504
+   "teamList": false,
+   "share": 0.0534,
+   "own": 0.0559
   },
   {
    "id": "CZE-vladimir-dravecky",
@@ -1344,8 +1786,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0205
+   "teamList": true,
+   "share": 0.0426,
+   "own": 0.0361
   },
   {
    "id": "CZE-lukas-kachlir",
@@ -1353,8 +1798,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0224
+   "teamList": false,
+   "share": 0.0186,
+   "own": 0.0426
   },
   {
    "id": "CZE-jiri-kamas",
@@ -1362,8 +1810,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0096
+   "teamList": false,
+   "share": 0.0124,
+   "own": 0.0194
   },
   {
    "id": "CZE-matyas-michalek",
@@ -1371,8 +1822,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2010,
+   "u18": true,
    "book": false,
-   "share": 0.0057
+   "teamList": false,
+   "share": 0.009,
+   "own": 0.0142
   },
   {
    "id": "CZE-radim-mrtka",
@@ -1380,8 +1834,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0049
+   "teamList": true,
+   "share": 0.0384,
+   "own": 0.0127
   },
   {
    "id": "CZE-ondrej-ruml",
@@ -1389,8 +1846,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.02
+   "teamList": false,
+   "share": 0.0181,
+   "own": 0.0372
   },
   {
    "id": "CZE-jakub-vanecek",
@@ -1398,8 +1858,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0118
+   "teamList": false,
+   "share": 0.0147,
+   "own": 0.0231
   },
   {
    "id": "CZE-teodor-vapenik",
@@ -1407,8 +1870,11 @@
    "team": "CZE",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0121
+   "teamList": false,
+   "share": 0.0149,
+   "own": 0.0233
   },
   {
    "id": "CZE-jakub-frolo",
@@ -1416,8 +1882,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0211
+   "teamList": true,
+   "share": 0.0472,
+   "own": 0.0477
   },
   {
    "id": "CZE-matous-jan-kucharcik",
@@ -1425,8 +1894,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.04
+   "teamList": true,
+   "share": 0.0717,
+   "own": 0.0778
   },
   {
    "id": "CZE-jakub-lev",
@@ -1434,17 +1906,23 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0173
+   "teamList": true,
+   "share": 0.048,
+   "own": 0.0389
   },
   {
    "id": "CZE-vit-macek",
    "name": "Vít Macek",
    "team": "CZE",
    "pos": "F",
-   "born": 2008,
+   "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0209
+   "teamList": false,
+   "share": 0.0188,
+   "own": 0.0478
   },
   {
    "id": "CZE-dominik-ripa",
@@ -1452,8 +1930,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0123
+   "teamList": false,
+   "share": 0.0174,
+   "own": 0.0336
   },
   {
    "id": "CZE-viktor-samal",
@@ -1461,8 +1942,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0345
+   "teamList": false,
+   "share": 0.0201,
+   "own": 0.0749
   },
   {
    "id": "CZE-michal-sebesta",
@@ -1470,8 +1954,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0124
+   "teamList": false,
+   "share": 0.0166,
+   "own": 0.0304
   },
   {
    "id": "CZE-petr-tomek",
@@ -1479,8 +1966,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0322
+   "teamList": true,
+   "share": 0.0501,
+   "own": 0.07
   },
   {
    "id": "CZE-vit-zahejsky",
@@ -1488,8 +1978,11 @@
    "team": "CZE",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0278
+   "teamList": true,
+   "share": 0.0506,
+   "own": 0.059
   },
   {
    "id": "LAT-reinis-auzins",
@@ -1497,8 +1990,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0577
+   "teamList": true,
+   "share": 0.0198,
+   "own": 0.0486
   },
   {
    "id": "LAT-reinholds-circenis",
@@ -1506,8 +2002,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0081
+   "teamList": false,
+   "share": 0.0163,
+   "own": 0.011
   },
   {
    "id": "LAT-leonards-aleksandrs-grundmanis",
@@ -1515,8 +2014,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0276
+   "teamList": false,
+   "share": 0.0198,
+   "own": 0.0262
   },
   {
    "id": "LAT-adrians-klavins",
@@ -1524,8 +2026,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0022
+   "teamList": false,
+   "share": 0.0118,
+   "own": 0.0079
   },
   {
    "id": "LAT-oskars-luks",
@@ -1533,8 +2038,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0022
+   "teamList": false,
+   "share": 0.0113,
+   "own": 0.0076
   },
   {
    "id": "LAT-herberts-laugalis",
@@ -1542,8 +2050,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0022
+   "teamList": false,
+   "share": 0.0121,
+   "own": 0.0081
   },
   {
    "id": "LAT-ricards-lisovskis",
@@ -1551,8 +2062,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0022
+   "teamList": false,
+   "share": 0.0144,
+   "own": 0.0097
   },
   {
    "id": "LAT-rolands-naglis",
@@ -1560,8 +2074,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0229
+   "teamList": true,
+   "share": 0.0263,
+   "own": 0.0233
   },
   {
    "id": "LAT-krisjanis-sarts",
@@ -1569,8 +2086,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0203
+   "teamList": false,
+   "share": 0.0199,
+   "own": 0.0195
   },
   {
    "id": "LAT-markuss-saviels",
@@ -1578,8 +2098,11 @@
    "team": "LAT",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0166
+   "teamList": false,
+   "share": 0.0198,
+   "own": 0.0165
   },
   {
    "id": "LAT-magnuss-avotins",
@@ -1587,8 +2110,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0114
+   "teamList": true,
+   "share": 0.0303,
+   "own": 0.0255
   },
   {
    "id": "LAT-karlis-flugins",
@@ -1596,8 +2122,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.1164
+   "teamList": true,
+   "share": 0.0943,
+   "own": 0.1027
   },
   {
    "id": "LAT-roberts-freidenfelds",
@@ -1605,8 +2134,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0178
+   "teamList": false,
+   "share": 0.0194,
+   "own": 0.0312
   },
   {
    "id": "LAT-martins-klaucans",
@@ -1614,8 +2146,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0628
+   "teamList": true,
+   "share": 0.1058,
+   "own": 0.0684
   },
   {
    "id": "LAT-andrejs-losans",
@@ -1623,8 +2158,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0321
+   "teamList": false,
+   "share": 0.0197,
+   "own": 0.0365
   },
   {
    "id": "LAT-roberts-naudins",
@@ -1632,8 +2170,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0375
+   "teamList": true,
+   "share": 0.053,
+   "own": 0.0488
   },
   {
    "id": "LAT-kristers-obuks",
@@ -1641,8 +2182,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0195
+   "teamList": true,
+   "share": 0.0356,
+   "own": 0.0304
   },
   {
    "id": "LAT-roberts-polis",
@@ -1650,8 +2194,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0375
+   "teamList": true,
+   "share": 0.0447,
+   "own": 0.0435
   },
   {
    "id": "LAT-daniels-reidzans",
@@ -1659,8 +2206,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0828
+   "teamList": true,
+   "share": 0.066,
+   "own": 0.08
   },
   {
    "id": "LAT-stefans-rots",
@@ -1668,8 +2218,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.046
+   "teamList": true,
+   "share": 0.0352,
+   "own": 0.0504
   },
   {
    "id": "LAT-daniels-serkins",
@@ -1677,8 +2230,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0638
+   "teamList": true,
+   "share": 0.1209,
+   "own": 0.0703
   },
   {
    "id": "LAT-karlis-tamenieks",
@@ -1686,8 +2242,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0273
+   "teamList": false,
+   "share": 0.0199,
+   "own": 0.0376
   },
   {
    "id": "LAT-davids-tarvids",
@@ -1695,8 +2254,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0644
+   "teamList": true,
+   "share": 0.0393,
+   "own": 0.0655
   },
   {
    "id": "LAT-henrijs-upenieks",
@@ -1704,8 +2266,11 @@
    "team": "LAT",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0391
+   "teamList": false,
+   "share": 0.02,
+   "own": 0.0514
   },
   {
    "id": "CAN-carson-carels",
@@ -1713,8 +2278,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0008
+   "teamList": false,
+   "share": 0.0188,
+   "own": 0.0058
   },
   {
    "id": "CAN-landon-dupont",
@@ -1722,8 +2290,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2009,
+   "u18": true,
    "book": false,
-   "share": 0.0138
+   "teamList": false,
+   "share": 0.0366,
+   "own": 0.0191
   },
   {
    "id": "CAN-ryan-lin",
@@ -1731,8 +2302,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0112
+   "teamList": false,
+   "share": 0.0373,
+   "own": 0.0168
   },
   {
    "id": "CAN-brek-liske",
@@ -1740,8 +2314,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0165
+   "teamList": false,
+   "share": 0.0367,
+   "own": 0.0233
   },
   {
    "id": "CAN-cameron-reid",
@@ -1749,8 +2326,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0008
+   "teamList": false,
+   "share": 0.0188,
+   "own": 0.0058
   },
   {
    "id": "CAN-daxon-rudolph",
@@ -1758,8 +2338,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.053
+   "teamList": true,
+   "share": 0.0427,
+   "own": 0.0629
   },
   {
    "id": "CAN-keaton-verhoeff",
@@ -1767,8 +2350,11 @@
    "team": "CAN",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0118
+   "teamList": false,
+   "share": 0.0359,
+   "own": 0.0173
   },
   {
    "id": "CAN-maddox-dagenais",
@@ -1776,8 +2362,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0379
+   "teamList": true,
+   "share": 0.0433,
+   "own": 0.0565
   },
   {
    "id": "CAN-beckett-hamilton",
@@ -1785,8 +2374,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0601
+   "teamList": true,
+   "share": 0.0472,
+   "own": 0.0848
   },
   {
    "id": "CAN-tommy-lafreniere",
@@ -1794,8 +2386,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.033
+   "teamList": true,
+   "share": 0.044,
+   "own": 0.0523
   },
   {
    "id": "CAN-tynan-lawrence",
@@ -1803,8 +2398,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0545
+   "teamList": true,
+   "share": 0.0592,
+   "own": 0.0753
   },
   {
    "id": "CAN-caleb-malhotra",
@@ -1812,8 +2410,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0284
+   "teamList": true,
+   "share": 0.0605,
+   "own": 0.0474
   },
   {
    "id": "CAN-jack-nesbitt",
@@ -1821,8 +2422,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0264
+   "teamList": true,
+   "share": 0.0373,
+   "own": 0.0457
   },
   {
    "id": "CAN-maddox-schultz",
@@ -1830,8 +2434,11 @@
    "team": "CAN",
    "pos": "F",
    "born": 2010,
+   "u18": true,
    "book": false,
-   "share": 0.0595
+   "teamList": false,
+   "share": 0.0363,
+   "own": 0.0818
   },
   {
    "id": "NOR-sondre-berg",
@@ -1839,8 +2446,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.007
+   "teamList": true,
+   "share": 0.0159,
+   "own": 0.0213
   },
   {
    "id": "NOR-axel-eker-christoffersen",
@@ -1848,8 +2458,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0023
+   "teamList": false,
+   "share": 0.009,
+   "own": 0.0106
   },
   {
    "id": "NOR-noah-sand-gagnas",
@@ -1857,8 +2470,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0006
+   "teamList": false,
+   "share": 0.0057,
+   "own": 0.0067
   },
   {
    "id": "NOR-alexander-moltu-kj-nig",
@@ -1866,8 +2482,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0006
+   "teamList": false,
+   "share": 0.0051,
+   "own": 0.006
   },
   {
    "id": "NOR-fredrik-tunge-lunde",
@@ -1875,8 +2494,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0006
+   "teamList": false,
+   "share": 0.0051,
+   "own": 0.006
   },
   {
    "id": "NOR-marius-maattanen",
@@ -1884,8 +2506,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0026
+   "teamList": false,
+   "share": 0.0095,
+   "own": 0.0114
   },
   {
    "id": "NOR-nils-sunde",
@@ -1893,8 +2518,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.003
+   "teamList": false,
+   "share": 0.0105,
+   "own": 0.013
   },
   {
    "id": "NOR-philip-tollefsen",
@@ -1902,8 +2530,11 @@
    "team": "NOR",
    "pos": "D",
    "born": 2010,
+   "u18": true,
    "book": false,
-   "share": 0.0096
+   "teamList": false,
+   "share": 0.0123,
+   "own": 0.0267
   },
   {
    "id": "NOR-niclas-kylevik-ekeland",
@@ -1911,8 +2542,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.02
+   "teamList": true,
+   "share": 0.027,
+   "own": 0.0685
   },
   {
    "id": "NOR-jonas-frostestad-gulbrandsen",
@@ -1920,8 +2554,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0091
+   "teamList": true,
+   "share": 0.0271,
+   "own": 0.041
   },
   {
    "id": "NOR-elis-hansson",
@@ -1929,8 +2566,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0367
+   "teamList": true,
+   "share": 0.0323,
+   "own": 0.1081
   },
   {
    "id": "NOR-birk-hjelmas",
@@ -1938,8 +2578,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0083
+   "teamList": true,
+   "share": 0.027,
+   "own": 0.0344
   },
   {
    "id": "NOR-ola-hyldmo",
@@ -1947,8 +2590,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0088
+   "teamList": true,
+   "share": 0.0158,
+   "own": 0.0395
   },
   {
    "id": "NOR-august-jones-nilsson",
@@ -1956,8 +2602,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0141
+   "teamList": true,
+   "share": 0.0282,
+   "own": 0.0531
   },
   {
    "id": "NOR-casper-kj-lmoen",
@@ -1965,8 +2614,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0212
+   "teamList": true,
+   "share": 0.0213,
+   "own": 0.0712
   },
   {
    "id": "NOR-mathias-wetlesen-lierhagen",
@@ -1974,8 +2626,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0057
+   "teamList": true,
+   "share": 0.0268,
+   "own": 0.0326
   },
   {
    "id": "NOR-tobias-aase-stensland",
@@ -1983,8 +2638,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2008,
+   "u18": false,
    "book": false,
-   "share": 0.0252
+   "teamList": true,
+   "share": 0.0397,
+   "own": 0.0876
   },
   {
    "id": "NOR-romeo-edvardsen-s-rensen",
@@ -1992,8 +2650,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0293
+   "teamList": true,
+   "share": 0.0641,
+   "own": 0.0897
   },
   {
    "id": "NOR-linus-loob-trygg",
@@ -2001,8 +2662,11 @@
    "team": "NOR",
    "pos": "F",
    "born": 2007,
+   "u18": false,
    "book": false,
-   "share": 0.0112
+   "teamList": true,
+   "share": 0.0527,
+   "own": 0.0445
   }
  ]
 }
