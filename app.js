@@ -25,7 +25,7 @@ const TXT = {
     bronze: 'Bronze medal game', finalG: 'Final', timeTbd: 'time set after the groups',
     win: 'Winner incl. OT and shootout', reg: 'After 60 minutes', draw: 'Draw', odds: 'odds',
     hcap: 'Handicap, incl. OT', total: 'Total goals, incl. OT', over: 'Over', under: 'Under',
-    before: 'Before the game', likely: 'Most likely', startLive: 'Start live', enterFinal: 'Final score…',
+    before: 'Before the game', likely: 'Most likely', startLive: 'Start live', enterFinal: 'Final score & scorers…', editFinal: 'Edit score & scorers…',
     reopen: 'Reopen', reset: 'Reset game', confirmReset: 'Remove every goal and the result of this game? You can still undo it.',
     minute: 'Minute', ot: 'OT', so: 'SO', otWon: 'overtime', regWon: 'regulation',
     standings: 'Standings', standNote: 'IIHF rules: points 3-2-1-0; ties by head-to-head points, goal difference and goals, then results against the best team outside the tie, then seeding.',
@@ -35,7 +35,10 @@ const TXT = {
     tsNoteBook: 'Book\u2019s thoughts: each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices, for the whole tournament and for each team where given (margins removed); unlisted players share the rest by club scoring. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from this view. Dead heat shared. Margin as for tournament chances.',
     tsNoteOurs: 'Our model: each player\u2019s share of his team\u2019s goals comes only from his club scoring this season and the strength of his league; no bookmaker prices. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from our model. Dead heat shared. Margin as for tournament chances.',
     ttTitle: 'Top goalscorer by team', fwdShort: 'forward', defShort: 'defence',
-    u18Tip: 'Aged under 18 on 25 December 2026', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
+    u18Tip: 'Under 18 at the start of the tournament (26 December 2026)', u18Turns: 'turns 18 on {d}', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
+    fsTitle: 'Goalscorers', fsHint: 'One line per goal. Enter the score first or press + goal.', fsPick: 'who scored?', fsOther: 'Other player (not listed)', fsAdd: '+ goal', fsDel: 'Remove this scorer',
+    fsCount: '{a} of {b} named', fsNone: 'no goals', fsOver: '{a} scorers for {b} goals: remove {c}', fsSO: 'The shootout goal has no scorer.', errSc: 'More scorers than goals: remove the extra ones or correct the score.',
+    scMissing: '{n} without a scorer', scNone: 'Scorers not entered', scAll: 'All scorers entered',
     whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
@@ -79,9 +82,9 @@ const team = (c) => (c ? M.teams[c].en : '');
 const pct = (p) => (p == null ? '—' : p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 const price = (p) => formatOdds(priceDecimal(p, pref.margin / 100), pref.odds);
 const priceQ = (q) => formatOdds(q > 0 && q < 1 ? 1 / q : null, pref.odds);
-// U18 badge: aged under 18 on 25 December 2026 (age on the squad page, not the birth year)
-const isU18 = (pl) => !!(pl && pl.u18 && !(pl.turns18 && new Date().toLocaleDateString('sv') >= pl.turns18));
-const u18 = (pl) => (isU18(pl) ? ` <span class="u18" title="${t('u18Tip')}">U18</span>` : '');
+// U18 badge: under 18 on the first day of the tournament, 26 December 2026; it stays for the whole tournament
+const isU18 = (pl) => !!(pl && pl.u18);
+const u18 = (pl) => (isU18(pl) ? ` <span class="u18" title="${t('u18Tip')}${pl.turns18 ? `; ${t('u18Turns').replace('{d}', fmtDay(pl.turns18, true))}` : ''}">U18</span>` : '');
 // implied probabilities for every outright cell, power method per column over the whole field (per group for
 // 'first'); each column carries the same total overround: implied probabilities add up to fair total + margin
 function impliedOut(C, cols) {
@@ -180,7 +183,7 @@ function runSim() {
 // goals per player from the entered goals that name a scorer
 function scoredByPlayer() {
   const out = {};
-  for (const g of Object.values(GS)) for (const x of g.goals || []) if (x.p) out[x.p] = (out[x.p] || 0) + 1;
+  for (const g of Object.values(GS)) for (const x of g.goals || []) if (x.p && PNAME[x.p]) out[x.p] = (out[x.p] || 0) + 1;
   return out;
 }
 // two separate share sets: 'share' (fitted to bookmaker prices) for Book's thoughts, 'own' (club scoring only) for Our model
@@ -316,8 +319,9 @@ function gameCard(r) {
   }
   let goals = '';
   if (r.status === 'live' && r.goals.length) {
-    goals = `<ol class="goals">${[...r.goals].sort((a, b) => a.min - b.min).map((x) => `<li>${x.min}′ ${x.t === 1 ? r.t1 : r.t2}${x.p && PNAME[x.p] ? ` ${esc(PNAME[x.p].name)}` : ''}${ed ? ` <button class="x" data-act="ungoal" data-g="${g.id}" data-goal="${x.id}" aria-label="remove">×</button>` : ''}</li>`).join('')}</ol>`;
+    goals = `<ol class="goals">${[...r.goals].sort((a, b) => (a.min ?? 99) - (b.min ?? 99)).map((x) => `<li>${x.min != null ? `${x.min}′ ` : ''}${x.t === 1 ? r.t1 : r.t2}${x.p && PNAME[x.p] ? ` ${esc(PNAME[x.p].name)}` : ''}${ed ? ` <button class="x" data-act="ungoal" data-g="${g.id}" data-goal="${x.id}" aria-label="remove">×</button>` : ''}</li>`).join('')}</ol>`;
   }
+  if (r.status === 'final') goals = finalScorers(r, ed);
   let ctl = '';
   if (ed) {
     if (r.status === 'scheduled') ctl = `<div class="eb"><button class="pill" data-act="live" data-g="${g.id}">${t('startLive')}</button><button class="pill" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button></div>`;
@@ -331,9 +335,32 @@ function gameCard(r) {
         <button class="goal" data-act="goal" data-g="${g.id}" data-t="2">+1 ${r.t2}</button></div>
         <div class="eb"><button class="pill solid" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button><button class="link" data-act="reset" data-g="${g.id}">${t('reset')}</button></div>`;
     }
-    if (r.status === 'final') ctl = `<div class="eb"><button class="link" data-act="reopen" data-g="${g.id}">${t('reopen')}</button><button class="link" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button><button class="link" data-act="reset" data-g="${g.id}">${t('reset')}</button></div>`;
+    if (r.status === 'final') ctl = `<div class="eb"><button class="pill" data-act="finaldlg" data-g="${g.id}">${t('editFinal')}</button><button class="link" data-act="reopen" data-g="${g.id}">${t('reopen')}</button><button class="link" data-act="reset" data-g="${g.id}">${t('reset')}</button></div>`;
   }
   return `<article class="game ${r.status}" data-g="${g.id}">${head}${teams}${body}${goals}${ctl}</article>`;
+}
+
+// goals that need a scorer: the shootout winner's extra goal has none
+const goalsToName = (own, other, dec) => (own >= 0 ? own - (dec === 'SO' && own > other ? 1 : 0) : 0);
+
+// scorers on a finished game's card: one line per team, players with their goals, and what is still missing
+function finalScorers(r, ed) {
+  if (!PLAYERS) return '';
+  const gl = (GS[r.g.id] && GS[r.g.id].goals) || [], named = gl.filter((x) => x.p);
+  if (!named.length && !ed) return '';
+  const line = (side) => {
+    const tm = side === 1 ? r.t1 : r.t2, need = side === 1 ? goalsToName(r.g1, r.g2, r.dec) : goalsToName(r.g2, r.g1, r.dec);
+    if (!need) return { html: '', miss: 0 };
+    const c = {}; for (const x of named) if (x.t === side) c[x.p] = (c[x.p] || 0) + 1;
+    const miss = need - Object.values(c).reduce((a, x) => a + x, 0);
+    const who = Object.entries(c).sort((a, b) => b[1] - a[1]).map(([p, n]) => `${esc(PNAME[p] ? PNAME[p].name : t('fsOther'))}${n > 1 ? ` <b>×${n}</b>` : ''}`);
+    if (miss > 0) who.push(`<em>${t('scMissing').replace('{n}', miss)}</em>`);
+    return { html: `<li>${flag(tm)}<span>${who.join(', ')}</span></li>`, miss };
+  };
+  const a = line(1), b = line(2);
+  if (!a.html && !b.html) return '';
+  if (!named.length) return `<p class="scst miss">${t('scNone')}</p>`;
+  return `<ul class="fsl">${a.html}${b.html}</ul>${a.miss <= 0 && b.miss <= 0 ? `<p class="scst ok">✓ ${t('scAll')}</p>` : ''}`;
 }
 
 function renderGames() {
@@ -511,6 +538,8 @@ function renderChances() {
   renderScorers(C);
 }
 
+const scCount = (e) => { try { const L = JSON.parse(e.sc); return L.length ? ` · ${t('fsCount').replace('{a}', L.filter((x) => x[1]).length).replace('{b}', L.length)}` : ''; } catch { return ''; } };
+
 function label(id) {
   const e = LOG[id], g = gameById[e.g];
   if (!g) return '';
@@ -521,7 +550,7 @@ function label(id) {
     case 'live': return `${t('hLive')}: ${m}`;
     case 'goal': return `${t('hGoal')} ${e.t === 1 ? A : B}${e.p && PNAME[e.p] ? ` (${PNAME[e.p].name})` : ''}, ${e.min}′ · ${m}`;
     case 'ungoal': return `${t('hUngoal')} · ${m}`;
-    case 'final': return `${t('hFinal')}: ${A} ${e.g1}:${e.g2} ${B}${e.dec !== 'REG' ? ` ${t(e.dec === 'OT' ? 'ot' : 'so')}` : ''}`;
+    case 'final': return `${t('hFinal')}: ${A} ${e.g1}:${e.g2} ${B}${e.dec !== 'REG' ? ` ${t(e.dec === 'OT' ? 'ot' : 'so')}` : ''}${scCount(e)}`;
     case 'reopen': return `${t('hReopen')}: ${m}`;
     case 'reset': return `${t('hReset')}: ${m}`;
     default: return '';
@@ -562,6 +591,38 @@ function toast(msg) {
 
 // ------------------------------------------------------------------ final-score dialog
 let dlgGame = null;
+// scorer lines of the final-score window: FS[side] = [{p, min}], p '' = not named yet, 'other' = not in the squad list
+let FS = { 1: [], 2: [] };
+const fsDec = () => $('#dlg').querySelector('input[name=dec]:checked')?.value || 'REG';
+function fsNeed(side) {
+  const g1 = parseInt($('#f1').value, 10), g2 = parseInt($('#f2').value, 10);
+  return Math.min(40, side === 1 ? goalsToName(g1, g2, fsDec()) : goalsToName(g2, g1, fsDec()));
+}
+function renderFS() {
+  const box = $('#fsc');
+  if (!PLAYERS || !dlgGame) { box.innerHTML = ''; return; }
+  const key = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
+  const sur = (n) => n.split(' ').slice(1).join(' ') || n;
+  const col = (side) => {
+    const tm = side === 1 ? dlgGame.t1 : dlgGame.t2, need = fsNeed(side), L = FS[side];
+    while (L.length < need) L.push({ p: '' });
+    while (L.length > need) { const i = L.findLastIndex((x) => !x.p); if (i < 0) break; L.splice(i, 1); }
+    const named = L.filter((x) => x.p).length, over = L.length - need;
+    const list = PLAYERS.players.filter((q) => q.team === tm).sort((x, y) => sur(x.name).localeCompare(sur(y.name)));
+    const opts = (p) => { const o = (pos, lab) => `<optgroup label="${lab}">${list.filter((q) => (q.pos || 'F') === pos).map((q) => `<option value="${q.id}"${q.id === p ? ' selected' : ''}>${esc(q.name)}${isU18(q) ? ' · U18' : ''}</option>`).join('')}</optgroup>`;
+      return `<option value="">— ${t('fsPick')} —</option>${o('F', t('forwards'))}${o('D', t('defence'))}<option value="other"${p === 'other' ? ' selected' : ''}>${t('fsOther')}</option>`; };
+    const st = over > 0 ? `<em class="bad">${t('fsOver').replace('{a}', L.length).replace('{b}', need).replace('{c}', over)}</em>`
+      : need ? `<em class="${named === need ? 'ok' : 'miss'}">${named === need ? '✓ ' : ''}${t('fsCount').replace('{a}', named).replace('{b}', need)}</em>` : `<em>${t('fsNone')}</em>`;
+    return `<div><p class="fst">${flag(tm)} <b>${tm}</b> ${st}</p>${L.map((x, i) => `<div class="fsr ${x.p ? 'on' : ''} ${i >= need ? 'bad' : ''}"><i>${i + 1}</i>
+      <select data-side="${side}" data-i="${i}" data-key="fs-${side}-${i}" aria-label="${tm} ${i + 1}: ${t('fsPick')}">${opts(x.p)}</select>
+      ${x.min != null ? `<small>${x.min}′</small>` : ''}<button type="button" class="x" data-act="fsdel" data-side="${side}" data-i="${i}" aria-label="${t('fsDel')}" title="${t('fsDel')}" ${x.p ? '' : 'disabled'}>×</button></div>`).join('')}
+      <button type="button" class="link" data-act="fsadd" data-side="${side}">${t('fsAdd')}</button></div>`;
+  };
+  const so = fsDec() === 'SO' && fsNeed(1) + fsNeed(2) >= 0;
+  box.innerHTML = `<p class="fsh"><b>${t('fsTitle')}</b> <span>${so ? t('fsSO') : t('fsHint')}</span></p><div class="fsg">${col(1)}${col(2)}</div>`;
+  if (key) { const el = box.querySelector(`[data-key="${key}"]`); if (el) el.focus(); }
+}
+
 function openFinal(id) {
   const r = EV.rows.find((x) => x.g.id === id);
   dlgGame = r;
@@ -577,6 +638,9 @@ function openFinal(id) {
   $('#dREG').textContent = t('regWon'); $('#dOT').textContent = t('otWon'); $('#dSO').textContent = 'shootout';
   $('#fok').textContent = t('save'); $('#fcancel').textContent = t('cancel');
   $('#ferr').textContent = '';
+  const gl = (GS[id] && GS[id].goals) || [];
+  for (const side of [1, 2]) FS[side] = gl.filter((x) => x.t === side).sort((a, b) => (a.min ?? 99) - (b.min ?? 99)).map((x) => ({ p: x.p || '', min: x.min }));
+  renderFS();
   d.showModal();
   $('#f1').focus();
 }
@@ -588,8 +652,11 @@ function saveFinal(ev) {
   if (!(g1 >= 0 && g2 >= 0)) { $('#ferr').textContent = t('errNum'); return; }
   if (dec === 'REG' && g1 === g2) { $('#ferr').textContent = t('errReg'); return; }
   if (dec !== 'REG' && Math.abs(g1 - g2) !== 1) { $('#ferr').textContent = t('errOt'); return; }
+  renderFS();
+  if (PLAYERS && [1, 2].some((s) => FS[s].length > fsNeed(s))) { $('#ferr').textContent = t('errSc'); return; }
+  const sc = PLAYERS ? { sc: JSON.stringify([1, 2].flatMap((s) => FS[s].map((x) => [s, x.p || '', x.min ?? null]))) } : {};
   $('#dlg').close();
-  act(() => store.add({ a: 'final', g: dlgGame.g.id, g1, g2, dec }));
+  act(() => store.add({ a: 'final', g: dlgGame.g.id, g1, g2, dec, ...sc }));
 }
 
 // ------------------------------------------------------------------ events
@@ -619,6 +686,8 @@ document.addEventListener('click', (ev) => {
     case 'tsteam': pref.tsTeam = b.dataset.v; localStorage.setItem('wjc.tsTeam', pref.tsTeam); renderTeamScorers(); break;
     case 'nudge': { const k = b.dataset.k, d = +b.dataset.d; const v = d ? Math.round(((+NUDGE[k] || 0) + d) * 100) / 100 : 0; act(() => store.nudge(k, Math.abs(v) < 1e-9 ? 0 : Math.max(-3, Math.min(3, v)))); break; }
     case 'finaldlg': openFinal(g); break;
+    case 'fsdel': { const L = FS[b.dataset.side]; L[+b.dataset.i] = { ...L[+b.dataset.i], p: '' }; $('#ferr').textContent = ''; renderFS(); break; }
+    case 'fsadd': { const f = $(b.dataset.side === '1' ? '#f1' : '#f2'), o = $(b.dataset.side === '1' ? '#f2' : '#f1'); f.value = Math.min(40, (parseInt(f.value, 10) || 0) + 1); if (o.value === '') o.value = 0; renderFS(); break; }
     case 'reopen': act(() => store.add({ a: 'reopen', g })); break;
     case 'reset': if (confirm(t('confirmReset'))) act(() => store.add({ a: 'reset', g })); break;
     case 'undo': act(() => store.remove(b.dataset.id)); break;
@@ -679,6 +748,9 @@ async function main() {
     worker.onerror = () => { worker = null; runSim(); };
   } catch { worker = null; }
   $('#dlgform').addEventListener('submit', saveFinal);
+  $('#dlgform').addEventListener('input', (ev) => { const x = ev.target; $('#ferr').textContent = '';
+    if (x.tagName === 'SELECT') FS[x.dataset.side][+x.dataset.i].p = x.value;
+    renderFS(); });
   $('#fcancel').addEventListener('click', () => $('#dlg').close());
   $('#lcancel').addEventListener('click', () => $('#ldlg').close());
   $('#lgoogle').addEventListener('click', async () => {

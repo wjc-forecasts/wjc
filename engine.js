@@ -408,6 +408,11 @@ export function makeEngine(M) {
 // ------------------------------------------------------------------ the shared action log
 // Each entry: {a: 'live'|'goal'|'ungoal'|'final'|'reopen'|'reset', g: game id, ...}. Entry ids sort in time
 // order. The game states are the fold of the log, so undo is removing the newest entry.
+// A 'final' entry may carry sc, the full scorer list of the game as a JSON string [[side, player id | '', minute | null], ...]
+// (a string, because the database drops empty lists); it replaces the goals entered live. '' = goal without a named scorer.
+function parseScorers(id, sc) {
+  try { return JSON.parse(sc).map(([t, p, min], i) => ({ id: `${id}:${i}`, t, ...(min != null ? { min } : {}), ...(p ? { p } : {}) })); } catch { return null; }
+}
 export function foldLog(log) {
   const st = {};
   const ids = Object.keys(log || {}).sort();
@@ -423,7 +428,10 @@ export function foldLog(log) {
         g.status = 'live';
         break;
       case 'ungoal': g.goals = g.goals.filter((x) => x.id !== e.goal); break;
-      case 'final': Object.assign(g, { status: 'final', g1: e.g1, g2: e.g2, dec: e.dec }); break;
+      case 'final':
+        Object.assign(g, { status: 'final', g1: e.g1, g2: e.g2, dec: e.dec });
+        if (typeof e.sc === 'string') g.goals = parseScorers(id, e.sc) || g.goals;
+        break;
       case 'reopen': if (g.status === 'final') { g.status = 'live'; delete g.g1; delete g.g2; delete g.dec; } break;
       case 'reset': st[e.g] = { status: 'scheduled', goals: [] }; break;
       default: break;
