@@ -101,6 +101,9 @@ table.st,table.ch{width:100%;border-collapse:collapse;font-variant-numeric:tabul
 .gw.stale{opacity:.55}
 .ts{max-width:560px}.ts th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:6px}.ts th:first-child{text-align:left}.ts td.gs{font-size:17px}.ts td small{display:block;margin:3px 0 0}
 .seg.tt{flex-wrap:wrap;margin-bottom:10px}.seg.tt button{display:inline-flex;align-items:center;gap:6px}.ts td small{color:var(--mut)}
+.xh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 10px}.xh .gwt{margin:0}
+.xbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px}.xl{font:inherit;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}.xl:hover{background:var(--soft)}
+.u18{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;background:#0e8a5f;color:#fff;font-size:11px;font-weight:600;line-height:17px;vertical-align:1px}.pill .u18{margin-left:5px}
 .slist{display:flex;flex-wrap:wrap;gap:8px;max-height:60vh;overflow:auto}.slist .sg{flex-basis:100%;margin:6px 0 0;font-size:13px;color:var(--mut)}.slist .pill{font-size:15px}.slist .other{opacity:.8}
 .ch th:nth-child(3),.ch td:nth-child(3){background:light-dark(#f5f7fd,#171a26)}
 .ch td:first-child small{font-size:12px}
@@ -163,13 +166,14 @@ footer{color:var(--mut);font-size:14px}
   <div class="head"><div><h2 id="chTitle"></h2><p id="chNote"></p></div>
     <div class="ctl"><div class="seg lite" id="view2"></div>
     <label class="mg lite"><span id="mlabelOut">Margin</span><input id="marginOut" type="number" min="0" max="60" step="0.5" inputmode="decimal"> %</label></div></div>
+  <div class="xbar"><button class="xl" data-act="xlsx" data-v="ch">Excel</button><button class="xl" data-act="xlsx" data-v="all">Excel · all tables</button></div>
   <div id="chances" class="scroll"></div>
-  <h3 id="gwTitle" class="gwt"></h3>
+  <div class="xh"><h3 id="gwTitle" class="gwt"></h3><button class="xl" data-act="xlsx" data-v="gw">Excel</button></div>
   <div id="gwin" class="gwg"></div>
-  <h3 id="tsTitle" class="gwt"></h3>
+  <div class="xh"><h3 id="tsTitle" class="gwt"></h3><button class="xl" data-act="xlsx" data-v="ts">Excel</button></div>
   <p id="tsNote" class="mut note"></p>
   <div id="tsBox"></div>
-  <h3 id="ttTitle" class="gwt"></h3>
+  <div class="xh"><h3 id="ttTitle" class="gwt"></h3><button class="xl" data-act="xlsx" data-v="tt">Excel</button></div>
   <div id="ttBox"></div>
 </div></section>
 

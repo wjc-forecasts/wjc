@@ -2,6 +2,7 @@
 import { makeEngine, foldLog, priceDecimal, formatOdds, powerMargin } from './engine.js';
 import { firebaseConfig, DB_ROOT } from './config.js';
 import { flag } from './flags.js';
+import { downloadXlsx } from './xlsx.js';
 
 const FB_VER = '10.12.2';
 const N_SIM = 20000;
@@ -33,6 +34,7 @@ const TXT = {
     tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
     tsNote: 'Each listed player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); other squad players share the rest by club scoring; goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
     ttTitle: 'Top goalscorer by team', fwdShort: 'forward', defShort: 'defence',
+    u18Tip: 'Under 18: born 2009 or later', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
     whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
@@ -76,6 +78,9 @@ const team = (c) => (c ? M.teams[c].en : '');
 const pct = (p) => (p == null ? '—' : p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 const price = (p) => formatOdds(priceDecimal(p, pref.margin / 100), pref.odds);
 const priceQ = (q) => formatOdds(q > 0 && q < 1 ? 1 / q : null, pref.odds);
+// U18 badge: born 2009 or later (still eligible for the U18 Worlds in 2027)
+const U18_BORN = 2009;
+const u18 = (pl) => (pl && pl.born >= U18_BORN ? ` <span class="u18" title="${t('u18Tip')}">U18</span>` : '');
 // implied probabilities for every outright cell, power method per column over the whole field (per group for
 // 'first'); each column carries the same total overround: implied probabilities add up to fair total + margin
 function impliedOut(C, cols) {
@@ -376,7 +381,7 @@ function goalClick(g, side) {
   $('#sdlgT').innerHTML = `${flag(tm)} ${t('whoScored')} · ${esc(team(tm))} ${CLOCK[g] ?? 0}′`;
   const sur = (n) => n.split(' ').slice(1).join(' ') || n;
   const grp = (pos, lab) => { const g = list.filter((q) => (q.pos || 'F') === pos).sort((x, y) => sur(x.name).localeCompare(sur(y.name)));
-    return g.length ? `<p class="sg">${lab}</p>${g.map((q) => `<button type="button" class="pill" data-act="scorer" data-p="${q.id}">${esc(q.name)}</button>`).join('')}` : ''; };
+    return g.length ? `<p class="sg">${lab}</p>${g.map((q) => `<button type="button" class="pill" data-act="scorer" data-p="${q.id}">${esc(q.name)}${u18(q)}</button>`).join('')}` : ''; };
   $('#slist').innerHTML = grp('F', t('forwards')) + grp('D', t('defence'))
     + `<p class="sg"></p><button type="button" class="pill other" data-act="scorer" data-p="">${t('otherScorer')}</button>`;
   d.showModal();
@@ -384,6 +389,8 @@ function goalClick(g, side) {
 
 function renderScorers(C) {
   const box = $('#tsBox');
+  const xb = document.querySelector('.xl[data-v="ts"]'), xt = document.querySelector('.xl[data-v="tt"]');
+  xb.hidden = xt.hidden = !(PLAYERS && SIM && SIM.topScorer);
   if (!PLAYERS || !SIM || !SIM.topScorer) { box.innerHTML = ''; $('#tsTitle').textContent = ''; $('#tsNote').textContent = ''; return; }
   $('#tsTitle').textContent = t('tsTitle');
   $('#tsNote').textContent = t('tsNote');
@@ -391,7 +398,7 @@ function renderScorers(C) {
   const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 60);
   box.innerHTML = `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
-    return `<tr><td><div class="tn">${flag(pl.team)}<div><b>${esc(pl.name)}</b><small>${pl.team}</small></div></div></td><td class="gs">${sc[r.id] || 0}</td>
+    return `<tr><td><div class="tn">${flag(pl.team)}<div><b>${esc(pl.name)}</b>${u18(pl)}<small>${pl.team}</small></div></div></td><td class="gs">${sc[r.id] || 0}</td>
       <td>${r.p >= 0.001 && r.p < 1 ? `<b class="o">${priceQ(r.q)}</b>` : '<b class="o none">—</b>'}<small>${pct(r.p)}</small></td></tr>`; }).join('')}</tbody></table>`;
   renderTeamScorers();
 }
@@ -409,8 +416,68 @@ function renderTeamScorers() {
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p >= 0.001 || sc[r.id]).sort((x, y) => y.p - x.p).slice(0, 15);
   const tabs = `<div class="seg lite tt">${teams.map((k) => `<button data-act="tsteam" data-v="${k}" aria-pressed="${k === pref.tsTeam}">${flag(k)} ${k}</button>`).join('')}</div>`;
   box.innerHTML = tabs + `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
-    return `<tr><td><b>${esc(pl.name)}</b><small>${pl.pos === 'D' ? t('defShort') : t('fwdShort')}</small></td><td class="gs">${sc[r.id] || 0}</td>
+    return `<tr><td><b>${esc(pl.name)}</b>${u18(pl)}<small>${pl.pos === 'D' ? t('defShort') : t('fwdShort')}</small></td><td class="gs">${sc[r.id] || 0}</td>
       <td>${r.p >= 0.001 && r.p < 1 ? `<b class="o">${priceQ(r.q)}</b>` : '<b class="o none">—</b>'}<small>${pct(r.p)}</small></td></tr>`; }).join('')}</tbody></table>`;
+}
+
+const OUT_COLS = ['gold', 'final', 'medal', 'SF', 'QF', 'first', 'relegated'];
+const outHead = () => ({ first: t('first'), QF: t('QF'), SF: t('SF'), final: t('finalC'), gold: t('gold'), medal: t('medal'), relegated: t('relegated') });
+
+// ---------- Excel export: the same numbers as the tables, decimal odds, probabilities as numbers ----------
+const r2 = (x) => Math.round(x * 100) / 100, r4 = (x) => Math.round(x * 1e4) / 1e4;
+const xlP = (p) => ({ v: r4(p), s: 'pct' });
+const xlO = (p, q) => [{ v: p > 0 && p < 1 ? r2(1 / p) : null, s: 'odds' }, { v: q > 0 && q < 1 && p > 0 && p < 1 ? r2(1 / q) : null, s: 'odds' }];
+const H = (...xs) => xs.map((v) => ({ v, s: 'h' }));
+function xlTop(title) {
+  return [[{ v: `World Juniors 2027 · ${title}`, s: 'b' }], [`View: ${pref.view === 'book' ? "Book's thoughts" : 'Our model'}`],
+    [`Margin: ${pref.marginOut} % (power method). Fair = 1 / probability; Odds = with margin.`],
+    [`Exported ${new Date().toLocaleString('en-GB')}; ${N_SIM.toLocaleString('en-GB')} simulated tournaments; results and goals entered so far are included.`], []];
+}
+function xlChances() {
+  const C = SIM.chances, Q = impliedOut(C, OUT_COLS), head = outHead();
+  const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
+  const top = xlTop(t('chances'));
+  return { name: 'Tournament', freeze: top.length + 1, cols: [16, 6, 6, 8, 6, ...OUT_COLS.flatMap(() => [9, 8, 8])],
+    rows: [...top, H('Team', 'Code', 'Group', 'Rating', '±', ...OUT_COLS.flatMap((c) => [`${head[c]} %`, `${head[c]} fair`, `${head[c]} odds`])),
+      ...order.map((k) => [team(k), k, M.teams[k].group, { v: r2(EV.ratings[k].m), s: 'odds' }, { v: r2(Math.sqrt(EV.ratings[k].P)), s: 'odds' },
+        ...OUT_COLS.flatMap((c) => [xlP(C[k][c]), ...xlO(C[k][c], Q[k][c])])])] };
+}
+function xlGroupWinner() {
+  const C = SIM.chances, Q = impliedOut(C, OUT_COLS), top = xlTop(t('gwTitle'));
+  const ks = Object.keys(C).sort((a, b) => M.teams[a].group.localeCompare(M.teams[b].group) || C[b].first - C[a].first);
+  return { name: 'Group winner', freeze: top.length + 1, cols: [7, 16, 6, 9, 8, 8],
+    rows: [...top, H('Group', 'Team', 'Code', 'Win %', 'Fair', 'Odds'), ...ks.map((k) => [M.teams[k].group, team(k), k, xlP(C[k].first), ...xlO(C[k].first, Q[k].first)])] };
+}
+const plCols = (pl, sc) => [pl.name, pl.team, pl.pos === 'D' ? 'D' : 'F', pl.born ?? null, pl.born >= U18_BORN ? 'U18' : null, sc[pl.id] || 0];
+function xlTopScorer() {
+  const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
+  const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p > 0 || sc[r.id]).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0));
+  const top = xlTop(t('tsTitle'));
+  return { name: 'Top goalscorer', freeze: top.length + 1, cols: [6, 28, 6, 5, 6, 5, 7, 9, 8, 8],
+    rows: [...top, H('Rank', 'Player', 'Team', 'Pos', 'Born', 'U18', 'Goals', 'Win %', 'Fair', 'Odds'),
+      ...rows.map((r, i) => [i + 1, ...plCols(PNAME[r.id], sc), xlP(r.p), ...xlO(r.p, r.q)])] };
+}
+function xlTeamScorers() {
+  const sc = scoredByPlayer(), m = pref.marginOut / 100, top = xlTop(t('ttTitle')), out = [];
+  const teams = Object.keys(SIM.teamTop).sort((x, y) => M.teams[x].group.localeCompare(M.teams[y].group) || M.teams[x].seed - M.teams[y].seed);
+  for (const k of teams) {
+    const T = SIM.teamTop[k], ids = Object.keys(T).filter((id) => id !== '_field' && PNAME[id]), ps = ids.map((id) => T[id]);
+    const q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+    ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p > 0 || sc[r.id]).sort((x, y) => y.p - x.p)
+      .forEach((r, i) => out.push([i + 1, ...plCols(PNAME[r.id], sc), xlP(r.p), ...xlO(r.p, r.q)]));
+  }
+  return { name: 'Top scorer by team', freeze: top.length + 1, cols: [6, 28, 6, 5, 6, 5, 7, 9, 8, 8],
+    rows: [...top, H('Rank', 'Player', 'Team', 'Pos', 'Born', 'U18', 'Goals', 'Win %', 'Fair', 'Odds'), ...out] };
+}
+function exportXlsx(kind) {
+  if (!SIM || (kind !== 'ch' && kind !== 'gw' && (!PLAYERS || !SIM.topScorer))) { alert(t('xlWait')); return; }
+  const make = { ch: xlChances, gw: xlGroupWinner, ts: xlTopScorer, tt: xlTeamScorers };
+  const list = kind === 'all' ? ['ch', 'gw', ...(PLAYERS && SIM.topScorer ? ['ts', 'tt'] : [])] : [kind];
+  const d = new Date(), z = (x) => String(x).padStart(2, '0');
+  const stamp = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`;
+  const name = { ch: 'tournament', gw: 'group-winner', ts: 'top-goalscorer', tt: 'top-goalscorer-by-team', all: 'outrights' }[kind];
+  downloadXlsx(`wjc2027-${name}-${pref.view === 'book' ? 'book' : 'model'}-${stamp}.xlsx`, list.map((k) => make[k]()));
 }
 
 function renderChances() {
@@ -422,8 +489,7 @@ function renderChances() {
   if (document.activeElement !== mo) mo.value = pref.marginOut;
   const box = $('#chances');
   if (!SIM) { box.innerHTML = `<p class="mut">${t('computing')}</p>`; return; }
-  const cols = ['gold', 'final', 'medal', 'SF', 'QF', 'first', 'relegated'];
-  const head = { first: t('first'), QF: t('QF'), SF: t('SF'), final: t('finalC'), gold: t('gold'), medal: t('medal'), relegated: t('relegated') };
+  const cols = OUT_COLS, head = outHead();
   const C = SIM.chances, Q = impliedOut(C, cols);
   const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
   box.innerHTML = `<table class="ch ${SIM.stale ? 'stale' : ''}"><thead><tr><th>Team</th><th>${t('rating')}</th>${cols.map((c) => `<th>${head[c]}</th>`).join('')}</tr></thead><tbody>
@@ -433,6 +499,7 @@ function renderChances() {
     </tbody></table>`;
   // Group winner market: same numbers as the 'first in group' column, one list per group, margin spread per group
   $('#gwTitle').textContent = t('gwTitle');
+  for (const b of document.querySelectorAll('button.xl')) b.textContent = b.dataset.v === 'all' ? t('xlAll') : t('xl');
   const groups = [...new Set(Object.values(M.teams).map((x) => x.group))].sort();
   $('#gwin').innerHTML = groups.map((g) => {
     const ks = Object.keys(C).filter((k) => M.teams[k].group === g).sort((a, b) => C[b].first - C[a].first || M.teams[a].seed - M.teams[b].seed);
@@ -546,6 +613,7 @@ document.addEventListener('click', (ev) => {
     case 'min': setMinute(g, (CLOCK[g] ?? 0) + +b.dataset.d); break;
     case 'minto': setMinute(g, +b.dataset.v); break;
     case 'line': moveLine(g, b.dataset.k, +b.dataset.d); break;
+    case 'xlsx': exportXlsx(b.dataset.v); break;
     case 'tsteam': pref.tsTeam = b.dataset.v; localStorage.setItem('wjc.tsTeam', pref.tsTeam); renderTeamScorers(); break;
     case 'nudge': { const k = b.dataset.k, d = +b.dataset.d; const v = d ? Math.round(((+NUDGE[k] || 0) + d) * 100) / 100 : 0; act(() => store.nudge(k, Math.abs(v) < 1e-9 ? 0 : Math.max(-3, Math.min(3, v)))); break; }
     case 'finaldlg': openFinal(g); break;
