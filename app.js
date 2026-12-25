@@ -1,5 +1,5 @@
 // WJC 2027 site: page logic. Model maths are in engine.js.
-import { makeEngine, foldLog, priceDecimal, formatOdds } from './engine.js';
+import { makeEngine, foldLog, priceDecimal, formatOdds, powerMargin } from './engine.js';
 import { firebaseConfig, DB_ROOT } from './config.js';
 import { flag } from './flags.js';
 
@@ -27,7 +27,7 @@ const TXT = {
     minute: 'Minute', ot: 'OT', so: 'SO', otWon: 'overtime', regWon: 'regulation',
     standings: 'Standings', standNote: 'IIHF rules: points 3-2-1-0; ties by head-to-head points, goal difference and goals, then results against the best team outside the tie, then seeding.',
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
-    chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute.`,
+    chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
     undo: 'Undo', undoLast: 'Undo last change', nothing: 'No changes yet.', you: 'you', other: 'other editor',
@@ -66,7 +66,21 @@ const gameById = {};
 const team = (c) => (c ? M.teams[c].en : '');
 const pct = (p) => (p == null ? '—' : p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 const price = (p) => formatOdds(priceDecimal(p, pref.margin / 100), pref.odds);
-const priceOut = (p) => formatOdds(priceDecimal(p, pref.marginOut / 100), pref.odds);
+const priceQ = (q) => formatOdds(q > 0 && q < 1 ? 1 / q : null, pref.odds);
+// implied probabilities for every outright cell, power method per column over the whole field (per group for
+// 'first'); each column carries the same total overround: implied probabilities add up to fair total + margin
+function impliedOut(C, cols) {
+  const m = pref.marginOut / 100, Q = Object.fromEntries(Object.keys(C).map((k) => [k, {}]));
+  const field = (c, keys) => {
+    const ps = keys.map((k) => C[k][c]), q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+    keys.forEach((k, i) => { Q[k][c] = q[i]; });
+  };
+  for (const c of cols) {
+    if (c !== 'first') field(c, Object.keys(C));
+    else for (const g of new Set(Object.values(M.teams).map((x) => x.group))) field(c, Object.keys(C).filter((k) => M.teams[k].group === g));
+  }
+  return Q;
+}
 const signed = (x) => (x >= 0 ? `+${x.toFixed(2)}` : `−${(-x).toFixed(2)}`);
 const fmtTime = (iso) => new Intl.DateTimeFormat(pref.lang, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const fmtDay = (d, long) => new Intl.DateTimeFormat(pref.lang, { weekday: 'short', day: 'numeric', month: long ? 'long' : 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
@@ -320,12 +334,12 @@ function renderChances() {
   if (!SIM) { box.innerHTML = `<p class="mut">${t('computing')}</p>`; return; }
   const cols = ['gold', 'final', 'medal', 'SF', 'QF', 'first', 'relegated'];
   const head = { first: t('first'), QF: t('QF'), SF: t('SF'), final: t('finalC'), gold: t('gold'), medal: t('medal'), relegated: t('relegated') };
-  const C = SIM.chances;
+  const C = SIM.chances, Q = impliedOut(C, cols);
   const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
   box.innerHTML = `<table class="ch ${SIM.stale ? 'stale' : ''}"><thead><tr><th>Team</th><th>${t('rating')}</th>${cols.map((c) => `<th>${head[c]}</th>`).join('')}</tr></thead><tbody>
     ${order.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b><small>${k} · ${M.teams[k].group}</small></div></div></td>
       <td>${signed(EV.ratings[k].m)}<small>± ${Math.sqrt(EV.ratings[k].P).toFixed(2)}</small></td>
-      ${cols.map((c) => `<td class="${C[k][c] === 1 ? 'sure' : ''}">${C[k][c] >= 0.001 && C[k][c] < 1 ? `<b class="o">${priceOut(C[k][c])}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k][c])}</small></td>`).join('')}</tr>`).join('')}
+      ${cols.map((c) => `<td class="${C[k][c] === 1 ? 'sure' : ''}">${C[k][c] >= 0.001 && C[k][c] < 1 ? `<b class="o">${priceQ(Q[k][c])}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k][c])}</small></td>`).join('')}</tr>`).join('')}
     </tbody></table>`;
 }
 

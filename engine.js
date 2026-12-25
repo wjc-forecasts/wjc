@@ -391,6 +391,22 @@ export function priceDecimal(p, margin) {
   return 1 / q;
 }
 
+// Margin spread the way bookmakers usually price outrights (power method): implied q_i = p_i^e with one exponent
+// e <= 1 per market, chosen so that the implied probabilities add up to the target (default (1 + margin) x fair total). Favourites get
+// little margin, long shots a lot. Falls back to a flat margin when that total cannot be reached.
+export function powerMargin(ps, margin, target = null) {
+  const S = ps.reduce((a, p) => a + p, 0);
+  if (target == null) target = S * (1 + margin);
+  const flat = ps.map((p) => p * (target / S));
+  if (!(margin > 0) || !(S > 0)) return ps.slice();
+  const f = (e) => ps.reduce((a, p) => a + (p > 0 ? p ** e : 0), 0);
+  if (f(0.02) < target) return flat;
+  let lo = 0.02, hi = 1;
+  for (let i = 0; i < 60; i++) { const e = (lo + hi) / 2; if (f(e) > target) lo = e; else hi = e; }
+  const e = (lo + hi) / 2;
+  return ps.map((p) => (p > 0 ? p ** e : 0));
+}
+
 export function formatOdds(dec, style) {
   if (dec == null) return '—';
   if (style === 'american') {
