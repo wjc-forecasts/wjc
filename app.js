@@ -43,7 +43,7 @@ const TXT = {
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
-    undo: 'Undo', undoLast: 'Undo last change', nothing: 'No changes yet.', you: 'you', other: 'other editor',
+    undo: 'Undo', undoLast: 'Undo last change', close: 'Close', nothing: 'No changes yet.', you: 'you', other: 'other editor',
     hLive: 'Started', hGoal: 'Goal', hUngoal: 'Removed goal', hFinal: 'Final', hReopen: 'Reopened', hReset: 'Reset',
     save: 'Save final', cancel: 'Cancel', decided: 'Decided in', errReg: 'A game decided in regulation cannot end level.',
     errOt: 'After overtime or a shootout the winner leads by exactly one goal (the shootout counts as one goal).',
@@ -110,7 +110,7 @@ function newLocalId() { return Date.now().toString(36).padStart(10, '0') + Math.
 function localStore() {
   const key = 'wjc2027.log.v1';
   const read = () => { try { return JSON.parse(localStorage.getItem(key)) || { log: {}, clock: {} }; } catch { return { log: {}, clock: {} }; } };
-  const pull = () => { const d = read(); LOG = d.log || {}; CLOCK = d.clock || {}; NUDGE = d.nudge || {}; onData(); };
+  const pull = () => { const d = read(); LOG = d.log || {}; CLOCK = d.clock || {}; NUDGE = d.nudge || {}; dataIn = true; onData(); };
   const change = (f) => { const d = read(); d.nudge = d.nudge || {}; f(d); localStorage.setItem(key, JSON.stringify(d)); LOG = d.log; CLOCK = d.clock; NUDGE = d.nudge; onData(); };
   addEventListener('storage', (e) => { if (e.key === key) pull(); });
   setTimeout(pull, 0);
@@ -140,7 +140,7 @@ async function firebaseStore() {
     signOut: () => au.signOut(auth),
   };
   au.onAuthStateChanged(auth, (u) => { user = u; s.me = u ? u.uid.slice(0, 8) : null; renderAll(); });
-  db.onValue(db.ref(d, DB_ROOT), (snap) => { const v = snap.val() || {}; LOG = v.log || {}; CLOCK = v.clock || {}; NUDGE = v.nudge || {}; onData(); });
+  db.onValue(db.ref(d, DB_ROOT), (snap) => { const v = snap.val() || {}; LOG = v.log || {}; CLOCK = v.clock || {}; NUDGE = v.nudge || {}; dataIn = true; onData(); });
   db.onValue(db.ref(d, '.info/connected'), (snap) => { connected = !!snap.val(); renderTop(); });
   return s;
 }
@@ -164,6 +164,7 @@ function applyNudges() {
 function onData() {
   applyNudges();
   ({ st: GS, ids: IDS } = foldLog(LOG));
+  if (undoSeen === null && dataIn) undoSeen = IDS.at(-1) ?? '';
   EV = E.evaluate(GS, CLOCK);
   if (!pref.day) pref.day = defaultDay();
   renderAll();
@@ -564,16 +565,20 @@ function renderHistory() {
   $('#hTitle').textContent = t('history');
   $('#hNote').textContent = t('histNote');
   const ids = [...IDS].reverse().slice(0, 60);
-  $('#hist').innerHTML = ids.length ? `<ol>${ids.map((id) => `<li><span>${esc(label(id))}</span><small>${ago(LOG[id].ts)}${who(LOG[id]) ? ` · ${who(LOG[id])}` : ''}</small></li>`).join('')}</ol>` : `<p class="mut">${t('nothing')}</p>`;
+  $('#hist').innerHTML = ids.length ? `<ol>${ids.map((id, i) => `<li><span>${esc(label(id))}${i === 0 && store && store.canEdit() ? ` <button class="link" data-act="undo" data-id="${id}">${t('undoLast')}</button>` : ''}</span><small>${ago(LOG[id].ts)}${who(LOG[id]) ? ` · ${who(LOG[id])}` : ''}</small></li>`).join('')}</ol>` : `<p class="mut">${t('nothing')}</p>`;
 }
 
+// the bar at the bottom shows a new change for a few seconds; after that Undo stays next to the newest line of 'Changes'
+const UNDO_MS = 8000;
+let undoSeen = null, undoShown = null, undoTimer = null, dataIn = false;      // changes already there when the page opens are not announced
+function hideUndo() { undoShown = null; clearTimeout(undoTimer); $('#undo').hidden = true; }
 function renderUndo() {
-  const bar = $('#undo');
-  const ed = store && store.canEdit();
-  if (!ed || !IDS.length) { bar.hidden = true; return; }
-  const id = IDS.at(-1);
+  const bar = $('#undo'), id = IDS.at(-1) ?? '';
+  if (undoSeen !== null && id > undoSeen) { undoShown = id; clearTimeout(undoTimer); undoTimer = setTimeout(hideUndo, UNDO_MS); }
+  if (undoSeen !== null) undoSeen = id;
+  if (!(store && store.canEdit()) || !id || undoShown !== id) { hideUndo(); return; }
   bar.hidden = false;
-  bar.innerHTML = `<span>${esc(label(id))}</span><button class="pill solid" data-act="undo" data-id="${id}">${t('undo')}</button>`;
+  bar.innerHTML = `<span>${esc(label(id))}</span><button class="pill solid" data-act="undo" data-id="${id}">${t('undo')}</button><button class="x" data-act="undohide" aria-label="${t('close')}" title="${t('close')}">×</button>`;
 }
 
 function renderAbout() {
@@ -690,6 +695,7 @@ document.addEventListener('click', (ev) => {
     case 'fsadd': { const f = $(b.dataset.side === '1' ? '#f1' : '#f2'), o = $(b.dataset.side === '1' ? '#f2' : '#f1'); f.value = Math.min(40, (parseInt(f.value, 10) || 0) + 1); if (o.value === '') o.value = 0; renderFS(); break; }
     case 'reopen': act(() => store.add({ a: 'reopen', g })); break;
     case 'reset': if (confirm(t('confirmReset'))) act(() => store.add({ a: 'reset', g })); break;
+    case 'undohide': hideUndo(); break;
     case 'undo': act(() => store.remove(b.dataset.id)); break;
     default: break;
   }
