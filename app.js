@@ -413,9 +413,9 @@ function renderTeamScorers() {
   const teams = Object.keys(SIM.teamTop).sort((x, y) => M.teams[x].group.localeCompare(M.teams[y].group) || M.teams[x].seed - M.teams[y].seed);
   if (!teams.includes(pref.tsTeam)) pref.tsTeam = teams[0];
   const T = SIM.teamTop[pref.tsTeam], sc = scoredByPlayer();
-  const ids = Object.keys(T).filter((id) => id !== '_field'), ps = ids.map((id) => T[id]);
+  const ids = PLAYERS.players.filter((q) => q.team === pref.tsTeam).map((q) => q.id), ps = ids.map((id) => T[id] || 0);   // the whole squad
   const m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
-  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p >= 0.001 || sc[r.id]).sort((x, y) => y.p - x.p).slice(0, 15);
+  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0));
   const tabs = `<div class="seg lite tt">${teams.map((k) => `<button data-act="tsteam" data-v="${k}" aria-pressed="${k === pref.tsTeam}">${flag(k)} ${k}</button>`).join('')}</div>`;
   box.innerHTML = tabs + `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
     return `<tr><td><b>${esc(pl.name)}</b>${u18(pl)}<small>${pl.pos === 'D' ? t('defShort') : t('fwdShort')}</small></td><td class="gs">${sc[r.id] || 0}</td>
@@ -464,9 +464,9 @@ function xlTeamScorers() {
   const sc = scoredByPlayer(), m = pref.marginOut / 100, top = xlTop(t('ttTitle')), out = [];
   const teams = Object.keys(SIM.teamTop).sort((x, y) => M.teams[x].group.localeCompare(M.teams[y].group) || M.teams[x].seed - M.teams[y].seed);
   for (const k of teams) {
-    const T = SIM.teamTop[k], ids = Object.keys(T).filter((id) => id !== '_field' && PNAME[id]), ps = ids.map((id) => T[id]);
+    const T = SIM.teamTop[k], ids = PLAYERS.players.filter((x) => x.team === k).map((x) => x.id), ps = ids.map((id) => T[id] || 0);
     const q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
-    ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p > 0 || sc[r.id]).sort((x, y) => y.p - x.p)
+    ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p)
       .forEach((r, i) => out.push([i + 1, ...plCols(PNAME[r.id], sc), xlP(r.p), ...xlO(r.p, r.q)]));
   }
   return { name: 'Top scorer by team', freeze: top.length + 1, cols: [6, 28, 6, 5, 6, 5, 7, 9, 8, 8],
