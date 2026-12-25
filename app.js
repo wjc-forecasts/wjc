@@ -31,8 +31,8 @@ const TXT = {
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
     gwTitle: 'Group winner', group: 'Group',
     tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
-    tsNote: 'Each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
-    whoScored: 'Who scored?', otherScorer: 'Other / not sure',
+    tsNote: 'Each listed player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); other squad players share the rest by club scoring; goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
+    whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
@@ -175,7 +175,7 @@ function scoredByPlayer() {
   for (const g of Object.values(GS)) for (const x of g.goals || []) if (x.p) out[x.p] = (out[x.p] || 0) + 1;
   return out;
 }
-function playersArg() { return PLAYERS ? { list: PLAYERS.players.map(({ id, team, share }) => ({ id, team, share })), scored: scoredByPlayer() } : null; }
+function playersArg() { return PLAYERS ? { list: PLAYERS.players.map(({ id, team, share }) => ({ id, team, share })), scored: scoredByPlayer(), fullTeams: PLAYERS.fullTeams || [] } : null; }
 
 function days() { return [...new Set(M.games.map((g) => g.date))].sort(); }
 function defaultDay() {
@@ -372,8 +372,11 @@ function goalClick(g, side) {
   const d = $('#sdlg');
   d.dataset.g = g; d.dataset.t = side;
   $('#sdlgT').innerHTML = `${flag(tm)} ${t('whoScored')} · ${esc(team(tm))} ${CLOCK[g] ?? 0}′`;
-  $('#slist').innerHTML = [...list].sort((x, y) => x.name.localeCompare(y.name)).map((q) => `<button type="button" class="pill" data-act="scorer" data-p="${q.id}">${esc(q.name)}</button>`).join('')
-    + `<button type="button" class="pill other" data-act="scorer" data-p="">${t('otherScorer')}</button>`;
+  const sur = (n) => n.split(' ').slice(1).join(' ') || n;
+  const grp = (pos, lab) => { const g = list.filter((q) => (q.pos || 'F') === pos).sort((x, y) => sur(x.name).localeCompare(sur(y.name)));
+    return g.length ? `<p class="sg">${lab}</p>${g.map((q) => `<button type="button" class="pill" data-act="scorer" data-p="${q.id}">${esc(q.name)}</button>`).join('')}` : ''; };
+  $('#slist').innerHTML = grp('F', t('forwards')) + grp('D', t('defence'))
+    + `<p class="sg"></p><button type="button" class="pill other" data-act="scorer" data-p="">${t('otherScorer')}</button>`;
   d.showModal();
 }
 

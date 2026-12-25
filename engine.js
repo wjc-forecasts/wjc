@@ -275,7 +275,7 @@ export function makeEngine(M) {
 
   // players (optional): {list: [{id, team, share}], scored: {id: goals}, field: F} -> also returns topScorer
   // {id: chance, _field: chance of an unlisted player}, dead heat shared. The rest of each team's share goes to F
-  // equal unlisted players (default 8), who also compete. New goals of a team in a run are given to its players by their shares (the rest to others);
+  // equal unlisted players (default 8), who also compete; not for teams in players.fullTeams. New goals of a team in a run are given to its players by their shares (the rest to others);
   // the extra goal of a game won after regulation is a real goal with chance P_OT_GOAL, else a shootout.
   function simulate(ev, n = 20000, seedValue = 2027, players = null) {
     const rng = mulberry32(seedValue);
@@ -294,6 +294,7 @@ export function makeEngine(M) {
     if (PL) for (const q of PL) { (byTeam[q.team] ||= []).push(q); topS[q.id] = 0; }
     const FIELD = PL ? (players.field ?? 8) : 0;
     if (PL) topS._field = 0;
+    const FULL = new Set((players && players.fullTeams) || []);   // teams whose whole roster is listed: no unlisted players
     const credit = (t1, t2, r, b1, b2) => {      // goals scored in this run on top of the b1:b2 already entered
       let x = r.g1, y = r.g2;
       if (r.dec !== 'REG') { if (x > y) x -= 1; else y -= 1; if (rng() < P_OT_GOAL) { if (r.g1 > r.g2) x += 1; else y += 1; } }
@@ -352,11 +353,11 @@ export function makeEngine(M) {
         const see = (id, v) => { if (v > best) { best = v; lead = [id]; } else if (v === best) lead.push(id); };
         for (const t of teams) {
           const list = byTeam[t] || [], rest = Math.max(0, 1 - list.reduce((a, q) => a + q.share, 0));
-          const fg = new Array(FIELD).fill(0);
+          const fg = new Array(FULL.has(t) ? 0 : FIELD).fill(0);
           for (let k = 0; k < (newG[t] || 0); k++) {
             let u = rng(), hit = false;
             for (const q of list) { if (u < q.share) { goals[q.id]++; hit = true; break; } u -= q.share; }
-            if (!hit && FIELD && rest > 0) fg[Math.min(FIELD - 1, Math.floor((u / rest) * FIELD))]++;
+            if (!hit && fg.length && rest > 0) fg[Math.min(fg.length - 1, Math.floor((u / rest) * fg.length))]++;
           }
           for (const v of fg) see('_field', v);
         }
