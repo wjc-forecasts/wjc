@@ -18,7 +18,7 @@ const TXT = {
     nudgeUp: 'Raise starting rating by 0.05', nudgeDown: 'Lower starting rating by 0.05', nudgeReset: 'reset',
     adjTip: 'Manual change to this team\u2019s starting rating in Book\u2019s thoughts, in goals; all markets follow and keep their margin.',
     chNoteBook: 'Book\u2019s thoughts view: starting ratings fitted to one bookmaker\u2019s pre-tournament winner and game prices with the margin removed; after each result they move by our rule, so this is not the bookmaker\u2019s own live line.',
-    decimal: 'Decimal', american: 'American', margin: 'Match margin', marginOut: 'Margin', marginStart: 'Margin at start', marginNow: 'now {x} %', local: 'Local mode: results are saved in this browser only',
+    decimal: 'Decimal', american: 'American', margin: 'Match margin', goldNow: 'gold now {x} %', marginStart: 'Margin at start', marginNow: 'now {x} %', local: 'Local mode: results are saved in this browser only',
     shared: 'Shared live', offline: 'Reconnecting…', signin: 'Sign in to edit', signout: 'Sign out', readonly: 'View only',
     times: 'Times are in your time zone', games: 'games', final: 'Final', live: 'Live', scheduled: '',
     groupA: 'Group A', groupB: 'Group B', relegation: 'Relegation game', qf: 'Quarter-final', sf: 'Semi-final',
@@ -40,7 +40,7 @@ const TXT = {
     fsCount: '{a} of {b} named', fsNone: 'no goals', fsOver: '{a} scorers for {b} goals: remove {c}', fsSO: 'The shootout goal has no scorer.', errSc: 'More scorers than goals: remove the extra ones or correct the score.',
     scMissing: '{n} without a scorer', scNone: 'Scorers not entered', scAll: 'All scorers entered',
     whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
-    chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
+    chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. The margin typed in is for the start of the tournament: with 20 %, the implied probabilities of every column then add up to the fair total plus 20 points. It shrinks by itself as teams drop out.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
     computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
     undo: 'Undo', undoLast: 'Undo last change', close: 'Close', nothing: 'No changes yet.', you: 'you', other: 'other editor',
@@ -88,11 +88,12 @@ const priceQ = (q) => formatOdds(q > 0 && q < 1 ? 1 / q : null, pref.odds);
 const isU18 = (pl) => !!(pl && pl.u18);
 const u18 = (pl) => (isU18(pl) ? ` <span class="u18" title="${t('u18Tip')}${pl.turns18 ? `; ${t('u18Turns').replace('{d}', fmtDay(pl.turns18, true))}` : ''}">U18</span>` : '');
 // implied probabilities for every outright cell, power method per column over the whole field (per group for
-// 'first'); each column carries the same total overround: implied probabilities add up to fair total + margin
+// 'first'); before the tournament every column adds up to its fair total + margin, later to less (see shrinkQ)
 function impliedOut(C, cols) {
   const m = pref.marginOut / 100, Q = Object.fromEntries(Object.keys(C).map((k) => [k, {}]));
+  const base = baseView() && baseView().out;
   const field = (c, keys) => {
-    const ps = keys.map((k) => C[k][c]), q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+    const q = shrinkQ(keys.map((k) => C[k][c]), base && keys.map((k) => base[k][c]), m);
     keys.forEach((k, i) => { Q[k][c] = q[i]; });
   };
   for (const c of cols) {
@@ -101,15 +102,16 @@ function impliedOut(C, cols) {
   }
   return Q;
 }
-// Scorer markets: the margin typed in is the one at the start of the tournament. It fixes a power exponent per market from
-// the pre-tournament chances (data/scorer_base.json); with the exponent kept, the total margin shrinks as players drop out.
+// Outrights and scorer markets: the margin typed in is the one at the start of the tournament. It fixes a power exponent per market from
+// the pre-tournament chances (data/scorer_base.json); with the exponent kept, the total margin shrinks as teams and players drop out.
 let BASE = null;
-function scorerQ(ps, m, tm = null) {
-  const v = BASE && BASE[pref.view === 'book' ? 'book' : 'ours'], base = v && (tm ? v.team[tm] : v.top);
+const baseView = () => BASE && BASE[pref.view === 'book' ? 'book' : 'ours'];
+function shrinkQ(ps, base, m) {
   if (!base) return powerMargin(ps, m, ps.reduce((a, p) => a + p, 0) + m);
   const e = Math.max(marginExponent(base, m), marginExponent(ps, m));      // never more than the margin typed in
   return ps.map((p) => (p > 0 ? p ** e : 0));
 }
+const scorerQ = (ps, m, tm = null) => { const v = baseView(); return shrinkQ(ps, v && (tm ? v.team[tm] : v.top), m); };
 const nowMargin = (ps, q) => Math.round(100 * (q.reduce((a, x) => a + x, 0) - ps.reduce((a, x) => a + x, 0)));
 const signed = (x) => (x >= 0 ? `+${x.toFixed(2)}` : `−${(-x).toFixed(2)}`);
 const fmtTime = (iso) => new Intl.DateTimeFormat(pref.lang, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
@@ -481,7 +483,7 @@ const xlO = (p, q) => [{ v: p > 0 && p < 1 ? r2(1 / p) : null, s: 'odds' }, { v:
 const H = (...xs) => xs.map((v) => ({ v, s: 'h' }));
 function xlTop(title, margin = null) {
   return [[{ v: `World Juniors 2027 · ${title}`, s: 'b' }], [`View: ${pref.view === 'book' ? "Book's thoughts" : 'Our model'}`],
-    [`Margin: ${margin == null ? `${pref.marginOut} %` : `${margin} % at the start of the tournament, shrinking as players drop out`} (power method). Fair = 1 / probability; Odds = with margin.`],
+    [`Margin: ${margin ?? pref.marginOut} % at the start of the tournament, shrinking as teams and players drop out} (power method). Fair = 1 / probability; Odds = with margin.`],
     [`Exported ${new Date().toLocaleString('en-GB')}; ${N_SIM.toLocaleString('en-GB')} simulated tournaments; results and goals entered so far are included.`], []];
 }
 function xlChances() {
@@ -535,13 +537,14 @@ function renderChances() {
   $('#chTitle').textContent = t('chances');
   $('#chNote').textContent = t('chNote').replace('{n}', N_SIM.toLocaleString(pref.lang)) + (pref.view === 'book' ? ` ${t('chNoteBook')}` : '');
   $('#view2').innerHTML = viewSeg();
-  $('#mlabelOut').textContent = t('marginOut');
+  $('#mlabelOut').textContent = t('marginStart');
   const mo = $('#marginOut');
   if (document.activeElement !== mo) mo.value = pref.marginOut;
   const box = $('#chances');
   if (!SIM) { box.innerHTML = `<p class="mut">${t('computing')}</p>`; return; }
   const cols = OUT_COLS, head = outHead();
   const C = SIM.chances, Q = impliedOut(C, cols);
+  $('#nowOut').textContent = SIM.stale ? '' : t('goldNow').replace('{x}', nowMargin(Object.values(C).map((c) => c.gold), Object.values(Q).map((q) => q.gold)));
   const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
   box.innerHTML = `<table class="ch ${SIM.stale ? 'stale' : ''}"><thead><tr><th>Team</th><th>${t('rating')}</th>${cols.map((c) => `<th>${head[c]}</th>`).join('')}</tr></thead><tbody>
     ${order.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b><small>${k} · ${M.teams[k].group}</small></div></div></td>
