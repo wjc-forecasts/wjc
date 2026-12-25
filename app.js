@@ -32,6 +32,7 @@ const TXT = {
     gwTitle: 'Group winner', group: 'Group',
     tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
     tsNote: 'Each listed player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices (margin removed); other squad players share the rest by club scoring; goals entered with a scorer count, and the team\u2019s expected goals in its remaining games come from the selected view. Dead heat shared. Margin as for tournament chances.',
+    ttTitle: 'Top goalscorer by team', fwdShort: 'forward', defShort: 'defence',
     whoScored: 'Who scored?', otherScorer: 'Other / not sure', forwards: 'Forwards', defence: 'Defence',
     chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute. The margin is spread the way bookmakers do it (power method): favourites get little of it, long shots a lot. Every column carries the same overround: with a 20 % margin its implied probabilities add up to the fair total plus 20 points.`,
     rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
@@ -60,6 +61,7 @@ const pref = {
   marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut.v2') ?? 20))),
   withLive: localStorage.getItem('wjc.withLive') !== '0',
   view: localStorage.getItem('wjc.view') === 'book' ? 'book' : 'ours',
+  tsTeam: localStorage.getItem('wjc.tsTeam') || null,
   lines: (() => { try { return JSON.parse(localStorage.getItem('wjc.lines')) || {}; } catch { return {}; } })(),
   day: null,
 };
@@ -387,9 +389,27 @@ function renderScorers(C) {
   $('#tsNote').textContent = t('tsNote');
   const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
   const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
-  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 40);
+  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 60);
   box.innerHTML = `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
     return `<tr><td><div class="tn">${flag(pl.team)}<div><b>${esc(pl.name)}</b><small>${pl.team}</small></div></div></td><td class="gs">${sc[r.id] || 0}</td>
+      <td>${r.p >= 0.001 && r.p < 1 ? `<b class="o">${priceQ(r.q)}</b>` : '<b class="o none">—</b>'}<small>${pct(r.p)}</small></td></tr>`; }).join('')}</tbody></table>`;
+  renderTeamScorers();
+}
+
+// each team's own top scorer (tabs by team); margin spread within the team's market like the other outrights
+function renderTeamScorers() {
+  const box = $('#ttBox');
+  if (!PLAYERS || !SIM || !SIM.teamTop) { box.innerHTML = ''; $('#ttTitle').textContent = ''; return; }
+  $('#ttTitle').textContent = t('ttTitle');
+  const teams = Object.keys(SIM.teamTop).sort((x, y) => M.teams[x].group.localeCompare(M.teams[y].group) || M.teams[x].seed - M.teams[y].seed);
+  if (!teams.includes(pref.tsTeam)) pref.tsTeam = teams[0];
+  const T = SIM.teamTop[pref.tsTeam], sc = scoredByPlayer();
+  const ids = Object.keys(T).filter((id) => id !== '_field'), ps = ids.map((id) => T[id]);
+  const m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p >= 0.001 || sc[r.id]).sort((x, y) => y.p - x.p).slice(0, 15);
+  const tabs = `<div class="seg lite tt">${teams.map((k) => `<button data-act="tsteam" data-v="${k}" aria-pressed="${k === pref.tsTeam}">${flag(k)} ${k}</button>`).join('')}</div>`;
+  box.innerHTML = tabs + `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
+    return `<tr><td><b>${esc(pl.name)}</b><small>${pl.pos === 'D' ? t('defShort') : t('fwdShort')}</small></td><td class="gs">${sc[r.id] || 0}</td>
       <td>${r.p >= 0.001 && r.p < 1 ? `<b class="o">${priceQ(r.q)}</b>` : '<b class="o none">—</b>'}<small>${pct(r.p)}</small></td></tr>`; }).join('')}</tbody></table>`;
 }
 
@@ -526,6 +546,7 @@ document.addEventListener('click', (ev) => {
     case 'min': setMinute(g, (CLOCK[g] ?? 0) + +b.dataset.d); break;
     case 'minto': setMinute(g, +b.dataset.v); break;
     case 'line': moveLine(g, b.dataset.k, +b.dataset.d); break;
+    case 'tsteam': pref.tsTeam = b.dataset.v; localStorage.setItem('wjc.tsTeam', pref.tsTeam); renderTeamScorers(); break;
     case 'nudge': { const k = b.dataset.k, d = +b.dataset.d; const v = d ? Math.round(((+NUDGE[k] || 0) + d) * 100) / 100 : 0; act(() => store.nudge(k, Math.abs(v) < 1e-9 ? 0 : Math.max(-3, Math.min(3, v)))); break; }
     case 'finaldlg': openFinal(g); break;
     case 'reopen': act(() => store.add({ a: 'reopen', g })); break;

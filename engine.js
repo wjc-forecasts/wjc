@@ -294,6 +294,8 @@ export function makeEngine(M) {
     if (PL) for (const q of PL) { (byTeam[q.team] ||= []).push(q); topS[q.id] = 0; }
     const FIELD = PL ? (players.field ?? 8) : 0;
     if (PL) topS._field = 0;
+    const topT = {};
+    if (PL) for (const t of Object.keys(byTeam)) topT[t] = {};
     const FULL = new Set((players && players.fullTeams) || []);   // teams whose whole roster is listed: no unlisted players
     const credit = (t1, t2, r, b1, b2) => {      // goals scored in this run on top of the b1:b2 already entered
       let x = r.g1, y = r.g2;
@@ -360,6 +362,13 @@ export function makeEngine(M) {
             if (!hit && fg.length && rest > 0) fg[Math.min(fg.length - 1, Math.floor((u / rest) * fg.length))]++;
           }
           for (const v of fg) see('_field', v);
+          if (list.length) {                         // this team's own top scorer, dead heat shared
+            let tb = -1, tl = [];
+            const tsee = (id, v) => { if (v > tb) { tb = v; tl = [id]; } else if (v === tb) tl.push(id); };
+            for (const q of list) tsee(q.id, goals[q.id]);
+            for (const v of fg) tsee('_field', v);
+            for (const id of tl) topT[t][id] = (topT[t][id] || 0) + 1 / tl.length;
+          }
         }
         for (const q of PL) see(q.id, goals[q.id]);
         for (const id of lead) topS[id] += 1 / lead.length;
@@ -388,7 +397,8 @@ export function makeEngine(M) {
     }
     for (const id of Object.keys(top)) top[id].sort((x, y) => y[1] - x[1]);
     if (PL) for (const id of Object.keys(topS)) topS[id] /= n;
-    return { chances: C, pairs: top, n, topScorer: PL ? topS : null };
+    if (PL) for (const t of Object.keys(topT)) for (const id of Object.keys(topT[t])) topT[t][id] /= n;
+    return { chances: C, pairs: top, n, topScorer: PL ? topS : null, teamTop: PL ? topT : null };
   }
 
   return { games, prelim, ko, GROUPS, seed, outcome, pregame, kalman, live, liveRaw, scoreMarkets, pOver, rates, rankGroup, tally,
