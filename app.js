@@ -1,5 +1,5 @@
 // WJC 2027 site: page logic. Model maths are in engine.js.
-import { makeEngine, foldLog, priceDecimal, formatOdds, powerMargin } from './engine.js';
+import { makeEngine, foldLog, priceDecimal, formatOdds, powerMargin, marginExponent } from './engine.js';
 import { firebaseConfig, DB_ROOT } from './config.js';
 import { flag } from './flags.js';
 import { downloadXlsx } from './xlsx.js';
@@ -18,7 +18,7 @@ const TXT = {
     nudgeUp: 'Raise starting rating by 0.05', nudgeDown: 'Lower starting rating by 0.05', nudgeReset: 'reset',
     adjTip: 'Manual change to this team\u2019s starting rating in Book\u2019s thoughts, in goals; all markets follow and keep their margin.',
     chNoteBook: 'Book\u2019s thoughts view: starting ratings fitted to one bookmaker\u2019s pre-tournament winner and game prices with the margin removed; after each result they move by our rule, so this is not the bookmaker\u2019s own live line.',
-    decimal: 'Decimal', american: 'American', margin: 'Match margin', marginOut: 'Margin', local: 'Local mode: results are saved in this browser only',
+    decimal: 'Decimal', american: 'American', margin: 'Match margin', marginOut: 'Margin', marginStart: 'Margin at start', marginNow: 'now {x} %', local: 'Local mode: results are saved in this browser only',
     shared: 'Shared live', offline: 'Reconnecting…', signin: 'Sign in to edit', signout: 'Sign out', readonly: 'View only',
     times: 'Times are in your time zone', games: 'games', final: 'Final', live: 'Live', scheduled: '',
     groupA: 'Group A', groupB: 'Group B', relegation: 'Relegation game', qf: 'Quarter-final', sf: 'Semi-final',
@@ -32,8 +32,8 @@ const TXT = {
     withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
     gwTitle: 'Group winner', group: 'Group',
     tsTitle: 'Top goalscorer', player: 'Player', goalsSoFar: 'Goals',
-    tsNoteBook: 'Book\u2019s thoughts: each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices, for the whole tournament and for each team where given (margins removed); unlisted players share the rest by club scoring. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from this view. Dead heat shared. Margin as for tournament chances.',
-    tsNoteOurs: 'Our model: each player\u2019s share of his team\u2019s goals comes only from his club scoring this season and the strength of his league; no bookmaker prices. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from our model. Dead heat shared. Margin as for tournament chances.',
+    tsNoteBook: 'Book\u2019s thoughts: each player\u2019s share of his team\u2019s goals is fitted to one bookmaker\u2019s top-scorer prices, for the whole tournament and for each team where given (margins removed); unlisted players share the rest by club scoring. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from this view. Dead heat shared. The margin typed in is for the start of the tournament; it shrinks by itself as players and teams drop out.',
+    tsNoteOurs: 'Our model: each player\u2019s share of his team\u2019s goals comes only from his club scoring this season and the strength of his league; no bookmaker prices. Goals entered with a scorer count; the team\u2019s expected goals in its remaining games come from our model. Dead heat shared. The margin typed in is for the start of the tournament; it shrinks by itself as players and teams drop out.',
     ttTitle: 'Top goalscorer by team', fwdShort: 'forward', defShort: 'defence',
     u18Tip: 'Under 18 at the start of the tournament (26 December 2026)', u18Turns: 'turns 18 on {d}', xl: 'Excel', xlAll: 'Excel · all tables', xlWait: 'Still computing, try again in a moment.',
     fsTitle: 'Goalscorers', fsHint: 'One line per goal. Enter the score first or press + goal.', fsPick: 'who scored?', fsOther: 'Other player (not listed)', fsAdd: '+ goal', fsDel: 'Remove this scorer',
@@ -65,6 +65,8 @@ const pref = {
   odds: localStorage.getItem('wjc.odds') || 'decimal',
   margin: Math.min(30, Math.max(0, +(localStorage.getItem('wjc.margin.v2') ?? 7))),
   marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut.v2') ?? 20))),
+  marginTs: Math.min(100, Math.max(0, +(localStorage.getItem('wjc.marginTs') ?? 35))),       // top goalscorer of the tournament
+  marginTt: Math.min(100, Math.max(0, +(localStorage.getItem('wjc.marginTt') ?? 25))),       // top goalscorer of each team
   withLive: localStorage.getItem('wjc.withLive') !== '0',
   view: localStorage.getItem('wjc.view.v2') === 'ours' ? 'ours' : 'book',          // Book's thoughts by default
   tsTeam: localStorage.getItem('wjc.tsTeam') || null,
@@ -99,6 +101,16 @@ function impliedOut(C, cols) {
   }
   return Q;
 }
+// Scorer markets: the margin typed in is the one at the start of the tournament. It fixes a power exponent per market from
+// the pre-tournament chances (data/scorer_base.json); with the exponent kept, the total margin shrinks as players drop out.
+let BASE = null;
+function scorerQ(ps, m, tm = null) {
+  const v = BASE && BASE[pref.view === 'book' ? 'book' : 'ours'], base = v && (tm ? v.team[tm] : v.top);
+  if (!base) return powerMargin(ps, m, ps.reduce((a, p) => a + p, 0) + m);
+  const e = Math.max(marginExponent(base, m), marginExponent(ps, m));      // never more than the margin typed in
+  return ps.map((p) => (p > 0 ? p ** e : 0));
+}
+const nowMargin = (ps, q) => Math.round(100 * (q.reduce((a, x) => a + x, 0) - ps.reduce((a, x) => a + x, 0)));
 const signed = (x) => (x >= 0 ? `+${x.toFixed(2)}` : `−${(-x).toFixed(2)}`);
 const fmtTime = (iso) => new Intl.DateTimeFormat(pref.lang, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 const fmtDay = (d, long) => new Intl.DateTimeFormat(pref.lang, { weekday: 'short', day: 'numeric', month: long ? 'long' : 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
@@ -417,15 +429,23 @@ function goalClick(g, side) {
   d.showModal();
 }
 
+function scorerMargin(k, ps, q) {                         // the field next to the title, and the margin in force now
+  const el = $(`#margin${k}`);
+  if (document.activeElement !== el) el.value = pref[`margin${k}`];
+  $(`#now${k}`).textContent = SIM.stale ? '' : t('marginNow').replace('{x}', nowMargin(ps, q));
+}
+
 function renderScorers(C) {
   const box = $('#tsBox');
   const xb = document.querySelector('.xl[data-v="ts"]'), xt = document.querySelector('.xl[data-v="tt"]');
   xb.hidden = xt.hidden = !(PLAYERS && SIM && SIM.topScorer);
+  for (const el of document.querySelectorAll('.smg')) { el.hidden = xb.hidden; el.querySelector('span').textContent = t('marginStart'); }
   if (!PLAYERS || !SIM || !SIM.topScorer) { box.innerHTML = ''; $('#tsTitle').textContent = ''; $('#tsNote').textContent = ''; return; }
   $('#tsTitle').textContent = t('tsTitle');
   $('#tsNote').textContent = t(pref.view === 'book' ? 'tsNoteBook' : 'tsNoteOurs');
   const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
-  const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const ps = ids.map((id) => T[id] || 0), q = scorerQ(ps, pref.marginTs / 100);
+  scorerMargin('Ts', ps, q);
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0)).slice(0, 60);
   box.innerHTML = `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
     return `<tr><td><div class="tn">${flag(pl.team)}<div><b>${esc(pl.name)}</b>${u18(pl)}<small>${pl.team}</small></div></div></td><td class="gs">${sc[r.id] || 0}</td>
@@ -442,7 +462,8 @@ function renderTeamScorers() {
   if (!teams.includes(pref.tsTeam)) pref.tsTeam = teams[0];
   const T = SIM.teamTop[pref.tsTeam], sc = scoredByPlayer();
   const ids = PLAYERS.players.filter((q) => q.team === pref.tsTeam).map((q) => q.id), ps = ids.map((id) => T[id] || 0);   // the whole squad
-  const m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const q = scorerQ(ps, pref.marginTt / 100, pref.tsTeam);
+  scorerMargin('Tt', ps, q);
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0));
   const tabs = `<div class="seg lite tt">${teams.map((k) => `<button data-act="tsteam" data-v="${k}" aria-pressed="${k === pref.tsTeam}">${flag(k)} ${k}</button>`).join('')}</div>`;
   box.innerHTML = tabs + `<table class="gw ts ${SIM.stale ? 'stale' : ''}"><thead><tr><th>${t('player')}</th><th>${t('goalsSoFar')}</th><th></th></tr></thead><tbody>${rows.map((r) => { const pl = PNAME[r.id];
@@ -458,9 +479,9 @@ const r2 = (x) => Math.round(x * 100) / 100, r4 = (x) => Math.round(x * 1e4) / 1
 const xlP = (p) => ({ v: r4(p), s: 'pct' });
 const xlO = (p, q) => [{ v: p > 0 && p < 1 ? r2(1 / p) : null, s: 'odds' }, { v: q > 0 && q < 1 && p > 0 && p < 1 ? r2(1 / q) : null, s: 'odds' }];
 const H = (...xs) => xs.map((v) => ({ v, s: 'h' }));
-function xlTop(title) {
+function xlTop(title, margin = null) {
   return [[{ v: `World Juniors 2027 · ${title}`, s: 'b' }], [`View: ${pref.view === 'book' ? "Book's thoughts" : 'Our model'}`],
-    [`Margin: ${pref.marginOut} % (power method). Fair = 1 / probability; Odds = with margin.`],
+    [`Margin: ${margin == null ? `${pref.marginOut} %` : `${margin} % at the start of the tournament, shrinking as players drop out`} (power method). Fair = 1 / probability; Odds = with margin.`],
     [`Exported ${new Date().toLocaleString('en-GB')}; ${N_SIM.toLocaleString('en-GB')} simulated tournaments; results and goals entered so far are included.`], []];
 }
 function xlChances() {
@@ -481,19 +502,19 @@ function xlGroupWinner() {
 const plCols = (pl, sc) => [pl.name, pl.team, pl.pos === 'D' ? 'D' : 'F', pl.born ?? null, isU18(pl) ? 'U18' : null, sc[pl.id] || 0];
 function xlTopScorer() {
   const T = SIM.topScorer, sc = scoredByPlayer(), ids = PLAYERS.players.map((q) => q.id);
-  const ps = ids.map((id) => T[id] || 0), m = pref.marginOut / 100, q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+  const ps = ids.map((id) => T[id] || 0), q = scorerQ(ps, pref.marginTs / 100);
   const rows = ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).filter((r) => r.p > 0 || sc[r.id]).sort((x, y) => y.p - x.p || (sc[y.id] || 0) - (sc[x.id] || 0));
-  const top = xlTop(t('tsTitle'));
+  const top = xlTop(t('tsTitle'), pref.marginTs);
   return { name: 'Top goalscorer', freeze: top.length + 1, cols: [6, 28, 6, 5, 6, 5, 7, 9, 8, 8],
     rows: [...top, H('Rank', 'Player', 'Team', 'Pos', 'Born', 'U18', 'Goals', 'Win %', 'Fair', 'Odds'),
       ...rows.map((r, i) => [i + 1, ...plCols(PNAME[r.id], sc), xlP(r.p), ...xlO(r.p, r.q)])] };
 }
 function xlTeamScorers() {
-  const sc = scoredByPlayer(), m = pref.marginOut / 100, top = xlTop(t('ttTitle')), out = [];
+  const sc = scoredByPlayer(), top = xlTop(t('ttTitle'), pref.marginTt), out = [];
   const teams = Object.keys(SIM.teamTop).sort((x, y) => M.teams[x].group.localeCompare(M.teams[y].group) || M.teams[x].seed - M.teams[y].seed);
   for (const k of teams) {
     const T = SIM.teamTop[k], ids = PLAYERS.players.filter((x) => x.team === k).map((x) => x.id), ps = ids.map((id) => T[id] || 0);
-    const q = powerMargin(ps, m, ps.reduce((x, y) => x + y, 0) + m);
+    const q = scorerQ(ps, pref.marginTt / 100, k);
     ids.map((id, i) => ({ id, p: ps[i], q: q[i] })).sort((x, y) => y.p - x.p)
       .forEach((r, i) => out.push([i + 1, ...plCols(PNAME[r.id], sc), xlP(r.p), ...xlO(r.p, r.q)]));
   }
@@ -665,6 +686,12 @@ function saveFinal(ev) {
 }
 
 // ------------------------------------------------------------------ events
+function setScorerMargin(el) {
+  pref[el.id] = Math.min(100, Math.max(0, +el.value || 0));
+  localStorage.setItem(`wjc.${el.id}`, pref[el.id]);
+  if (SIM) renderScorers(SIM.chances);
+}
+
 function setMinute(g, v) {
   const m = Math.max(0, Math.min(85, Math.round(v)));
   act(() => store.clock(g, m));
@@ -704,6 +731,7 @@ document.addEventListener('click', (ev) => {
 // margins: saved and applied while typing, not only when the field loses focus
 document.addEventListener('input', (ev) => {
   const el = ev.target;
+  if ((el.id === 'marginTs' || el.id === 'marginTt') && el.value !== '' && Number.isFinite(+el.value)) { setScorerMargin(el); return; }
   if ((el.id !== 'margin' && el.id !== 'marginOut') || el.value === '' || !Number.isFinite(+el.value)) return;
   if (el.id === 'margin') { pref.margin = Math.min(30, Math.max(0, +el.value)); localStorage.setItem('wjc.margin.v2', pref.margin); renderGames(); }
   else { pref.marginOut = Math.min(60, Math.max(0, +el.value)); localStorage.setItem('wjc.marginOut.v2', pref.marginOut); renderChances(); }
@@ -719,6 +747,7 @@ document.addEventListener('change', (ev) => {
     localStorage.setItem('wjc.margin.v2', pref.margin);
     renderGames();
   }
+  if (el.id === 'marginTs' || el.id === 'marginTt') { setScorerMargin(el); el.value = pref[el.id]; }
   if (el.id === 'marginOut') {
     pref.marginOut = Math.min(60, Math.max(0, +el.value || 0));
     el.value = pref.marginOut;
@@ -742,6 +771,7 @@ async function main() {
     const pr = await fetch('data/players.json', { cache: 'no-cache' });
     if (pr.ok) { PLAYERS = await pr.json(); for (const q of PLAYERS.players) PNAME[q.id] = q; }
   } catch { PLAYERS = null; }
+  try { const br = await fetch('data/scorer_base.json', { cache: 'no-cache' }); if (br.ok) BASE = await br.json(); } catch { BASE = null; }
   if (!EB) pref.view = 'ours';
   E = pref.view === 'book' ? EB : EO;
   for (const g of M.games) gameById[g.id] = g;

@@ -463,6 +463,15 @@ export function powerMargin(ps, margin, target = null) {
   return ps.map((p) => (p > 0 ? p ** e : 0));
 }
 
+// The power exponent that gives this margin on these chances (0 < e <= 1).
+export function marginExponent(ps, margin) {
+  const v = ps.filter((p) => p > 0), target = v.reduce((a, p) => a + p, 0) + margin;
+  if (!(margin > 0) || !v.length) return 1;
+  let lo = 0.02, hi = 1;
+  for (let i = 0; i < 60; i++) { const e = (lo + hi) / 2; if (v.reduce((a, p) => a + p ** e, 0) > target) lo = e; else hi = e; }
+  return (lo + hi) / 2;
+}
+
 export function formatOdds(dec, style) {
   if (dec == null) return '—';
   if (style === 'american') {
