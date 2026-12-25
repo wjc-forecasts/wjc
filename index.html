@@ -121,6 +121,9 @@ fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px 
 legend{font-size:14px;color:var(--mut);margin-bottom:6px;padding:0}
 fieldset label{display:flex;gap:6px;align-items:center;min-height:36px}
 #ferr{color:var(--live);min-height:1.5em;font-size:14px}
+.lf label{display:block;font-weight:600;margin-bottom:10px}.lf input{display:block;width:100%;height:44px;margin-top:4px;font-size:17px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#lerr{color:var(--live);min-height:1.5em;font-size:14px}
+.lgoogle{width:100%;margin-top:4px}
 dialog menu{display:flex;justify-content:flex-end;gap:10px;padding:0;margin:10px 0 0}
 footer{color:var(--mut);font-size:14px}
 @media (max-width:420px){.mk th{width:24%;font-size:12px}.mk .o{font-size:18px;min-width:2.7em;padding:2px 4px}.mk td small{font-size:12px}.mk td.ln span{min-width:2.4em}.mk td.ln button{width:24px;height:24px;font-size:14px}.mk td{padding-left:4px}.sc{font-size:36px}.tm b{font-size:16px}.goal{font-size:15px}#games{grid-template-columns:1fr}.lc{gap:6px}.clock button{width:30px;height:30px}.clock input{width:46px}.game{padding:14px}}
@@ -178,6 +181,14 @@ footer{color:var(--mut);font-size:14px}
   </fieldset>
   <p id="ferr"></p>
   <menu><button type="button" class="pill" id="fcancel"></button><button type="submit" class="pill solid" id="fok"></button></menu>
+</form></dialog>
+<dialog id="ldlg"><form id="lform" class="lf">
+  <h3>Sign in to edit</h3>
+  <label>Login<input id="lemail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label>Password<input id="lpass" type="password" autocomplete="current-password" required></label>
+  <p id="lerr"></p>
+  <menu><button type="button" class="pill" id="lcancel">Cancel</button><button type="submit" class="pill solid">Sign in</button></menu>
+  <button type="button" class="pill lgoogle" id="lgoogle">Sign in with Google</button>
 </form></dialog>
 
 <script type="module" src="app.js"></script>

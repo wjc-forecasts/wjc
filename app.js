@@ -102,6 +102,7 @@ async function firebaseStore() {
     remove: (id) => db.remove(db.ref(d, `${DB_ROOT}/log/${id}`)),
     clock: (g, m) => db.set(db.ref(d, `${DB_ROOT}/clock/${g}`), m),
     signIn: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
+    signInPw: (email, pw) => au.signInWithEmailAndPassword(auth, email, pw),
     signOut: () => au.signOut(auth),
   };
   au.onAuthStateChanged(auth, (u) => { user = u; s.me = u ? u.uid.slice(0, 8) : null; renderAll(); });
@@ -423,7 +424,7 @@ document.addEventListener('click', (ev) => {
     case 'view': if (EB) { pref.view = b.dataset.v; localStorage.setItem('wjc.view', pref.view); E = pref.view === 'book' ? EB : EO; SIM = null; onData(); } break;
     case 'odds': pref.odds = b.dataset.v; localStorage.setItem('wjc.odds', pref.odds); renderAll(); break;
     case 'day': pref.day = b.dataset.v; renderDays(); renderGames(); break;
-    case 'signin': act(() => store.signIn()); break;
+    case 'signin': $('#lerr').textContent = ''; $('#ldlg').showModal(); break;
     case 'signout': act(() => store.signOut()); break;
     case 'live': act(() => store.add({ a: 'live', g })); break;
     case 'goal': act(() => store.add({ a: 'goal', g, t: +b.dataset.t, min: CLOCK[g] ?? 0 })); break;
@@ -481,6 +482,16 @@ async function main() {
   } catch { worker = null; }
   $('#dlgform').addEventListener('submit', saveFinal);
   $('#fcancel').addEventListener('click', () => $('#dlg').close());
+  $('#lcancel').addEventListener('click', () => $('#ldlg').close());
+  $('#lgoogle').addEventListener('click', async () => {
+    try { await store.signIn(); $('#ldlg').close(); } catch (err) { console.error(err); $('#lerr').textContent = 'Google sign-in failed.'; }
+  });
+  $('#lform').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('#lerr').textContent = '';
+    try { await store.signInPw($('#lemail').value.trim(), $('#lpass').value); $('#lpass').value = ''; $('#ldlg').close(); }
+    catch (err) { console.error(err.code); $('#lerr').textContent = 'Wrong login or password.'; }
+  });
   renderAbout();
   if (firebaseConfig) {
     try { store = await firebaseStore(); } catch (err) { console.error(err); store = localStore(); toast('Firebase: offline, local mode'); }
