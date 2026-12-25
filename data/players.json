@@ -1,0 +1,247 @@
+{
+ "market": "top_goalscorer",
+ "prices_from": "2026-12-25",
+ "note": "Shares of team goals fitted to one bookmaker’s top-scorer prices (margin removed).",
+ "players": [
+  {
+   "id": "CAN-cole-reschny",
+   "name": "Cole Reschny",
+   "team": "CAN",
+   "share": 0.1233
+  },
+  {
+   "id": "CZE-adam-novotny",
+   "name": "Adam Novotny",
+   "team": "CZE",
+   "share": 0.1662
+  },
+  {
+   "id": "CAN-dima-zhilkin",
+   "name": "Dima Zhilkin",
+   "team": "CAN",
+   "share": 0.1167
+  },
+  {
+   "id": "CZE-adam-benak",
+   "name": "Adam Benak",
+   "team": "CZE",
+   "share": 0.155
+  },
+  {
+   "id": "CAN-brady-martin",
+   "name": "Brady Martin",
+   "team": "CAN",
+   "share": 0.1103
+  },
+  {
+   "id": "CAN-braeden-cootes",
+   "name": "Braeden Cootes",
+   "team": "CAN",
+   "share": 0.1096
+  },
+  {
+   "id": "CZE-vojtech-cihar",
+   "name": "Vojtech Cihar",
+   "team": "CZE",
+   "share": 0.1579
+  },
+  {
+   "id": "CAN-caleb-desnoyers",
+   "name": "Caleb Desnoyers",
+   "team": "CAN",
+   "share": 0.1044
+  },
+  {
+   "id": "USA-ethan-wyttenbach",
+   "name": "Ethan Wyttenbach",
+   "team": "USA",
+   "share": 0.1398
+  },
+  {
+   "id": "USA-wyatt-cullen",
+   "name": "Wyatt Cullen",
+   "team": "USA",
+   "share": 0.1411
+  },
+  {
+   "id": "SWE-eddie-genborg",
+   "name": "Eddie Genborg",
+   "team": "SWE",
+   "share": 0.131
+  },
+  {
+   "id": "CAN-mathis-preston",
+   "name": "Mathis Preston",
+   "team": "CAN",
+   "share": 0.0983
+  },
+  {
+   "id": "USA-mikey-berchild",
+   "name": "Mikey Berchild",
+   "team": "USA",
+   "share": 0.1314
+  },
+  {
+   "id": "CZE-tomas-poletin",
+   "name": "Tomas Poletin",
+   "team": "CZE",
+   "share": 0.1435
+  },
+  {
+   "id": "CZE-vaclav-nestrasil",
+   "name": "Vaclav Nestrasil",
+   "team": "CZE",
+   "share": 0.1394
+  },
+  {
+   "id": "SWE-eric-nilson",
+   "name": "Eric Nilson",
+   "team": "SWE",
+   "share": 0.131
+  },
+  {
+   "id": "USA-cullen-potter",
+   "name": "Cullen Potter",
+   "team": "USA",
+   "share": 0.1225
+  },
+  {
+   "id": "FIN-matias-vanhanen",
+   "name": "Matias Vanhanen",
+   "team": "FIN",
+   "share": 0.1608
+  },
+  {
+   "id": "FIN-oliver-suvanto",
+   "name": "Oliver Suvanto",
+   "team": "FIN",
+   "share": 0.1618
+  },
+  {
+   "id": "USA-sammy-nelson",
+   "name": "Sammy Nelson",
+   "team": "USA",
+   "share": 0.1215
+  },
+  {
+   "id": "USA-carter-sanderson",
+   "name": "Carter Sanderson",
+   "team": "USA",
+   "share": 0.1208
+  },
+  {
+   "id": "FIN-max-westergard",
+   "name": "Max Westergard",
+   "team": "FIN",
+   "share": 0.1621
+  },
+  {
+   "id": "SVK-adam-nemec",
+   "name": "Adam Nemec",
+   "team": "SVK",
+   "share": 0.1886
+  },
+  {
+   "id": "FIN-jeremi-virtanen",
+   "name": "Jeremi Virtanen",
+   "team": "FIN",
+   "share": 0.1543
+  },
+  {
+   "id": "SVK-tomas-chrenko",
+   "name": "Tomas Chrenko",
+   "team": "SVK",
+   "share": 0.195
+  },
+  {
+   "id": "SWE-gustav-hillstrom",
+   "name": "Gustav Hillstrom",
+   "team": "SWE",
+   "share": 0.1103
+  },
+  {
+   "id": "SWE-theo-stockselius",
+   "name": "Theo Stockselius",
+   "team": "SWE",
+   "share": 0.1111
+  },
+  {
+   "id": "SWE-viktor-klingsell",
+   "name": "Viktor Klingsell",
+   "team": "SWE",
+   "share": 0.1089
+  },
+  {
+   "id": "SUI-lars-steiner",
+   "name": "Lars Steiner",
+   "team": "SUI",
+   "share": 0.1967
+  },
+  {
+   "id": "NOR-tinus-luc-kobler",
+   "name": "Tinus Luc Kobler",
+   "team": "NOR",
+   "share": 0.3213
+  },
+  {
+   "id": "SWE-alexander-command",
+   "name": "Alexander Command",
+   "team": "SWE",
+   "share": 0.1022
+  },
+  {
+   "id": "GER-david-lewandowski",
+   "name": "David Lewandowski",
+   "team": "GER",
+   "share": 0.3006
+  },
+  {
+   "id": "FIN-jesse-parssinen",
+   "name": "Jesse Parssinen",
+   "team": "FIN",
+   "share": 0.1271
+  },
+  {
+   "id": "SWE-loke-krantz",
+   "name": "Loke Krantz",
+   "team": "SWE",
+   "share": 0.1027
+  },
+  {
+   "id": "FIN-rasmus-kamarainen",
+   "name": "Rasmus Kamarainen",
+   "team": "FIN",
+   "share": 0.1274
+  },
+  {
+   "id": "SWE-sascha-boumedienne",
+   "name": "Sascha Boumedienne",
+   "team": "SWE",
+   "share": 0.1028
+  },
+  {
+   "id": "GER-timo-kose",
+   "name": "Timo Kose",
+   "team": "GER",
+   "share": 0.3073
+  },
+  {
+   "id": "NOR-mikkel-eriksen",
+   "name": "Mikkel Eriksen",
+   "team": "NOR",
+   "share": 0.2941
+  },
+  {
+   "id": "NOR-niklas-aaram-olsen",
+   "name": "Niklas Aaram Olsen",
+   "team": "NOR",
+   "share": 0.2846
+  },
+  {
+   "id": "LAT-rudolfs-berzkalns",
+   "name": "Rudolfs Berzkalns",
+   "team": "LAT",
+   "share": 0.2092
+  }
+ ]
+}
