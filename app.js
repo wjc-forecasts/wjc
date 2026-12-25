@@ -52,8 +52,8 @@ const TXT = {
 const pref = {
   lang: 'en-GB',
   odds: localStorage.getItem('wjc.odds') || 'decimal',
-  margin: Math.min(30, Math.max(0, +(localStorage.getItem('wjc.margin') || 0))),
-  marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut') || 0))),
+  margin: Math.min(30, Math.max(0, +(localStorage.getItem('wjc.margin.v2') ?? 7))),
+  marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut.v2') ?? 20))),
   withLive: localStorage.getItem('wjc.withLive') !== '0',
   view: localStorage.getItem('wjc.view') === 'book' ? 'book' : 'ours',
   lines: (() => { try { return JSON.parse(localStorage.getItem('wjc.lines')) || {}; } catch { return {}; } })(),
@@ -479,6 +479,14 @@ document.addEventListener('click', (ev) => {
   }
 });
 
+// margins: saved and applied while typing, not only when the field loses focus
+document.addEventListener('input', (ev) => {
+  const el = ev.target;
+  if ((el.id !== 'margin' && el.id !== 'marginOut') || el.value === '' || !Number.isFinite(+el.value)) return;
+  if (el.id === 'margin') { pref.margin = Math.min(30, Math.max(0, +el.value)); localStorage.setItem('wjc.margin.v2', pref.margin); renderGames(); }
+  else { pref.marginOut = Math.min(60, Math.max(0, +el.value)); localStorage.setItem('wjc.marginOut.v2', pref.marginOut); renderChances(); }
+});
+
 document.addEventListener('change', (ev) => {
   const el = ev.target;
   if (el.dataset.act === 'minset') setMinute(el.dataset.g, +el.value || 0);
@@ -486,13 +494,13 @@ document.addEventListener('change', (ev) => {
   if (el.id === 'margin') {
     pref.margin = Math.min(30, Math.max(0, +el.value || 0));
     el.value = pref.margin;
-    localStorage.setItem('wjc.margin', pref.margin);
+    localStorage.setItem('wjc.margin.v2', pref.margin);
     renderGames();
   }
   if (el.id === 'marginOut') {
     pref.marginOut = Math.min(60, Math.max(0, +el.value || 0));
     el.value = pref.marginOut;
-    localStorage.setItem('wjc.marginOut', pref.marginOut);
+    localStorage.setItem('wjc.marginOut.v2', pref.marginOut);
     renderChances();
   }
 });
