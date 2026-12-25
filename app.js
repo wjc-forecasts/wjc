@@ -1,0 +1,490 @@
+// WJC 2027 site: page logic. Model maths are in engine.js.
+import { makeEngine, foldLog, priceDecimal, formatOdds } from './engine.js';
+import { firebaseConfig, DB_ROOT } from './config.js';
+import { flag } from './flags.js';
+
+const FB_VER = '10.12.2';
+const N_SIM = 20000;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ------------------------------------------------------------------ text
+const TXT = {
+  en: {
+    title: 'World Juniors 2027', sub: 'Win probabilities and fair odds from our own rating model. They update after every final score, and during a game after every goal.',
+    subBook: 'Book\u2019s thoughts: the same updates, but starting from ratings fitted to one bookmaker\u2019s pre-tournament prices (margin removed).',
+    vOurs: 'Our model', vBook: 'Book\u2019s thoughts',
+    chNoteBook: 'Book\u2019s thoughts view: starting ratings fitted to one bookmaker\u2019s pre-tournament winner and game prices with the margin removed; after each result they move by our rule, so this is not the bookmaker\u2019s own live line.',
+    decimal: 'Decimal', american: 'American', margin: 'Match margin', marginOut: 'Margin', local: 'Local mode: results are saved in this browser only',
+    shared: 'Shared live', offline: 'Reconnecting…', signin: 'Sign in to edit', signout: 'Sign out', readonly: 'View only',
+    times: 'Times are in your time zone', games: 'games', final: 'Final', live: 'Live', scheduled: '',
+    groupA: 'Group A', groupB: 'Group B', relegation: 'Relegation game', qf: 'Quarter-final', sf: 'Semi-final',
+    bronze: 'Bronze medal game', finalG: 'Final', timeTbd: 'time set after the groups',
+    win: 'Winner incl. OT and shootout', reg: 'After 60 minutes', draw: 'Draw', odds: 'odds',
+    hcap: 'Handicap, incl. OT', total: 'Total goals, incl. OT', over: 'Over', under: 'Under',
+    before: 'Before the game', likely: 'Most likely', startLive: 'Start live', enterFinal: 'Final score…',
+    reopen: 'Reopen', reset: 'Reset game', confirmReset: 'Remove every goal and the result of this game? You can still undo it.',
+    minute: 'Minute', ot: 'OT', so: 'SO', otWon: 'overtime', regWon: 'regulation',
+    standings: 'Standings', standNote: 'IIHF rules: points 3-2-1-0; ties by head-to-head points, goal difference and goals, then results against the best team outside the tie, then seeding.',
+    withLive: 'Count live games as they stand now', gp: 'GP', w: 'W', otw: 'OTW', otl: 'OTL', l: 'L', goals: 'Goals', pts: 'Pts',
+    chances: 'Tournament chances', chNote: `{n} simulated tournaments with every result entered so far. A live game continues from its current score and minute.`,
+    rating: 'Rating', first: '1st in group', QF: 'Quarter-final', SF: 'Semi-final', finalC: 'Final', gold: 'Gold', medal: 'Medal', relegated: 'Relegated',
+    computing: 'computing…', history: 'Changes', histNote: 'Every change is saved for both editors; undo takes back the newest one.',
+    undo: 'Undo', undoLast: 'Undo last change', nothing: 'No changes yet.', you: 'you', other: 'other editor',
+    hLive: 'Started', hGoal: 'Goal', hUngoal: 'Removed goal', hFinal: 'Final', hReopen: 'Reopened', hReset: 'Reset',
+    save: 'Save final', cancel: 'Cancel', decided: 'Decided in', errReg: 'A game decided in regulation cannot end level.',
+    errOt: 'After overtime or a shootout the winner leads by exactly one goal (the shootout counts as one goal).',
+    errNum: 'Enter both scores.', errWrite: 'Not saved: this account cannot edit.', orphan: 'A result is entered here, but the teams are not known yet: enter the missing earlier results.',
+    about: 'How it works',
+    about1: 'Each team has a strength rating in goals, with an uncertainty. Before a game the difference of the two ratings gives the chances of a regulation win, a draw after 60 minutes and the overtime winner. After each final score both ratings move toward the regulation goal difference (a game that went to overtime counts as level), so the next games and the tournament chances change.',
+    about2: 'During a game the chances come from a goal model: each team scores at a steady rate set by the ratings, so the current score and the time left give the chances of every final result.',
+    about2b: 'Handicap and total come from the same goal model and include overtime; a shootout win counts as one goal. The goal model gives more level scores after 60 minutes than independent scoring would, as the data show; even so, in 2018–2026 it predicted about a quarter of a goal per game too few, so its totals lean low.',
+    about3: 'Tested on 509 games of 2010–2026, each predicted only from earlier days: log loss 0.454, against 0.693 for a coin flip (lower is better). The model is a little too sure about big favourites: at 95% they won 93% of the time, at 75% they won 68%. Ratings use only scores; line-ups are not in the model.',
+    about4: 'Odds are the model\u2019s own prices: 1 / probability, then shortened by the margin you choose (one margin for games, another for tournament chances, each added in proportion to every outcome of a market). They are shown for interest, not as betting advice; no profit is claimed.',
+    about4b: 'Book\u2019s thoughts (a switch at the top): the same model and the same updates after each result, but the starting ratings are fitted so that our link and simulation match one bookmaker\u2019s pre-tournament winner and game prices, margin removed by the power method. It shows how the tables would move from the bookmaker\u2019s starting view; it does not follow the bookmaker\u2019s later prices. Bookmaker prices never enter our own model.',
+    about5: 'Data: game results from Wikipedia (CC BY-SA 4.0). Schedule from the tournament page as of 25 December 2026.',
+  },
+};
+
+// ------------------------------------------------------------------ state
+const pref = {
+  lang: 'en-GB',
+  odds: localStorage.getItem('wjc.odds') || 'decimal',
+  margin: Math.min(30, Math.max(0, +(localStorage.getItem('wjc.margin') || 0))),
+  marginOut: Math.min(60, Math.max(0, +(localStorage.getItem('wjc.marginOut') || 0))),
+  withLive: localStorage.getItem('wjc.withLive') !== '0',
+  view: localStorage.getItem('wjc.view') === 'book' ? 'book' : 'ours',
+  lines: (() => { try { return JSON.parse(localStorage.getItem('wjc.lines')) || {}; } catch { return {}; } })(),
+  day: null,
+};
+const t = (k) => TXT.en[k] ?? k;
+
+let M, E, EO = null, EB = null, MB = null, LOG = {}, CLOCK = {}, GS = {}, IDS = [], EV = null, SIM = null, simSeq = 0, simTimer = null;
+let store = null, user = null, connected = true, worker = null;
+const gameById = {};
+
+const team = (c) => (c ? M.teams[c].en : '');
+const pct = (p) => (p == null ? '—' : p >= 0.995 && p < 1 ? '>99%' : p > 0 && p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
+const price = (p) => formatOdds(priceDecimal(p, pref.margin / 100), pref.odds);
+const priceOut = (p) => formatOdds(priceDecimal(p, pref.marginOut / 100), pref.odds);
+const signed = (x) => (x >= 0 ? `+${x.toFixed(2)}` : `−${(-x).toFixed(2)}`);
+const fmtTime = (iso) => new Intl.DateTimeFormat(pref.lang, { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+const fmtDay = (d, long) => new Intl.DateTimeFormat(pref.lang, { weekday: 'short', day: 'numeric', month: long ? 'long' : 'short', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+const period = (m) => (m < 20 ? 1 : m < 40 ? 2 : m < 60 ? 3 : 'OT');
+
+// ------------------------------------------------------------------ stores
+function newLocalId() { return Date.now().toString(36).padStart(10, '0') + Math.random().toString(36).slice(2, 6); }
+
+function localStore() {
+  const key = 'wjc2027.log.v1';
+  const read = () => { try { return JSON.parse(localStorage.getItem(key)) || { log: {}, clock: {} }; } catch { return { log: {}, clock: {} }; } };
+  const pull = () => { const d = read(); LOG = d.log || {}; CLOCK = d.clock || {}; onData(); };
+  const change = (f) => { const d = read(); f(d); localStorage.setItem(key, JSON.stringify(d)); LOG = d.log; CLOCK = d.clock; onData(); };
+  addEventListener('storage', (e) => { if (e.key === key) pull(); });
+  setTimeout(pull, 0);
+  return {
+    mode: 'local', canEdit: () => true, me: 'me',
+    add: async (e) => change((d) => { d.log[newLocalId()] = { ...e, ts: Date.now(), by: 'me' }; }),
+    remove: async (id) => change((d) => { delete d.log[id]; }),
+    clock: async (g, m) => change((d) => { d.clock[g] = m; }),
+  };
+}
+
+async function firebaseStore() {
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}`;
+  const [{ initializeApp }, db, au] = await Promise.all([
+    import(`${base}/firebase-app.js`), import(`${base}/firebase-database.js`), import(`${base}/firebase-auth.js`)]);
+  const app = initializeApp(firebaseConfig);
+  const d = db.getDatabase(app), auth = au.getAuth(app);
+  const s = {
+    mode: 'shared', canEdit: () => !!user, me: null,
+    add: async (e) => { const r = db.push(db.ref(d, `${DB_ROOT}/log`)); await db.set(r, { ...e, ts: db.serverTimestamp(), by: s.me }); },
+    remove: (id) => db.remove(db.ref(d, `${DB_ROOT}/log/${id}`)),
+    clock: (g, m) => db.set(db.ref(d, `${DB_ROOT}/clock/${g}`), m),
+    signIn: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
+    signOut: () => au.signOut(auth),
+  };
+  au.onAuthStateChanged(auth, (u) => { user = u; s.me = u ? u.uid.slice(0, 8) : null; renderAll(); });
+  db.onValue(db.ref(d, DB_ROOT), (snap) => { const v = snap.val() || {}; LOG = v.log || {}; CLOCK = v.clock || {}; onData(); });
+  db.onValue(db.ref(d, '.info/connected'), (snap) => { connected = !!snap.val(); renderTop(); });
+  return s;
+}
+
+async function act(f) {
+  try { await f(); } catch (err) { console.error(err); toast(t('errWrite')); }
+}
+
+// ------------------------------------------------------------------ compute
+function onData() {
+  ({ st: GS, ids: IDS } = foldLog(LOG));
+  EV = E.evaluate(GS, CLOCK);
+  if (!pref.day) pref.day = defaultDay();
+  renderAll();
+  clearTimeout(simTimer);
+  simTimer = setTimeout(runSim, 80);
+}
+
+function runSim() {
+  const id = ++simSeq;
+  SIM = SIM ? { ...SIM, stale: true } : null;
+  renderChances();
+  if (worker) worker.postMessage({ type: 'run', id, view: pref.view, gs: GS, clock: CLOCK, n: N_SIM });
+  else setTimeout(() => { if (id === simSeq) { SIM = E.simulate(EV, N_SIM); renderChances(); renderGamesIfTbd(); } }, 0);
+}
+
+function days() { return [...new Set(M.games.map((g) => g.date))].sort(); }
+function defaultDay() {
+  const open = EV.rows.find((r) => r.status !== 'final');
+  return open ? open.g.date : days().at(-1);
+}
+
+// ------------------------------------------------------------------ rendering
+function renderAll() { renderTop(); renderDays(); renderGames(); renderTables(); renderChances(); renderHistory(); renderUndo(); }
+
+function renderTop() {
+  document.title = t('title');
+  $('#title').textContent = t('title');
+  $('#sub').textContent = pref.view === 'book' ? t('subBook') : t('sub');
+  $('#view').innerHTML = viewSeg();
+  document.body.classList.toggle('book', pref.view === 'book');
+  $('#oddsfmt').innerHTML = ['decimal', 'american'].map((o) => `<button data-act="odds" data-v="${o}" aria-pressed="${pref.odds === o}">${t(o)}</button>`).join('');
+  $('#mlabel').textContent = t('margin');
+  const mi = $('#margin');
+  if (document.activeElement !== mi) mi.value = pref.margin;
+  let sync;
+  if (!store) sync = '';
+  else if (store.mode === 'local') sync = `<span class="badge">${t('local')}</span>`;
+  else {
+    sync = `<span class="badge ${connected ? 'on' : ''}">${connected ? t('shared') : t('offline')}</span>`;
+    sync += user ? ` <span class="badge">${esc(user.displayName || user.email || '')}</span> <button class="link" data-act="signout">${t('signout')}</button>`
+      : ` <button class="pill" data-act="signin">${t('signin')}</button>`;
+  }
+  $('#sync').innerHTML = sync;
+  $('#tz').textContent = `${t('times')} (${Intl.DateTimeFormat().resolvedOptions().timeZone}).`;
+}
+
+function viewSeg() {
+  if (!EB) return '';
+  return ['ours', 'book'].map((v) => `<button data-act="view" data-v="${v}" aria-pressed="${pref.view === v}">${t(v === 'ours' ? 'vOurs' : 'vBook')}</button>`).join('');
+}
+
+function renderDays() {
+  $('#days').innerHTML = days().map((d) => {
+    const rows = EV.rows.filter((r) => r.g.date === d);
+    const nf = rows.filter((r) => r.status === 'final').length, nl = rows.filter((r) => r.status === 'live').length;
+    const info = nl ? `<span class="dot"></span>${t('live')}` : `${nf}/${rows.length}`;
+    return `<button data-act="day" data-v="${d}" aria-pressed="${pref.day === d}"><b>${fmtDay(d)}</b><small>${info}</small></button>`;
+  }).join('');
+}
+
+function stageLabel(g) {
+  if (g.stage === 'prelim') return `${t(g.group === 'A' ? 'groupA' : 'groupB')} · ${g.venue}`;
+  return `${t(g.stage === 'final' ? 'finalG' : g.stage)} · ${g.venue}`;
+}
+
+// ---- handicap and total: lines are x.5 values; h is team 1's handicap (negative = team 1 gives goals)
+const fmtH = (h) => (h > 0 ? `+${h}` : `−${-h}`);
+function autoLines(r) {
+  const mk = E.scoreMarkets(r.pre);                 // from the pre-game state, so lines do not jump during a game
+  const fav1 = r.pre.win1 >= 0.5;
+  let h = fav1 ? -1.5 : 1.5, best = 9;
+  for (let k = 1.5; k <= 7.5; k += 1) {
+    const q = fav1 ? E.pOver(mk.margin, k) : 1 - E.pOver(mk.margin, -k);
+    if (Math.abs(q - 0.5) < best) { best = Math.abs(q - 0.5); h = fav1 ? -k : k; }
+  }
+  let tl = 6.5; best = 9;
+  for (let n = 3.5; n <= 11.5; n += 1) { const q = E.pOver(mk.total, n); if (Math.abs(q - 0.5) < best) { best = Math.abs(q - 0.5); tl = n; } }
+  return { h, t: tl };
+}
+function linesFor(r) { return { ...autoLines(r), ...(pref.lines[r.g.id] || {}) }; }
+function moveLine(g, k, d) {
+  const r = EV.rows.find((x) => x.g.id === g);
+  const cur = linesFor(r);
+  let v = cur[k] + d;
+  if (k === 'h') { if (Math.abs(v) < 1) v += d; v = Math.max(-7.5, Math.min(7.5, v)); }
+  else v = Math.max(0.5, Math.min(14.5, v));
+  pref.lines[g] = { ...(pref.lines[g] || {}), [k]: v };
+  localStorage.setItem('wjc.lines', JSON.stringify(pref.lines));
+  renderGames();
+}
+function lineCtl(g, k, label) {
+  return `<td class="ln"><button data-act="line" data-g="${g}" data-k="${k}" data-d="-1" aria-label="lower line">‹</button><span>${label}</span><button data-act="line" data-g="${g}" data-k="${k}" data-d="1" aria-label="raise line">›</button></td>`;
+}
+function scoreRows(r) {
+  const L = linesFor(r), mk = r.mk;
+  const ph1 = E.pOver(mk.margin, -L.h), po = E.pOver(mk.total, L.t);
+  const cell = (p, lab) => `<td><b class="o">${price(p)}</b><small>${lab} · ${pct(p)}</small></td>`;
+  return `<tr><th>${t('hcap')}</th>${cell(ph1, `${r.t1} ${fmtH(L.h)}`)}${lineCtl(r.g.id, 'h', fmtH(L.h))}${cell(1 - ph1, `${r.t2} ${fmtH(-L.h)}`)}</tr>
+    <tr><th>${t('total')}</th>${cell(po, `${t('over')} ${L.t}`)}${lineCtl(r.g.id, 't', L.t)}${cell(1 - po, `${t('under')} ${L.t}`)}</tr>`;
+}
+
+function oddsCell(p) { return `<td><b class="o">${price(p)}</b><small>${pct(p)}</small></td>`; }
+
+function gameCard(r) {
+  const g = r.g, ed = store && store.canEdit();
+  const known = r.t1 && r.t2;
+  const when = g.time_tbd ? `<span>${t('timeTbd')}</span>` : `<span>${fmtTime(g.utc)}</span>`;
+  const badge = r.status === 'live' ? `<span class="tag live"><span class="dot"></span>${t('live')}</span>`
+    : r.status === 'final' ? `<span class="tag">${t('final')}${r.dec !== 'REG' ? ` · ${t(r.dec === 'OT' ? 'ot' : 'so')}` : ''}</span>` : '';
+  const head = `<div class="gh">${when}<span>${stageLabel(g)}</span>${badge}</div>`;
+  if (!known) {
+    const likely = SIM && SIM.pairs[g.id] ? SIM.pairs[g.id].slice(0, 2).map(([pr, p]) => {
+      const [a, b] = pr.split('-');
+      return `<span class="nw">${flag(a)} ${a} – ${b} ${flag(b)}</span> ${pct(p)}`;
+    }).join(' · ') : t('computing');
+    return `<article class="game tbd">${head}<div class="teams"><div class="tm"><b>${g.slot1}</b></div><div class="sc">–</div><div class="tm r"><b>${g.slot2}</b></div></div>
+      <p class="likely">${t('likely')}: ${likely}</p>${r.orphan ? `<p class="warn">${t('orphan')}</p>` : ''}</article>`;
+  }
+  const rt = (c) => `${signed(r.before[c].m)} ± ${Math.sqrt(r.before[c].P).toFixed(2)}`;
+  let score = '<span class="vs">–</span>', sub = '';
+  if (r.status === 'final') { score = `${r.g1}<i>:</i>${r.g2}`; sub = r.dec === 'REG' ? '' : t(r.dec === 'OT' ? 'ot' : 'so'); }
+  if (r.status === 'live') { score = `${r.s1}<i>:</i>${r.s2}`; sub = `${t('minute')} ${r.minute}${period(r.minute) === 'OT' ? ` · ${t('ot')}` : ` · P${period(r.minute)}`}`; }
+  const P = r.status === 'live' ? r.live : r.pre;
+  const teams = `<div class="teams"><div class="tm"><b>${flag(r.t1)}<span>${esc(team(r.t1))}</span></b><small>${r.t1} · ${rt(r.t1)}</small></div>
+    <div class="sc">${score}<small>${sub}</small></div>
+    <div class="tm r"><b><span>${esc(team(r.t2))}</span>${flag(r.t2)}</b><small>${r.t2} · ${rt(r.t2)}</small></div></div>`;
+  let body = '';
+  if (r.status === 'final') {
+    body = `<p class="pre">${t('before')}: ${r.t1} ${pct(r.pre.win1)} · ${r.t2} ${pct(1 - r.pre.win1)}</p>`;
+  } else {
+    const showReg = !(r.status === 'live' && r.live.ot);
+    body = `<div class="split" aria-hidden="true"><i style="width:${(P.win1 * 100).toFixed(1)}%"></i></div>
+      <table class="mk"><thead><tr><th></th><th>${r.t1}</th><th>${showReg ? t('draw') : ''}</th><th>${r.t2}</th></tr></thead><tbody>
+      <tr><th>${t('win')}</th>${oddsCell(P.win1)}<td></td>${oddsCell(1 - P.win1)}</tr>
+      ${showReg ? `<tr><th>${t('reg')}</th>${oddsCell(P.rw1)}${oddsCell(P.tie)}${oddsCell(P.rw2)}</tr>` : ''}
+      ${scoreRows(r)}
+      </tbody></table>
+      ${r.status === 'live' ? `<p class="pre">${t('before')}: ${r.t1} ${pct(r.pre.win1)} · ${r.t2} ${pct(1 - r.pre.win1)}</p>` : ''}`;
+  }
+  let goals = '';
+  if (r.status === 'live' && r.goals.length) {
+    goals = `<ol class="goals">${[...r.goals].sort((a, b) => a.min - b.min).map((x) => `<li>${x.min}′ ${x.t === 1 ? r.t1 : r.t2}${ed ? ` <button class="x" data-act="ungoal" data-g="${g.id}" data-goal="${x.id}" aria-label="remove">×</button>` : ''}</li>`).join('')}</ol>`;
+  }
+  let ctl = '';
+  if (ed) {
+    if (r.status === 'scheduled') ctl = `<div class="eb"><button class="pill" data-act="live" data-g="${g.id}">${t('startLive')}</button><button class="pill" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button></div>`;
+    if (r.status === 'live') {
+      const m = r.minute;
+      ctl = `<div class="lc"><button class="goal" data-act="goal" data-g="${g.id}" data-t="1">+1 ${r.t1}</button>
+        <div class="clock"><label>${t('minute')}</label><div><button data-act="min" data-g="${g.id}" data-d="-1" aria-label="-1">−</button>
+        <input type="number" inputmode="numeric" min="0" max="85" value="${m}" data-key="min-${g.id}" data-act="minset" data-g="${g.id}">
+        <button data-act="min" data-g="${g.id}" data-d="1" aria-label="+1">+</button></div>
+        <div class="qp">${[[0, 'P1'], [20, 'P2'], [40, 'P3'], [60, t('ot')]].map(([v, l]) => `<button data-act="minto" data-g="${g.id}" data-v="${v}" aria-pressed="${period(m) === period(v)}">${l}</button>`).join('')}</div></div>
+        <button class="goal" data-act="goal" data-g="${g.id}" data-t="2">+1 ${r.t2}</button></div>
+        <div class="eb"><button class="pill solid" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button><button class="link" data-act="reset" data-g="${g.id}">${t('reset')}</button></div>`;
+    }
+    if (r.status === 'final') ctl = `<div class="eb"><button class="link" data-act="reopen" data-g="${g.id}">${t('reopen')}</button><button class="link" data-act="finaldlg" data-g="${g.id}">${t('enterFinal')}</button><button class="link" data-act="reset" data-g="${g.id}">${t('reset')}</button></div>`;
+  }
+  return `<article class="game ${r.status}" data-g="${g.id}">${head}${teams}${body}${goals}${ctl}</article>`;
+}
+
+function renderGames() {
+  const box = $('#games');
+  const a = document.activeElement, key = a && a.dataset ? a.dataset.key : null;
+  box.innerHTML = EV.rows.filter((r) => r.g.date === pref.day).map(gameCard).join('');
+  if (key) { const el = box.querySelector(`[data-key="${key}"]`); if (el) el.focus(); }
+}
+
+// the simulation only changes the 'most likely' line of knockout games whose teams are not known yet
+function renderGamesIfTbd() {
+  if (EV.rows.some((r) => r.g.date === pref.day && !(r.t1 && r.t2))) renderGames();
+}
+
+function table(group) {
+  const now = pref.withLive && EV.anyLive;
+  const rows = (now ? EV.tablesNow : EV.tables)[group];
+  const live = new Set(EV.rows.filter((r) => r.status === 'live' && r.g.group === group).flatMap((r) => [r.t1, r.t2]));
+  return `<div class="tw"><h3>${t(group === 'A' ? 'groupA' : 'groupB')}</h3><table class="st"><thead><tr><th>#</th><th>Team</th>
+    <th>${t('gp')}</th><th>${t('w')}</th><th>${t('otw')}</th><th>${t('otl')}</th><th>${t('l')}</th><th>${t('goals')}</th><th>${t('pts')}</th></tr></thead><tbody>
+    ${rows.map((x, i) => `<tr class="${i < 4 ? 'q' : 'rel'}"><td>${i + 1}</td><td><b class="tn">${flag(x.team)}${esc(team(x.team))}</b>${now && live.has(x.team) ? ' <span class="dot"></span>' : ''}</td>
+      <td>${x.gp}</td><td>${x.w}</td><td>${x.otw}</td><td>${x.otl}</td><td>${x.l}</td><td>${x.gf}:${x.ga}</td><td><b>${x.pts}</b></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function renderTables() {
+  $('#stTitle').textContent = t('standings');
+  $('#stNote').textContent = t('standNote');
+  $('#withLive').innerHTML = EV.anyLive ? `<label class="chk"><input type="checkbox" data-act="withlive" ${pref.withLive ? 'checked' : ''}> ${t('withLive')}</label>` : '';
+  $('#tables').innerHTML = table('A') + table('B');
+}
+
+function renderChances() {
+  $('#chTitle').textContent = t('chances');
+  $('#chNote').textContent = t('chNote').replace('{n}', N_SIM.toLocaleString(pref.lang)) + (pref.view === 'book' ? ` ${t('chNoteBook')}` : '');
+  $('#view2').innerHTML = viewSeg();
+  $('#mlabelOut').textContent = t('marginOut');
+  const mo = $('#marginOut');
+  if (document.activeElement !== mo) mo.value = pref.marginOut;
+  const box = $('#chances');
+  if (!SIM) { box.innerHTML = `<p class="mut">${t('computing')}</p>`; return; }
+  const cols = ['gold', 'final', 'medal', 'SF', 'QF', 'first', 'relegated'];
+  const head = { first: t('first'), QF: t('QF'), SF: t('SF'), final: t('finalC'), gold: t('gold'), medal: t('medal'), relegated: t('relegated') };
+  const C = SIM.chances;
+  const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
+  box.innerHTML = `<table class="ch ${SIM.stale ? 'stale' : ''}"><thead><tr><th>Team</th><th>${t('rating')}</th>${cols.map((c) => `<th>${head[c]}</th>`).join('')}</tr></thead><tbody>
+    ${order.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b><small>${k} · ${M.teams[k].group}</small></div></div></td>
+      <td>${signed(EV.ratings[k].m)}<small>± ${Math.sqrt(EV.ratings[k].P).toFixed(2)}</small></td>
+      ${cols.map((c) => `<td class="${C[k][c] === 1 ? 'sure' : ''}">${C[k][c] >= 0.001 && C[k][c] < 1 ? `<b class="o">${priceOut(C[k][c])}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k][c])}</small></td>`).join('')}</tr>`).join('')}
+    </tbody></table>`;
+}
+
+function label(id) {
+  const e = LOG[id], g = gameById[e.g];
+  if (!g) return '';
+  const row = EV.rows.find((r) => r.g.id === e.g);
+  const A = row.t1 || g.slot1, B = row.t2 || g.slot2;
+  const m = `${A}–${B}`;
+  switch (e.a) {
+    case 'live': return `${t('hLive')}: ${m}`;
+    case 'goal': return `${t('hGoal')} ${e.t === 1 ? A : B}, ${e.min}′ · ${m}`;
+    case 'ungoal': return `${t('hUngoal')} · ${m}`;
+    case 'final': return `${t('hFinal')}: ${A} ${e.g1}:${e.g2} ${B}${e.dec !== 'REG' ? ` ${t(e.dec === 'OT' ? 'ot' : 'so')}` : ''}`;
+    case 'reopen': return `${t('hReopen')}: ${m}`;
+    case 'reset': return `${t('hReset')}: ${m}`;
+    default: return '';
+  }
+}
+
+const ago = (ts) => (typeof ts === 'number' ? new Intl.DateTimeFormat(pref.lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(ts)) : '');
+const who = (e) => (store && store.mode === 'shared' ? (e.by && e.by === store.me ? t('you') : t('other')) : '');
+
+function renderHistory() {
+  $('#hTitle').textContent = t('history');
+  $('#hNote').textContent = t('histNote');
+  const ids = [...IDS].reverse().slice(0, 60);
+  $('#hist').innerHTML = ids.length ? `<ol>${ids.map((id) => `<li><span>${esc(label(id))}</span><small>${ago(LOG[id].ts)}${who(LOG[id]) ? ` · ${who(LOG[id])}` : ''}</small></li>`).join('')}</ol>` : `<p class="mut">${t('nothing')}</p>`;
+}
+
+function renderUndo() {
+  const bar = $('#undo');
+  const ed = store && store.canEdit();
+  if (!ed || !IDS.length) { bar.hidden = true; return; }
+  const id = IDS.at(-1);
+  bar.hidden = false;
+  bar.innerHTML = `<span>${esc(label(id))}</span><button class="pill solid" data-act="undo" data-id="${id}">${t('undo')}</button>`;
+}
+
+function renderAbout() {
+  $('#aTitle').textContent = t('about');
+  $('#about').innerHTML = ['about1', 'about2', 'about2b', 'about3', 'about4', 'about4b', 'about5'].map((k) => `<p>${esc(t(k))}</p>`).join('');
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3500);
+}
+
+// ------------------------------------------------------------------ final-score dialog
+let dlgGame = null;
+function openFinal(id) {
+  const r = EV.rows.find((x) => x.g.id === id);
+  dlgGame = r;
+  const d = $('#dlg');
+  $('#dlgT').textContent = `${team(r.t1)} – ${team(r.t2)}`;
+  $('#l1').textContent = r.t1; $('#l2').textContent = r.t2;
+  const s1 = r.status === 'final' ? r.g1 : r.status === 'live' ? r.s1 : '';
+  const s2 = r.status === 'final' ? r.g2 : r.status === 'live' ? r.s2 : '';
+  $('#f1').value = s1; $('#f2').value = s2;
+  const dec = r.status === 'final' ? r.dec : r.status === 'live' && r.minute >= 60 ? 'OT' : 'REG';
+  d.querySelectorAll('input[name=dec]').forEach((x) => { x.checked = x.value === dec; });
+  $('#decL').textContent = t('decided');
+  $('#dREG').textContent = t('regWon'); $('#dOT').textContent = t('otWon'); $('#dSO').textContent = 'shootout';
+  $('#fok').textContent = t('save'); $('#fcancel').textContent = t('cancel');
+  $('#ferr').textContent = '';
+  d.showModal();
+  $('#f1').focus();
+}
+
+function saveFinal(ev) {
+  ev.preventDefault();
+  const g1 = parseInt($('#f1').value, 10), g2 = parseInt($('#f2').value, 10);
+  const dec = $('#dlg').querySelector('input[name=dec]:checked').value;
+  if (!(g1 >= 0 && g2 >= 0)) { $('#ferr').textContent = t('errNum'); return; }
+  if (dec === 'REG' && g1 === g2) { $('#ferr').textContent = t('errReg'); return; }
+  if (dec !== 'REG' && Math.abs(g1 - g2) !== 1) { $('#ferr').textContent = t('errOt'); return; }
+  $('#dlg').close();
+  act(() => store.add({ a: 'final', g: dlgGame.g.id, g1, g2, dec }));
+}
+
+// ------------------------------------------------------------------ events
+function setMinute(g, v) {
+  const m = Math.max(0, Math.min(85, Math.round(v)));
+  act(() => store.clock(g, m));
+}
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || b.tagName === 'INPUT') return;
+  const a = b.dataset.act, g = b.dataset.g;
+  switch (a) {
+    case 'view': if (EB) { pref.view = b.dataset.v; localStorage.setItem('wjc.view', pref.view); E = pref.view === 'book' ? EB : EO; SIM = null; onData(); } break;
+    case 'odds': pref.odds = b.dataset.v; localStorage.setItem('wjc.odds', pref.odds); renderAll(); break;
+    case 'day': pref.day = b.dataset.v; renderDays(); renderGames(); break;
+    case 'signin': act(() => store.signIn()); break;
+    case 'signout': act(() => store.signOut()); break;
+    case 'live': act(() => store.add({ a: 'live', g })); break;
+    case 'goal': act(() => store.add({ a: 'goal', g, t: +b.dataset.t, min: CLOCK[g] ?? 0 })); break;
+    case 'ungoal': act(() => store.add({ a: 'ungoal', g, goal: b.dataset.goal })); break;
+    case 'min': setMinute(g, (CLOCK[g] ?? 0) + +b.dataset.d); break;
+    case 'minto': setMinute(g, +b.dataset.v); break;
+    case 'line': moveLine(g, b.dataset.k, +b.dataset.d); break;
+    case 'finaldlg': openFinal(g); break;
+    case 'reopen': act(() => store.add({ a: 'reopen', g })); break;
+    case 'reset': if (confirm(t('confirmReset'))) act(() => store.add({ a: 'reset', g })); break;
+    case 'undo': act(() => store.remove(b.dataset.id)); break;
+    default: break;
+  }
+});
+
+document.addEventListener('change', (ev) => {
+  const el = ev.target;
+  if (el.dataset.act === 'minset') setMinute(el.dataset.g, +el.value || 0);
+  if (el.dataset.act === 'withlive') { pref.withLive = el.checked; localStorage.setItem('wjc.withLive', el.checked ? '1' : '0'); renderTables(); }
+  if (el.id === 'margin') {
+    pref.margin = Math.min(30, Math.max(0, +el.value || 0));
+    el.value = pref.margin;
+    localStorage.setItem('wjc.margin', pref.margin);
+    renderGames();
+  }
+  if (el.id === 'marginOut') {
+    pref.marginOut = Math.min(60, Math.max(0, +el.value || 0));
+    el.value = pref.marginOut;
+    localStorage.setItem('wjc.marginOut', pref.marginOut);
+    renderChances();
+  }
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.act === 'minset') ev.target.blur();
+});
+
+// ------------------------------------------------------------------ start
+async function main() {
+  M = await (await fetch('data/model.json', { cache: 'no-cache' })).json();
+  EO = makeEngine(M);
+  try {
+    const b = await fetch('data/book.json', { cache: 'no-cache' });
+    if (b.ok) { const bj = await b.json(); MB = { ...M, teams: Object.fromEntries(Object.entries(M.teams).map(([k, v]) => [k, { ...v, ...bj.teams[k] }])) }; EB = makeEngine(MB); }
+  } catch { EB = null; }
+  if (!EB) pref.view = 'ours';
+  E = pref.view === 'book' ? EB : EO;
+  for (const g of M.games) gameById[g.id] = g;
+  EV = E.evaluate({}, {});
+  pref.day = null;
+  try {
+    worker = new Worker(new URL('./sim-worker.js', import.meta.url), { type: 'module' });
+    worker.postMessage({ type: 'init', M, MB });
+    worker.onmessage = (e) => { if (e.data.id === simSeq) { SIM = e.data; renderChances(); renderGamesIfTbd(); } };
+    worker.onerror = () => { worker = null; runSim(); };
+  } catch { worker = null; }
+  $('#dlgform').addEventListener('submit', saveFinal);
+  $('#fcancel').addEventListener('click', () => $('#dlg').close());
+  renderAbout();
+  if (firebaseConfig) {
+    try { store = await firebaseStore(); } catch (err) { console.error(err); store = localStore(); toast('Firebase: offline, local mode'); }
+  } else store = localStore();
+  onData();
+}
+main();

@@ -1,0 +1,408 @@
+{
+ "params": {
+  "sigma_obs": 0.9359497348274959,
+  "cap": 8.925041909738752,
+  "rho": 0.9437599457215936,
+  "lam": 0.4583225966644459,
+  "sig_eta": 0.1944569463830786,
+  "p_new": 0.45716001191814376,
+  "m_new": -5.621026968514418,
+  "tier_step": -1.5,
+  "host": -0.04877674681873523,
+  "a": 0.6609334892030762,
+  "c": 0.46023840372839514,
+  "b": 0.3241324256093656
+ },
+ "ingame": {
+  "alpha": 1.0824339759566972,
+  "beta": 0.16229334321219752,
+  "gamma": -0.0023487780434698785,
+  "theta": 0.3399426959549514
+ },
+ "teams": {
+  "SWE": {
+   "group": "A",
+   "seed": 1,
+   "en": "Sweden",
+   "host": 0,
+   "m": 0.9543019154625251,
+   "P": 0.08411721870853645
+  },
+  "FIN": {
+   "group": "A",
+   "seed": 4,
+   "en": "Finland",
+   "host": 0,
+   "m": 0.1966825469457017,
+   "P": 0.08449473333484853
+  },
+  "USA": {
+   "group": "A",
+   "seed": 5,
+   "en": "United States",
+   "host": 0,
+   "m": 1.0413023983273333,
+   "P": 0.08995256246154719
+  },
+  "SVK": {
+   "group": "A",
+   "seed": 8,
+   "en": "Slovakia",
+   "host": 0,
+   "m": -1.7052585010675174,
+   "P": 0.09403958856743114
+  },
+  "GER": {
+   "group": "A",
+   "seed": 9,
+   "en": "Germany",
+   "host": 0,
+   "m": -3.4441811183619935,
+   "P": 0.09413996651055254
+  },
+  "CZE": {
+   "group": "B",
+   "seed": 2,
+   "en": "Czechia",
+   "host": 0,
+   "m": 0.5401096611919165,
+   "P": 0.08435129116597702
+  },
+  "CAN": {
+   "group": "B",
+   "seed": 3,
+   "en": "Canada",
+   "host": 1,
+   "m": 1.5124593983367312,
+   "P": 0.08687835661612067
+  },
+  "SUI": {
+   "group": "B",
+   "seed": 6,
+   "en": "Switzerland",
+   "host": 0,
+   "m": -2.001072642726105,
+   "P": 0.09385116466992108
+  },
+  "LAT": {
+   "group": "B",
+   "seed": 7,
+   "en": "Latvia",
+   "host": 0,
+   "m": -2.5787428283571017,
+   "P": 0.09428669328943765
+  },
+  "NOR": {
+   "group": "B",
+   "seed": 11,
+   "en": "Norway",
+   "host": 0,
+   "m": -4.900784513741815,
+   "P": 0.17932937410924443
+  }
+ },
+ "games": [
+  {
+   "id": "g01",
+   "date": "2026-12-26",
+   "utc": "2026-12-26T21:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "SWE",
+   "t2": "FIN",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g02",
+   "date": "2026-12-26",
+   "utc": "2026-12-27T02:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "USA",
+   "t2": "GER",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g11",
+   "date": "2026-12-26",
+   "utc": "2026-12-26T19:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "CZE",
+   "t2": "NOR",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g12",
+   "date": "2026-12-26",
+   "utc": "2026-12-27T00:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "CAN",
+   "t2": "SUI",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g03",
+   "date": "2026-12-27",
+   "utc": "2026-12-27T21:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "SVK",
+   "t2": "SWE",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g04",
+   "date": "2026-12-27",
+   "utc": "2026-12-28T02:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "GER",
+   "t2": "FIN",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g13",
+   "date": "2026-12-27",
+   "utc": "2026-12-27T19:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "LAT",
+   "t2": "CZE",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g14",
+   "date": "2026-12-27",
+   "utc": "2026-12-28T00:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "SUI",
+   "t2": "NOR",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g05",
+   "date": "2026-12-28",
+   "utc": "2026-12-28T21:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "SVK",
+   "t2": "USA",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g15",
+   "date": "2026-12-28",
+   "utc": "2026-12-29T00:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "CAN",
+   "t2": "LAT",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g06",
+   "date": "2026-12-29",
+   "utc": "2026-12-29T21:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "FIN",
+   "t2": "USA",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g07",
+   "date": "2026-12-29",
+   "utc": "2026-12-30T02:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "SWE",
+   "t2": "GER",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g16",
+   "date": "2026-12-29",
+   "utc": "2026-12-29T19:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "SUI",
+   "t2": "CZE",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g17",
+   "date": "2026-12-29",
+   "utc": "2026-12-30T00:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "NOR",
+   "t2": "CAN",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g08",
+   "date": "2026-12-30",
+   "utc": "2026-12-30T23:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "GER",
+   "t2": "SVK",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g18",
+   "date": "2026-12-30",
+   "utc": "2026-12-30T20:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "NOR",
+   "t2": "LAT",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g09",
+   "date": "2026-12-31",
+   "utc": "2026-12-31T21:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "FIN",
+   "t2": "SVK",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g10",
+   "date": "2026-12-31",
+   "utc": "2027-01-01T02:30:00Z",
+   "stage": "prelim",
+   "group": "A",
+   "t1": "USA",
+   "t2": "SWE",
+   "venue": "Red Deer"
+  },
+  {
+   "id": "g19",
+   "date": "2026-12-31",
+   "utc": "2026-12-31T19:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "LAT",
+   "t2": "SUI",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g20",
+   "date": "2026-12-31",
+   "utc": "2027-01-01T00:00:00Z",
+   "stage": "prelim",
+   "group": "B",
+   "t1": "CZE",
+   "t2": "CAN",
+   "venue": "Edmonton"
+  },
+  {
+   "id": "g21",
+   "date": "2027-01-02",
+   "utc": "2027-01-02T17:00:00Z",
+   "stage": "relegation",
+   "slot1": "5A",
+   "slot2": "5B",
+   "venue": "Edmonton",
+   "time_tbd": false
+  },
+  {
+   "id": "g22",
+   "date": "2027-01-02",
+   "utc": "2027-01-02T19:00:00Z",
+   "stage": "qf",
+   "slot1": "1A",
+   "slot2": "4B",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g23",
+   "date": "2027-01-02",
+   "utc": "2027-01-02T21:30:00Z",
+   "stage": "qf",
+   "slot1": "2A",
+   "slot2": "3B",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g24",
+   "date": "2027-01-02",
+   "utc": "2027-01-03T00:00:00Z",
+   "stage": "qf",
+   "slot1": "1B",
+   "slot2": "4A",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g25",
+   "date": "2027-01-02",
+   "utc": "2027-01-03T02:30:00Z",
+   "stage": "qf",
+   "slot1": "2B",
+   "slot2": "3A",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g26",
+   "date": "2027-01-04",
+   "utc": "2027-01-04T22:30:00Z",
+   "stage": "sf",
+   "slot1": "SF1",
+   "slot2": "SF4",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g27",
+   "date": "2027-01-04",
+   "utc": "2027-01-05T02:30:00Z",
+   "stage": "sf",
+   "slot1": "SF2",
+   "slot2": "SF3",
+   "venue": "Edmonton",
+   "time_tbd": true
+  },
+  {
+   "id": "g28",
+   "date": "2027-01-05",
+   "utc": "2027-01-05T22:30:00Z",
+   "stage": "bronze",
+   "slot1": "LSF1",
+   "slot2": "LSF2",
+   "venue": "Edmonton",
+   "time_tbd": false
+  },
+  {
+   "id": "g29",
+   "date": "2027-01-05",
+   "utc": "2027-01-06T02:30:00Z",
+   "stage": "final",
+   "slot1": "WSF1",
+   "slot2": "WSF2",
+   "venue": "Edmonton",
+   "time_tbd": false
+  }
+ ],
+ "meta": {
+  "frozen_at_utc": "2026-12-25T16:59:06Z",
+  "fitted_on": [
+   2001,
+   2026
+  ],
+  "snapshot_revid": "1392604065",
+  "look1_b2": 0.45429327054407964,
+  "look1_b0": 0.6931,
+  "look1_games": 509,
+  "exported_at_utc": "2026-12-25T18:12:54Z"
+ }
+}

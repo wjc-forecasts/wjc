@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Juniors 2027</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#111214,#f1f2f4);--mut:light-dark(#595e66,#a7adb7);--line:light-dark(#d9dce1,#33363d);--soft:light-dark(#eef0f4,#1e2026);--acc:light-dark(#1b43e0,#93a8ff);--live:#e5484d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:22px;margin-bottom:8px}p{margin:0;max-width:72ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.plate{background:#0b0c0e;color:#fff}.plate :focus-visible{outline-color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.top p{color:#c5c9d0;margin-top:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seg{display:flex;gap:6px}
+.seg button{min-height:40px;padding:0 14px;border:1px solid #5b606a;border-radius:20px;background:none;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0c0e;border-color:#fff}
+.seg.lite button{border-color:var(--line)}.seg.lite button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.book .seg button[data-act=view][aria-pressed=true]{background:#ffb35c;border-color:#ffb35c;color:#0b0c0e}
+.mg{display:flex;align-items:center;gap:8px;color:#c5c9d0}
+.mg.lite{color:var(--mut)}.mg.lite input{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.mg input{width:70px;height:40px;border:1px solid #5b606a;border-radius:8px;background:#16171b;color:#fff;padding:0 10px;text-align:right}
+#sync{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:#c5c9d0;font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #3a3e46;border-radius:14px;padding:3px 10px;font-size:14px}
+.badge.on::before{content:"";width:8px;height:8px;border-radius:50%;background:#3dd68c}
+.pill{min-height:40px;padding:0 16px;border:1px solid currentColor;border-radius:20px;background:none;font-weight:500}
+.pill.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.plate .pill.solid{background:#fff;color:#0b0c0e;border-color:#fff}
+.link{background:none;border:0;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;color:inherit;font-size:14px}
+#tz{color:#8f949c;font-size:13px;margin-top:6px}
+.ev{display:flex;gap:22px;overflow-x:auto;margin-top:22px;border-bottom:1px solid #3a3e46;scrollbar-width:thin;scrollbar-color:#5b606a transparent}
+.ev button{flex:none;min-height:48px;padding:6px 0 10px;border:0;border-bottom:3px solid transparent;background:none;text-align:left;line-height:1.25;color:#c5c9d0}
+.ev b{display:block;font-weight:600}.ev small{font-size:13px;display:flex;align-items:center;gap:5px}
+.ev button[aria-pressed=true]{color:#fff;border-color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:22px}
+.game{background:#17181c;border:1px solid #2b2e35;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.game.live{border-color:var(--live)}
+.gh{display:flex;flex-wrap:wrap;gap:4px 12px;color:#a7adb7;font-size:14px}.gh span:first-child{color:#fff;font-weight:600}
+.tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#fff}.tag.live{color:#ff8a8d}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.tm b{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;line-height:1.2}.tm.r b{justify-content:flex-end}
+.flag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(127,127,127,.35);vertical-align:-3px}
+.tn{display:flex;align-items:center;gap:10px}.tn .flag{width:27px;height:18px}.nw{white-space:nowrap}.tm small{color:#a7adb7;font-size:13px;font-variant-numeric:tabular-nums}
+.tm.r{text-align:right}
+.sc{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:44px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.sc i{font-style:normal;color:#6b7079;margin:0 2px}.sc small{display:block;font:500 13px/1.4 "Golos Text",system-ui,sans-serif;color:#c5c9d0}
+.vs{color:#6b7079}
+.split{height:10px;border-radius:5px;overflow:hidden;background:#4a4e58}.split i{display:block;height:100%;background:#fff}
+.mk{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.mk thead th{text-align:right;color:#8f949c;font-size:12px;padding:0 0 0 6px;width:auto}
+.mk th{text-align:left;font-weight:400;color:#a7adb7;font-size:13px;padding:4px 0;width:34%}
+.mk td{text-align:right;padding:4px 0 4px 6px;line-height:1.15}.mk td small{display:block;color:#a7adb7;font-size:13px;margin-top:2px}
+.o{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:24px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.mk td.ln{text-align:center;white-space:nowrap;color:#c5c9d0;font-size:13px}.mk td.ln span{display:inline-block;min-width:3em}
+.mk td.ln button{width:28px;height:28px;border:1px solid #3a3e46;border-radius:50%;background:none;color:#fff;font-size:16px;line-height:1}
+.mk td.ln button:hover{background:#2b2e35}
+.mk .o{display:inline-block;min-width:3.4em;padding:3px 8px;border-radius:8px;background:#24262c;color:#fff;text-align:center}
+.pre,.likely{color:#a7adb7;font-size:14px}.warn{color:#ffb35c;font-size:14px}
+.goals{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.goals li{background:#24262c;border-radius:12px;padding:2px 4px 2px 10px;font-size:14px;display:flex;align-items:center;gap:2px}
+.x{border:0;background:none;color:#c5c9d0;font-size:18px;line-height:1;width:28px;height:28px;border-radius:50%}.x:hover{background:#3a3e46}
+.lc{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.goal{min-height:56px;white-space:nowrap;padding:0 8px;border:0;border-radius:12px;background:#fff;color:#0b0c0e;font-weight:600;font-size:18px}
+.goal:active{transform:scale(.97)}
+.clock{text-align:center}.clock label{display:block;font-size:12px;color:#a7adb7}
+.clock>div{display:flex;align-items:center;gap:4px}
+.clock button{width:34px;height:34px;border:1px solid #5b606a;border-radius:50%;background:none;font-size:18px;line-height:1}
+.clock input{width:54px;height:36px;text-align:center;border:1px solid #5b606a;border-radius:8px;background:#0b0c0e;color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+.qp{display:flex;gap:3px;justify-content:center;margin-top:6px}
+.qp button{border:1px solid #3a3e46;background:none;border-radius:10px;font-size:12px;padding:2px 7px;color:#c5c9d0}
+.qp button[aria-pressed=true]{background:#3a3e46;color:#fff}
+.eb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.game.tbd .tm b{font-size:22px;color:#c5c9d0}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.head p{color:var(--mut);margin-top:6px}
+#tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+table.st,table.ch{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.st th,.ch th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:8px 6px;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+.st td,.ch td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.st th:nth-child(-n+2),.st td:nth-child(-n+2),.ch th:first-child,.ch td:first-child{text-align:left}
+.st th:first-child,.st td:first-child{padding-left:0;width:28px}
+.st b,.ch b{font-weight:600}
+.st tr.q td:first-child{box-shadow:inset 3px 0 0 var(--acc);padding-left:8px}
+.st tr.rel td:first-child{box-shadow:inset 3px 0 0 var(--live);padding-left:8px}
+.ch td{line-height:1.15}.ch td small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.ch .o{display:inline-block;min-width:3.2em;padding:3px 8px;border-radius:8px;background:light-dark(#e9eefc,#1d2440);color:var(--acc);font-size:21px;text-align:center}
+.ch .o.none{background:none;color:var(--mut)}
+.ch th:nth-child(3),.ch td:nth-child(3){background:light-dark(#f5f7fd,#171a26)}
+.ch td:first-child small{font-size:12px}
+.ch.stale{opacity:.55;transition:opacity .2s}
+.ch td.sure small{color:var(--acc);font-weight:600}
+.scroll{overflow-x:auto}
+.chk{display:flex;gap:8px;align-items:center;min-height:40px}
+.chk input{width:20px;height:20px}
+.mut{color:var(--mut)}
+.soft{background:var(--soft)}
+#hist ol{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+#hist li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+#hist small{color:var(--mut)}
+#about{display:grid;gap:12px}
+#undo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);
+  background:#0b0c0e;color:#fff;border:1px solid #3a3e46;border-radius:30px;padding:8px 8px 8px 18px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:5;font-size:15px}
+#undo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#undo .pill.solid{background:#fff;color:#0b0c0e;border-color:#fff}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--live);color:#fff;border-radius:10px;padding:10px 16px;z-index:6}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(420px,calc(100vw - 24px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin-bottom:14px}
+.fs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-bottom:14px}
+.fs label{font-weight:600}.fs input{display:block;width:100%;height:56px;margin-top:4px;font-size:28px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fs span{font-size:28px;padding-bottom:10px}
+fieldset{border:0;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px 16px}
+legend{font-size:14px;color:var(--mut);margin-bottom:6px;padding:0}
+fieldset label{display:flex;gap:6px;align-items:center;min-height:36px}
+#ferr{color:var(--live);min-height:1.5em;font-size:14px}
+dialog menu{display:flex;justify-content:flex-end;gap:10px;padding:0;margin:10px 0 0}
+footer{color:var(--mut);font-size:14px}
+@media (max-width:420px){.mk th{width:24%;font-size:12px}.mk .o{font-size:18px;min-width:2.7em;padding:2px 4px}.mk td small{font-size:12px}.mk td.ln span{min-width:2.4em}.mk td.ln button{width:24px;height:24px;font-size:14px}.mk td{padding-left:4px}.sc{font-size:36px}.tm b{font-size:16px}.goal{font-size:15px}#games{grid-template-columns:1fr}.lc{gap:6px}.clock button{width:30px;height:30px}.clock input{width:46px}.game{padding:14px}}
+</style>
+</head>
+<body>
+<header class="band plate"><div class="in">
+  <div class="top">
+    <div><h1 id="title">World Juniors 2027</h1><p id="sub"></p></div>
+    <div class="ctl">
+      <div class="seg" id="view"></div>
+      <div class="seg" id="oddsfmt"></div>
+      <label class="mg"><span id="mlabel">Margin</span><input id="margin" type="number" min="0" max="30" step="0.5" inputmode="decimal"> %</label>
+    </div>
+  </div>
+  <div id="sync"></div>
+  <p id="tz"></p>
+  <nav class="ev" id="days" aria-label="days"></nav>
+  <div id="games" aria-live="polite"></div>
+</div></header>
+
+<section class="band"><div class="in">
+  <div class="head"><div><h2 id="stTitle"></h2><p id="stNote"></p></div><div id="withLive"></div></div>
+  <div id="tables" class="scroll"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="head"><div><h2 id="chTitle"></h2><p id="chNote"></p></div>
+    <div class="ctl"><div class="seg lite" id="view2"></div>
+    <label class="mg lite"><span id="mlabelOut">Margin</span><input id="marginOut" type="number" min="0" max="60" step="0.5" inputmode="decimal"> %</label></div></div>
+  <div id="chances" class="scroll"></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+  <div class="head"><div><h2 id="hTitle"></h2><p id="hNote"></p></div></div>
+  <div id="hist"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 id="aTitle" style="margin-bottom:14px"></h2>
+  <div id="about"></div>
+</div></section>
+
+<div id="undo" hidden></div>
+<div id="toast" hidden role="status"></div>
+
+<dialog id="dlg"><form id="dlgform">
+  <h3 id="dlgT"></h3>
+  <div class="fs"><label><span id="l1"></span><input id="f1" type="number" min="0" max="40" inputmode="numeric" required></label><span>:</span>
+    <label><span id="l2"></span><input id="f2" type="number" min="0" max="40" inputmode="numeric" required></label></div>
+  <fieldset><legend id="decL"></legend>
+    <label><input type="radio" name="dec" value="REG" checked><span id="dREG"></span></label>
+    <label><input type="radio" name="dec" value="OT"><span id="dOT"></span></label>
+    <label><input type="radio" name="dec" value="SO"><span id="dSO"></span></label>
+  </fieldset>
+  <p id="ferr"></p>
+  <menu><button type="button" class="pill" id="fcancel"></button><button type="submit" class="pill solid" id="fok"></button></menu>
+</form></dialog>
+
+<script type="module" src="app.js"></script>
+</body></html>
