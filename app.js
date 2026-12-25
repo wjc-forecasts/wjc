@@ -14,6 +14,8 @@ const TXT = {
     title: 'World Juniors 2027', sub: 'Win probabilities and fair odds from our own rating model. They update after every final score, and during a game after every goal.',
     subBook: 'Book\u2019s thoughts: the same updates, but starting from ratings fitted to one bookmaker\u2019s pre-tournament prices (margin removed).',
     vOurs: 'Our model', vBook: 'Book\u2019s thoughts',
+    nudgeUp: 'Raise starting rating by 0.05', nudgeDown: 'Lower starting rating by 0.05', nudgeReset: 'reset',
+    adjTip: 'Manual change to this team\u2019s starting rating in Book\u2019s thoughts, in goals; all markets follow and keep their margin.',
     chNoteBook: 'Book\u2019s thoughts view: starting ratings fitted to one bookmaker\u2019s pre-tournament winner and game prices with the margin removed; after each result they move by our rule, so this is not the bookmaker\u2019s own live line.',
     decimal: 'Decimal', american: 'American', margin: 'Match margin', marginOut: 'Margin', local: 'Local mode: results are saved in this browser only',
     shared: 'Shared live', offline: 'Reconnecting…', signin: 'Sign in to edit', signout: 'Sign out', readonly: 'View only',
@@ -41,7 +43,7 @@ const TXT = {
     about2b: 'Handicap and total come from the same goal model and include overtime; a shootout win counts as one goal. The goal model gives more level scores after 60 minutes than independent scoring would, as the data show; even so, in 2018–2026 it predicted about a quarter of a goal per game too few, so its totals lean low.',
     about3: 'Tested on 509 games of 2010–2026, each predicted only from earlier days: log loss 0.454, against 0.693 for a coin flip (lower is better). The model is a little too sure about big favourites: at 95% they won 93% of the time, at 75% they won 68%. Ratings use only scores; line-ups are not in the model.',
     about4: 'Odds are the model\u2019s own prices: 1 / probability, then shortened by the margin you choose (one margin for games, another for tournament chances, each added in proportion to every outcome of a market). They are shown for interest, not as betting advice; no profit is claimed.',
-    about4b: 'Book\u2019s thoughts (a switch at the top): the same model and the same updates after each result, but the starting ratings are fitted so that our link and simulation match one bookmaker\u2019s pre-tournament winner and game prices, margin removed by the power method. It shows how the tables would move from the bookmaker\u2019s starting view; it does not follow the bookmaker\u2019s later prices. Bookmaker prices never enter our own model.',
+    about4b: 'Book\u2019s thoughts (a switch at the top): the same model and the same updates after each result, but the starting ratings are fitted so that our link and simulation match one bookmaker\u2019s pre-tournament winner and game prices, margin removed by the power method. It shows how the tables would move from the bookmaker\u2019s starting view; it does not follow the bookmaker\u2019s later prices. Signed-in editors can nudge a team\u2019s starting rating with the − / + buttons next to it (0.05 goals a step); every market follows, keeps its margin, and the nudge is shared and carries through later results. Bookmaker prices never enter our own model.',
     about5: 'Data: game results from Wikipedia (CC BY-SA 4.0). Schedule from the tournament page as of 25 December 2026.',
   },
 };
@@ -59,7 +61,7 @@ const pref = {
 };
 const t = (k) => TXT.en[k] ?? k;
 
-let M, E, EO = null, EB = null, MB = null, LOG = {}, CLOCK = {}, GS = {}, IDS = [], EV = null, SIM = null, simSeq = 0, simTimer = null;
+let M, E, EO = null, EB = null, MB = null, LOG = {}, CLOCK = {}, NUDGE = {}, nudgeKey = '{}', GS = {}, IDS = [], EV = null, SIM = null, simSeq = 0, simTimer = null;
 let store = null, user = null, connected = true, worker = null;
 const gameById = {};
 
@@ -92,8 +94,8 @@ function newLocalId() { return Date.now().toString(36).padStart(10, '0') + Math.
 function localStore() {
   const key = 'wjc2027.log.v1';
   const read = () => { try { return JSON.parse(localStorage.getItem(key)) || { log: {}, clock: {} }; } catch { return { log: {}, clock: {} }; } };
-  const pull = () => { const d = read(); LOG = d.log || {}; CLOCK = d.clock || {}; onData(); };
-  const change = (f) => { const d = read(); f(d); localStorage.setItem(key, JSON.stringify(d)); LOG = d.log; CLOCK = d.clock; onData(); };
+  const pull = () => { const d = read(); LOG = d.log || {}; CLOCK = d.clock || {}; NUDGE = d.nudge || {}; onData(); };
+  const change = (f) => { const d = read(); d.nudge = d.nudge || {}; f(d); localStorage.setItem(key, JSON.stringify(d)); LOG = d.log; CLOCK = d.clock; NUDGE = d.nudge; onData(); };
   addEventListener('storage', (e) => { if (e.key === key) pull(); });
   setTimeout(pull, 0);
   return {
@@ -101,6 +103,7 @@ function localStore() {
     add: async (e) => change((d) => { d.log[newLocalId()] = { ...e, ts: Date.now(), by: 'me' }; }),
     remove: async (id) => change((d) => { delete d.log[id]; }),
     clock: async (g, m) => change((d) => { d.clock[g] = m; }),
+    nudge: async (k, v) => change((d) => { if (v) d.nudge[k] = v; else delete d.nudge[k]; }),
   };
 }
 
@@ -115,12 +118,13 @@ async function firebaseStore() {
     add: async (e) => { const r = db.push(db.ref(d, `${DB_ROOT}/log`)); await db.set(r, { ...e, ts: db.serverTimestamp(), by: s.me }); },
     remove: (id) => db.remove(db.ref(d, `${DB_ROOT}/log/${id}`)),
     clock: (g, m) => db.set(db.ref(d, `${DB_ROOT}/clock/${g}`), m),
+    nudge: (k, v) => db.set(db.ref(d, `${DB_ROOT}/nudge/${k}`), v || null),
     signIn: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
     signInPw: (email, pw) => au.signInWithEmailAndPassword(auth, email, pw),
     signOut: () => au.signOut(auth),
   };
   au.onAuthStateChanged(auth, (u) => { user = u; s.me = u ? u.uid.slice(0, 8) : null; renderAll(); });
-  db.onValue(db.ref(d, DB_ROOT), (snap) => { const v = snap.val() || {}; LOG = v.log || {}; CLOCK = v.clock || {}; onData(); });
+  db.onValue(db.ref(d, DB_ROOT), (snap) => { const v = snap.val() || {}; LOG = v.log || {}; CLOCK = v.clock || {}; NUDGE = v.nudge || {}; onData(); });
   db.onValue(db.ref(d, '.info/connected'), (snap) => { connected = !!snap.val(); renderTop(); });
   return s;
 }
@@ -130,7 +134,19 @@ async function act(f) {
 }
 
 // ------------------------------------------------------------------ compute
+// Book's thoughts: the editors' manual nudges to the starting ratings (goals), shared like the log; not undoable
+function applyNudges() {
+  const key = JSON.stringify(Object.entries(NUDGE).filter(([, v]) => v).sort());
+  if (key === nudgeKey || !MB) return;
+  nudgeKey = key;
+  const MBn = { ...MB, teams: Object.fromEntries(Object.entries(MB.teams).map(([k, v]) => [k, { ...v, m: v.m + (+NUDGE[k] || 0) }])) };
+  EB = makeEngine(MBn);
+  if (pref.view === 'book') E = EB;
+  if (worker) worker.postMessage({ type: 'init', M, MB: MBn });
+}
+
 function onData() {
+  applyNudges();
   ({ st: GS, ids: IDS } = foldLog(LOG));
   EV = E.evaluate(GS, CLOCK);
   if (!pref.day) pref.day = defaultDay();
@@ -323,6 +339,14 @@ function renderTables() {
   $('#tables').innerHTML = table('A') + table('B');
 }
 
+function nudgeCtl(k) {
+  const v = +NUDGE[k] || 0, edit = store && store.canEdit();
+  if (!edit && !v) return '';
+  const tag = v ? `<i class="adj" title="${t('adjTip')}">adj ${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}</i>` : '';
+  if (!edit) return `<div class="nd">${tag}</div>`;
+  return `<div class="nd"><button data-act="nudge" data-k="${k}" data-d="-0.05" aria-label="${t('nudgeDown')}">−</button><button data-act="nudge" data-k="${k}" data-d="0.05" aria-label="${t('nudgeUp')}">+</button>${tag}${v ? `<button class="link" data-act="nudge" data-k="${k}" data-d="0">${t('nudgeReset')}</button>` : ''}</div>`;
+}
+
 function renderChances() {
   $('#chTitle').textContent = t('chances');
   $('#chNote').textContent = t('chNote').replace('{n}', N_SIM.toLocaleString(pref.lang)) + (pref.view === 'book' ? ` ${t('chNoteBook')}` : '');
@@ -338,7 +362,7 @@ function renderChances() {
   const order = Object.keys(C).sort((a, b) => C[b].gold - C[a].gold || C[b].medal - C[a].medal || C[b].SF - C[a].SF || C[a].relegated - C[b].relegated);
   box.innerHTML = `<table class="ch ${SIM.stale ? 'stale' : ''}"><thead><tr><th>Team</th><th>${t('rating')}</th>${cols.map((c) => `<th>${head[c]}</th>`).join('')}</tr></thead><tbody>
     ${order.map((k) => `<tr><td><div class="tn">${flag(k)}<div><b>${esc(team(k))}</b><small>${k} · ${M.teams[k].group}</small></div></div></td>
-      <td>${signed(EV.ratings[k].m)}<small>± ${Math.sqrt(EV.ratings[k].P).toFixed(2)}</small></td>
+      <td>${pref.view === 'book' ? nudgeCtl(k) : ''}${signed(EV.ratings[k].m)}<small>± ${Math.sqrt(EV.ratings[k].P).toFixed(2)}</small></td>
       ${cols.map((c) => `<td class="${C[k][c] === 1 ? 'sure' : ''}">${C[k][c] >= 0.001 && C[k][c] < 1 ? `<b class="o">${priceQ(Q[k][c])}</b>` : '<b class="o none">—</b>'}<small>${pct(C[k][c])}</small></td>`).join('')}</tr>`).join('')}
     </tbody></table>`;
 }
@@ -446,6 +470,7 @@ document.addEventListener('click', (ev) => {
     case 'min': setMinute(g, (CLOCK[g] ?? 0) + +b.dataset.d); break;
     case 'minto': setMinute(g, +b.dataset.v); break;
     case 'line': moveLine(g, b.dataset.k, +b.dataset.d); break;
+    case 'nudge': { const k = b.dataset.k, d = +b.dataset.d; const v = d ? Math.round(((+NUDGE[k] || 0) + d) * 100) / 100 : 0; act(() => store.nudge(k, Math.abs(v) < 1e-9 ? 0 : Math.max(-3, Math.min(3, v)))); break; }
     case 'finaldlg': openFinal(g); break;
     case 'reopen': act(() => store.add({ a: 'reopen', g })); break;
     case 'reset': if (confirm(t('confirmReset'))) act(() => store.add({ a: 'reset', g })); break;
@@ -507,7 +532,7 @@ async function main() {
     catch (err) { console.error(err.code); $('#lerr').textContent = 'Wrong login or password.'; }
   });
   renderAbout();
-  if (firebaseConfig) {
+  if (firebaseConfig && !new URLSearchParams(location.search).has('local')) {  // ?local = private test mode
     try { store = await firebaseStore(); } catch (err) { console.error(err); store = localStore(); toast('Firebase: offline, local mode'); }
   } else store = localStore();
   onData();
