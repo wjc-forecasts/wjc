@@ -2,12 +2,16 @@
  "market": "top_goalscorer",
  "prices_from": "2026-12-25",
  "fullTeams": [
-  "CAN",
-  "USA",
-  "SWE",
-  "FIN",
   "SVK",
-  "CZE"
+  "FIN",
+  "GER",
+  "SWE",
+  "USA",
+  "SUI",
+  "CZE",
+  "LAT",
+  "CAN",
+  "NOR"
  ],
  "note": "Book players: shares fitted to one bookmaker’s top-scorer prices (margin removed). Other squad players: rest of the team’s goals by club scoring.",
  "players": [
@@ -17,15 +21,15 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.1104
+   "share": 0.1105
   },
   {
    "id": "CZE-adam-novotny",
-   "name": "Adam Novotny",
+   "name": "Adam Novotný",
    "team": "CZE",
    "pos": "F",
    "book": true,
-   "share": 0.1487
+   "share": 0.1484
   },
   {
    "id": "CAN-dima-zhilkin",
@@ -33,15 +37,15 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.1049
+   "share": 0.1041
   },
   {
    "id": "CZE-adam-benak",
-   "name": "Adam Benak",
+   "name": "Adam Benák",
    "team": "CZE",
    "pos": "F",
    "book": true,
-   "share": 0.138
+   "share": 0.1372
   },
   {
    "id": "CAN-brady-martin",
@@ -49,7 +53,7 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.0979
+   "share": 0.098
   },
   {
    "id": "CAN-braeden-cootes",
@@ -57,7 +61,7 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.0969
+   "share": 0.0971
   },
   {
    "id": "CZE-vojtech-cihar",
@@ -65,7 +69,7 @@
    "team": "CZE",
    "pos": "F",
    "book": true,
-   "share": 0.1382
+   "share": 0.1375
   },
   {
    "id": "CAN-caleb-desnoyers",
@@ -73,7 +77,7 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.0944
+   "share": 0.0945
   },
   {
    "id": "USA-ethan-wyttenbach",
@@ -81,7 +85,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.1236
+   "share": 0.1235
   },
   {
    "id": "USA-wyatt-cullen",
@@ -89,7 +93,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.1226
+   "share": 0.1224
   },
   {
    "id": "SWE-eddie-genborg",
@@ -97,7 +101,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.121
+   "share": 0.1206
   },
   {
    "id": "CAN-mathis-preston",
@@ -105,7 +109,7 @@
    "team": "CAN",
    "pos": "F",
    "book": true,
-   "share": 0.0885
+   "share": 0.0882
   },
   {
    "id": "USA-mikey-berchild",
@@ -113,7 +117,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.1206
+   "share": 0.1195
   },
   {
    "id": "CZE-tomas-poletin",
@@ -121,15 +125,15 @@
    "team": "CZE",
    "pos": "F",
    "book": true,
-   "share": 0.1271
+   "share": 0.1268
   },
   {
    "id": "CZE-vaclav-nestrasil",
-   "name": "Vaclav Nestrasil",
+   "name": "Václav Nestrašil",
    "team": "CZE",
    "pos": "F",
    "book": true,
-   "share": 0.1255
+   "share": 0.1247
   },
   {
    "id": "SWE-eric-nilson",
@@ -137,7 +141,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.1175
+   "share": 0.1173
   },
   {
    "id": "USA-cullen-potter",
@@ -145,7 +149,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.1088
+   "share": 0.1085
   },
   {
    "id": "FIN-matias-vanhanen",
@@ -153,7 +157,7 @@
    "team": "FIN",
    "pos": "F",
    "book": true,
-   "share": 0.1422
+   "share": 0.1411
   },
   {
    "id": "FIN-oliver-suvanto",
@@ -161,7 +165,7 @@
    "team": "FIN",
    "pos": "F",
    "book": true,
-   "share": 0.1464
+   "share": 0.1456
   },
   {
    "id": "USA-sammy-nelson",
@@ -169,7 +173,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.11
+   "share": 0.1094
   },
   {
    "id": "USA-carter-sanderson",
@@ -177,7 +181,7 @@
    "team": "USA",
    "pos": "F",
    "book": true,
-   "share": 0.1062
+   "share": 0.105
   },
   {
    "id": "FIN-max-westergard",
@@ -193,7 +197,7 @@
    "team": "SVK",
    "pos": "F",
    "book": true,
-   "share": 0.1682
+   "share": 0.1702
   },
   {
    "id": "FIN-jeremi-virtanen",
@@ -201,7 +205,7 @@
    "team": "FIN",
    "pos": "F",
    "book": true,
-   "share": 0.1356
+   "share": 0.1344
   },
   {
    "id": "SVK-tomas-chrenko",
@@ -209,7 +213,7 @@
    "team": "SVK",
    "pos": "F",
    "book": true,
-   "share": 0.1729
+   "share": 0.1722
   },
   {
    "id": "SWE-gustav-hillstrom",
@@ -217,7 +221,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.0995
+   "share": 0.1003
   },
   {
    "id": "SWE-theo-stockselius",
@@ -225,7 +229,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.0997
+   "share": 0.0996
   },
   {
    "id": "SWE-viktor-klingsell",
@@ -233,7 +237,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.0991
+   "share": 0.0981
   },
   {
    "id": "SUI-lars-steiner",
@@ -241,15 +245,15 @@
    "team": "SUI",
    "pos": "F",
    "book": true,
-   "share": 0.1721
+   "share": 0.1714
   },
   {
-   "id": "NOR-tinus-luc-kobler",
-   "name": "Tinus Luc Kobler",
+   "id": "NOR-tinus-luc-koblar",
+   "name": "Tinus Luc Koblar",
    "team": "NOR",
    "pos": "F",
    "book": true,
-   "share": 0.2826
+   "share": 0.2821
   },
   {
    "id": "SWE-alexander-command",
@@ -257,7 +261,7 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.089
+   "share": 0.0883
   },
   {
    "id": "GER-david-lewandowski",
@@ -265,7 +269,7 @@
    "team": "GER",
    "pos": "F",
    "book": true,
-   "share": 0.263
+   "share": 0.2619
   },
   {
    "id": "FIN-jesse-parssinen",
@@ -273,7 +277,7 @@
    "team": "FIN",
    "pos": "F",
    "book": true,
-   "share": 0.1119
+   "share": 0.1134
   },
   {
    "id": "SWE-loke-krantz",
@@ -281,15 +285,15 @@
    "team": "SWE",
    "pos": "F",
    "book": true,
-   "share": 0.0903
+   "share": 0.089
   },
   {
    "id": "FIN-rasmus-kamarainen",
    "name": "Rasmus Kämäräinen",
    "team": "FIN",
-   "pos": "D",
+   "pos": "F",
    "book": true,
-   "share": 0.1177
+   "share": 0.1159
   },
   {
    "id": "SWE-sascha-boumedienne",
@@ -297,7 +301,7 @@
    "team": "SWE",
    "pos": "D",
    "book": true,
-   "share": 0.0898
+   "share": 0.0894
   },
   {
    "id": "GER-timo-kose",
@@ -305,7 +309,7 @@
    "team": "GER",
    "pos": "F",
    "book": true,
-   "share": 0.2584
+   "share": 0.2571
   },
   {
    "id": "NOR-mikkel-eriksen",
@@ -313,111 +317,1207 @@
    "team": "NOR",
    "pos": "F",
    "book": true,
-   "share": 0.2573
+   "share": 0.2554
   },
   {
    "id": "NOR-niklas-aaram-olsen",
-   "name": "Niklas Aaram Olsen",
+   "name": "Niklas Aaram-Olsen",
    "team": "NOR",
    "pos": "F",
    "book": true,
-   "share": 0.246
+   "share": 0.2467
   },
   {
    "id": "LAT-rudolfs-berzkalns",
-   "name": "Rudolfs Berzkalns",
+   "name": "Rūdolfs Bērzkalns",
    "team": "LAT",
    "pos": "F",
    "book": true,
-   "share": 0.1807
+   "share": 0.1796
   },
   {
-   "id": "CAN-beckett-hamilton",
-   "name": "Beckett Hamilton",
-   "team": "CAN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0624
-  },
-  {
-   "id": "CAN-maddox-schultz",
-   "name": "Maddox Schultz",
-   "team": "CAN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0617
-  },
-  {
-   "id": "CAN-maddox-dagenais",
-   "name": "Maddox Dagenais",
-   "team": "CAN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0434
-  },
-  {
-   "id": "CAN-brek-liske",
-   "name": "Brek Liske",
-   "team": "CAN",
+   "id": "SVK-michal-capos",
+   "name": "Michal Capos",
+   "team": "SVK",
    "pos": "D",
    "book": false,
-   "share": 0.0172
+   "share": 0.0105
   },
   {
-   "id": "CAN-daxon-rudolph",
-   "name": "Daxon Rudolph",
-   "team": "CAN",
+   "id": "SVK-jakub-floris",
+   "name": "Jakub Floris",
+   "team": "SVK",
    "pos": "D",
    "book": false,
-   "share": 0.0502
+   "share": 0.0405
   },
   {
-   "id": "CAN-tynan-lawrence",
-   "name": "Tynan Lawrence",
-   "team": "CAN",
+   "id": "SVK-adam-goljer",
+   "name": "Adam Goljer",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0483
+  },
+  {
+   "id": "SVK-adam-kalman",
+   "name": "Adam Kalman",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0125
+  },
+  {
+   "id": "SVK-filip-kovalcik",
+   "name": "Filip Kovalcik",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0175
+  },
+  {
+   "id": "SVK-luka-radivojevic",
+   "name": "Luka Radivojevic",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0017
+  },
+  {
+   "id": "SVK-patrik-rusznyak",
+   "name": "Patrik Rusznyak",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0068
+  },
+  {
+   "id": "SVK-patryk-zubek",
+   "name": "Patryk Zubek",
+   "team": "SVK",
+   "pos": "D",
+   "book": false,
+   "share": 0.0167
+  },
+  {
+   "id": "SVK-ivan-bercik",
+   "name": "Ivan Bercik",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0619
+  },
+  {
+   "id": "SVK-lucian-bernat",
+   "name": "Lucian Bernat",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0311
+  },
+  {
+   "id": "SVK-jan-chovan",
+   "name": "Jan Chovan",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0654
+  },
+  {
+   "id": "SVK-jakub-dubravik",
+   "name": "Jakub Dubravik",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0337
+  },
+  {
+   "id": "SVK-samuel-karsay",
+   "name": "Samuel Karsay",
+   "team": "SVK",
    "pos": "F",
    "book": false,
    "share": 0.0518
   },
   {
-   "id": "CAN-landon-dupont",
-   "name": "Landon DuPont",
-   "team": "CAN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0132
-  },
-  {
-   "id": "CAN-caleb-malhotra",
-   "name": "Caleb Malhotra",
-   "team": "CAN",
+   "id": "SVK-timothy-kazda",
+   "name": "Timothy Kazda",
+   "team": "SVK",
    "pos": "F",
    "book": false,
-   "share": 0.0271
+   "share": 0.0569
   },
   {
-   "id": "CAN-tommy-lafreniere",
-   "name": "Tommy Lafreniere",
-   "team": "CAN",
+   "id": "SVK-ivan-matta",
+   "name": "Ivan Matta",
+   "team": "SVK",
    "pos": "F",
    "book": false,
-   "share": 0.0315
+   "share": 0.0166
   },
   {
-   "id": "CAN-ryan-lin",
-   "name": "Ryan Lin",
-   "team": "CAN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0107
-  },
-  {
-   "id": "CAN-keaton-verhoeff",
-   "name": "Keaton Verhoeff",
-   "team": "CAN",
-   "pos": "D",
+   "id": "SVK-samuel-murin",
+   "name": "Samuel Murin",
+   "team": "SVK",
+   "pos": "F",
    "book": false,
    "share": 0.0112
+  },
+  {
+   "id": "SVK-andreas-straka",
+   "name": "Andreas Straka",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0401
+  },
+  {
+   "id": "SVK-michal-svrcek",
+   "name": "Michal Svrcek",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0543
+  },
+  {
+   "id": "SVK-tobias-tomik",
+   "name": "Tobias Tomik",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0559
+  },
+  {
+   "id": "SVK-lukas-tomka",
+   "name": "Lukas Tomka",
+   "team": "SVK",
+   "pos": "F",
+   "book": false,
+   "share": 0.0241
+  },
+  {
+   "id": "FIN-samu-alalauri",
+   "name": "Samu Alalauri",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0055
+  },
+  {
+   "id": "FIN-lasse-boelius",
+   "name": "Lasse Boelius",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0006
+  },
+  {
+   "id": "FIN-lenni-kokkonen",
+   "name": "Lenni Kokkonen",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0059
+  },
+  {
+   "id": "FIN-jesper-kotajarvi",
+   "name": "Jesper Kotajärvi",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0006
+  },
+  {
+   "id": "FIN-max-laatikainen",
+   "name": "Max Laatikainen",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0166
+  },
+  {
+   "id": "FIN-veeti-ruotsalainen",
+   "name": "Veeti Ruotsalainen",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0262
+  },
+  {
+   "id": "FIN-julius-saari",
+   "name": "Julius Saari",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0048
+  },
+  {
+   "id": "FIN-vertti-svensk",
+   "name": "Vertti Svensk",
+   "team": "FIN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0067
+  },
+  {
+   "id": "FIN-paavo-fugleberg",
+   "name": "Paavo Fugleberg",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0266
+  },
+  {
+   "id": "FIN-oscar-hemming",
+   "name": "Oscar Hemming",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0347
+  },
+  {
+   "id": "FIN-atte-joki",
+   "name": "Atte Joki",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0019
+  },
+  {
+   "id": "FIN-aapo-katavisto",
+   "name": "Aapo Katavisto",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0116
+  },
+  {
+   "id": "FIN-eetu-orpana",
+   "name": "Eetu Orpana",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0074
+  },
+  {
+   "id": "FIN-luca-santala",
+   "name": "Luca Santala",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0328
+  },
+  {
+   "id": "FIN-jere-somervuori",
+   "name": "Jere Somervuori",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0126
+  },
+  {
+   "id": "FIN-anttoni-uronen",
+   "name": "Anttoni Uronen",
+   "team": "FIN",
+   "pos": "F",
+   "book": false,
+   "share": 0.0139
+  },
+  {
+   "id": "GER-max-bleicher",
+   "name": "Max Bleicher",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0108
+  },
+  {
+   "id": "GER-niclas-hempel",
+   "name": "Niclas Hempel",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0091
+  },
+  {
+   "id": "GER-carlos-handel",
+   "name": "Carlos Händel",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0108
+  },
+  {
+   "id": "GER-fabio-kose",
+   "name": "Fabio Kose",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0108
+  },
+  {
+   "id": "GER-felix-kruger",
+   "name": "Felix Krüger",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0091
+  },
+  {
+   "id": "GER-gordejs-radionovs",
+   "name": "Gordejs Radionovs",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.007
+  },
+  {
+   "id": "GER-gregor-stocker",
+   "name": "Gregor Stocker",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0065
+  },
+  {
+   "id": "GER-moritz-warnecke",
+   "name": "Moritz Warnecke",
+   "team": "GER",
+   "pos": "D",
+   "book": false,
+   "share": 0.0108
+  },
+  {
+   "id": "GER-luis-becker",
+   "name": "Luis Becker",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0255
+  },
+  {
+   "id": "GER-max-calce",
+   "name": "Max Calce",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.032
+  },
+  {
+   "id": "GER-gustavs-griva",
+   "name": "Gustavs Griva",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0281
+  },
+  {
+   "id": "GER-rihards-griva",
+   "name": "Rihards Griva",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0398
+  },
+  {
+   "id": "GER-nikita-knaus",
+   "name": "Nikita Knaus",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0335
+  },
+  {
+   "id": "GER-tobias-krestan",
+   "name": "Tobias Krestan",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0398
+  },
+  {
+   "id": "GER-pepino-langmeier",
+   "name": "Pepino Langmeier",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0335
+  },
+  {
+   "id": "GER-elias-schneider",
+   "name": "Elias Schneider",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0305
+  },
+  {
+   "id": "GER-jonas-schwarz",
+   "name": "Jonas Schwarz",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0398
+  },
+  {
+   "id": "GER-maxim-schafer",
+   "name": "Maxim Schäfer",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0305
+  },
+  {
+   "id": "GER-lukas-steinhauser",
+   "name": "Lukas Steinhauser",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0335
+  },
+  {
+   "id": "GER-dustin-willhoft",
+   "name": "Dustin Willhöft",
+   "team": "GER",
+   "pos": "F",
+   "book": false,
+   "share": 0.0398
+  },
+  {
+   "id": "SWE-karl-annborn",
+   "name": "Karl Annborn",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0175
+  },
+  {
+   "id": "SWE-axel-elofsson",
+   "name": "Axel Elofsson",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0076
+  },
+  {
+   "id": "SWE-malte-gustafsson",
+   "name": "Malte Gustafsson",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0007
+  },
+  {
+   "id": "SWE-william-hakansson",
+   "name": "William Håkansson",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0007
+  },
+  {
+   "id": "SWE-rocky-langvardt",
+   "name": "Rocky Langvardt",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0047
+  },
+  {
+   "id": "SWE-liam-pettersson",
+   "name": "Liam Pettersson",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0119
+  },
+  {
+   "id": "SWE-oliver-sjostrom",
+   "name": "Oliver Sjöström",
+   "team": "SWE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0145
+  },
+  {
+   "id": "SWE-morgan-anderberg",
+   "name": "Morgan Anderberg",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0021
+  },
+  {
+   "id": "SWE-milton-gastrin",
+   "name": "Milton Gästrin",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.018
+  },
+  {
+   "id": "SWE-casper-juustovaara-karlsson",
+   "name": "Casper Juustovaara Karlsson",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0021
+  },
+  {
+   "id": "SWE-david-lovgren",
+   "name": "David Lövgren",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0227
+  },
+  {
+   "id": "SWE-bosse-meijer",
+   "name": "Bosse Meijer",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.035
+  },
+  {
+   "id": "SWE-leo-sundqvist",
+   "name": "Leo Sundqvist",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0294
+  },
+  {
+   "id": "SWE-milan-sundstrom",
+   "name": "Milan Sundström",
+   "team": "SWE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0306
+  },
+  {
+   "id": "USA-carter-amico",
+   "name": "Carter Amico",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0287
+  },
+  {
+   "id": "USA-asher-barnett",
+   "name": "Asher Barnett",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0139
+  },
+  {
+   "id": "USA-sean-barnhill",
+   "name": "Sean Barnhill",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0008
+  },
+  {
+   "id": "USA-tommy-bleyl",
+   "name": "Tommy Bleyl",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0008
+  },
+  {
+   "id": "USA-henry-brzustewicz",
+   "name": "Henry Brzustewicz",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0073
+  },
+  {
+   "id": "USA-chase-reid",
+   "name": "Chase Reid",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0217
+  },
+  {
+   "id": "USA-jacob-rombach",
+   "name": "Jacob Rombach",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0008
+  },
+  {
+   "id": "USA-drew-schock",
+   "name": "Drew Schock",
+   "team": "USA",
+   "pos": "D",
+   "book": false,
+   "share": 0.0336
+  },
+  {
+   "id": "USA-jack-hextall",
+   "name": "Jack Hextall",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0164
+  },
+  {
+   "id": "USA-jacob-kvasnicka",
+   "name": "Jacob Kvasnicka",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0397
+  },
+  {
+   "id": "USA-cole-mckinney",
+   "name": "Cole McKinney",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0484
+  },
+  {
+   "id": "USA-l-j-mooney",
+   "name": "L.J. Mooney",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0234
+  },
+  {
+   "id": "USA-teddy-mutryn",
+   "name": "Teddy Mutryn",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0156
+  },
+  {
+   "id": "USA-victor-plante",
+   "name": "Victor Plante",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0192
+  },
+  {
+   "id": "USA-brooks-rogowski",
+   "name": "Brooks Rogowski",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0249
+  },
+  {
+   "id": "USA-mason-west",
+   "name": "Mason West",
+   "team": "USA",
+   "pos": "F",
+   "book": false,
+   "share": 0.0164
+  },
+  {
+   "id": "SUI-simon-bar",
+   "name": "Simon Bär",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0159
+  },
+  {
+   "id": "SUI-laurin-fuhrer",
+   "name": "Laurin Fuhrer",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0122
+  },
+  {
+   "id": "SUI-gael-haas",
+   "name": "Gaël Haas",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0159
+  },
+  {
+   "id": "SUI-nik-lehmann",
+   "name": "Nik Lehmann",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0198
+  },
+  {
+   "id": "SUI-luca-nappiot",
+   "name": "Luca Nappiot",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0145
+  },
+  {
+   "id": "SUI-elia-pedrotti",
+   "name": "Elia Pedrotti",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0138
+  },
+  {
+   "id": "SUI-guus-van-der-kaaij",
+   "name": "Guus Van der Kaaij",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0198
+  },
+  {
+   "id": "SUI-dennis-van-gessel",
+   "name": "Dennis Van Gessel",
+   "team": "SUI",
+   "pos": "D",
+   "book": false,
+   "share": 0.0122
+  },
+  {
+   "id": "SUI-niklas-aebli",
+   "name": "Niklas Aebli",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0443
+  },
+  {
+   "id": "SUI-mike-aeschlimann",
+   "name": "Mike Aeschlimann",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0582
+  },
+  {
+   "id": "SUI-thierry-andrey",
+   "name": "Thierry Andrey",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0504
+  },
+  {
+   "id": "SUI-anton-besanidis",
+   "name": "Anton Besanidis",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0582
+  },
+  {
+   "id": "SUI-marc-bissig",
+   "name": "Marc Bissig",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0504
+  },
+  {
+   "id": "SUI-lionel-dedial",
+   "name": "Lionel Dedial",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0582
+  },
+  {
+   "id": "SUI-noah-franzina",
+   "name": "Noah Franzina",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0409
+  },
+  {
+   "id": "SUI-sol-fueter",
+   "name": "Sol Fueter",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0443
+  },
+  {
+   "id": "SUI-cyrill-henry",
+   "name": "Cyrill Henry",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.073
+  },
+  {
+   "id": "SUI-jan-kneubuhler",
+   "name": "Jan Kneubühler",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0504
+  },
+  {
+   "id": "SUI-jonah-neuenschwander",
+   "name": "Jonah Neuenschwander",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.073
+  },
+  {
+   "id": "SUI-maxime-sauthier",
+   "name": "Maxime Sauthier",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0531
+  },
+  {
+   "id": "SUI-florian-schenk",
+   "name": "Florian Schenk",
+   "team": "SUI",
+   "pos": "F",
+   "book": false,
+   "share": 0.0504
+  },
+  {
+   "id": "CZE-vladimir-dravecky",
+   "name": "Vladimír Dravecký",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0205
+  },
+  {
+   "id": "CZE-lukas-kachlir",
+   "name": "Lukas Kachlir",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0224
+  },
+  {
+   "id": "CZE-jiri-kamas",
+   "name": "Jiří Kamas",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0096
+  },
+  {
+   "id": "CZE-matyas-michalek",
+   "name": "Matyas Michalek",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0057
+  },
+  {
+   "id": "CZE-radim-mrtka",
+   "name": "Radim Mrtka",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0049
+  },
+  {
+   "id": "CZE-ondrej-ruml",
+   "name": "Ondřej Ruml",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.02
+  },
+  {
+   "id": "CZE-jakub-vanecek",
+   "name": "Jakub Vaněček",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0118
+  },
+  {
+   "id": "CZE-teodor-vapenik",
+   "name": "Teodor Vápeník",
+   "team": "CZE",
+   "pos": "D",
+   "book": false,
+   "share": 0.0121
+  },
+  {
+   "id": "CZE-jakub-frolo",
+   "name": "Jakub Frolo",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0211
+  },
+  {
+   "id": "CZE-matous-jan-kucharcik",
+   "name": "Matous Jan Kucharcik",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.04
+  },
+  {
+   "id": "CZE-jakub-lev",
+   "name": "Jakub Lev",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0173
+  },
+  {
+   "id": "CZE-vit-macek",
+   "name": "Vít Macek",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0209
+  },
+  {
+   "id": "CZE-dominik-ripa",
+   "name": "Dominik Ripa",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0123
+  },
+  {
+   "id": "CZE-viktor-samal",
+   "name": "Viktor Samal",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0345
+  },
+  {
+   "id": "CZE-michal-sebesta",
+   "name": "Michal Sebesta",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0124
+  },
+  {
+   "id": "CZE-petr-tomek",
+   "name": "Petr Tomek",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0322
+  },
+  {
+   "id": "CZE-vit-zahejsky",
+   "name": "Vít Záhejský",
+   "team": "CZE",
+   "pos": "F",
+   "book": false,
+   "share": 0.0278
+  },
+  {
+   "id": "LAT-reinis-auzins",
+   "name": "Reinis Auzins",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0577
+  },
+  {
+   "id": "LAT-reinholds-circenis",
+   "name": "Reinholds Circenis",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0081
+  },
+  {
+   "id": "LAT-leonards-aleksandrs-grundmanis",
+   "name": "Leonards Aleksandrs Grundmanis",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0276
+  },
+  {
+   "id": "LAT-adrians-klavins",
+   "name": "Adrians Klavins",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0022
+  },
+  {
+   "id": "LAT-oskars-luks",
+   "name": "Oskars Lūks",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0022
+  },
+  {
+   "id": "LAT-herberts-laugalis",
+   "name": "Herberts Laugalis",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0022
+  },
+  {
+   "id": "LAT-ricards-lisovskis",
+   "name": "Ricards Lisovskis",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0022
+  },
+  {
+   "id": "LAT-rolands-naglis",
+   "name": "Rolands Naglis",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0229
+  },
+  {
+   "id": "LAT-krisjanis-sarts",
+   "name": "Krisjanis Sarts",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0203
+  },
+  {
+   "id": "LAT-markuss-saviels",
+   "name": "Markuss Saviels",
+   "team": "LAT",
+   "pos": "D",
+   "book": false,
+   "share": 0.0166
+  },
+  {
+   "id": "LAT-magnuss-avotins",
+   "name": "Magnuss Avotins",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0114
+  },
+  {
+   "id": "LAT-karlis-flugins",
+   "name": "Karlis Flugins",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.1164
+  },
+  {
+   "id": "LAT-roberts-freidenfelds",
+   "name": "Roberts Freidenfelds",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0178
+  },
+  {
+   "id": "LAT-martins-klaucans",
+   "name": "Martins Klaucans",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0628
+  },
+  {
+   "id": "LAT-andrejs-losans",
+   "name": "Andrejs Losans",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0321
+  },
+  {
+   "id": "LAT-roberts-naudins",
+   "name": "Roberts Naudiņš",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0375
+  },
+  {
+   "id": "LAT-kristers-obuks",
+   "name": "Kristers Obuks",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0195
+  },
+  {
+   "id": "LAT-roberts-polis",
+   "name": "Roberts Polis",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0375
+  },
+  {
+   "id": "LAT-daniels-reidzans",
+   "name": "Daniels Reidzans",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0828
+  },
+  {
+   "id": "LAT-stefans-rots",
+   "name": "Stefans Rots",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.046
+  },
+  {
+   "id": "LAT-daniels-serkins",
+   "name": "Daniels Serkins",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0638
+  },
+  {
+   "id": "LAT-karlis-tamenieks",
+   "name": "Karlis Tamenieks",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0273
+  },
+  {
+   "id": "LAT-davids-tarvids",
+   "name": "Dāvids Tarvids",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0644
+  },
+  {
+   "id": "LAT-henrijs-upenieks",
+   "name": "Henrijs Upenieks",
+   "team": "LAT",
+   "pos": "F",
+   "book": false,
+   "share": 0.0391
   },
   {
    "id": "CAN-carson-carels",
@@ -428,12 +1528,28 @@
    "share": 0.0008
   },
   {
-   "id": "CAN-jack-nesbitt",
-   "name": "Jack Nesbitt",
+   "id": "CAN-landon-dupont",
+   "name": "Landon DuPont",
    "team": "CAN",
-   "pos": "F",
+   "pos": "D",
    "book": false,
-   "share": 0.0252
+   "share": 0.0138
+  },
+  {
+   "id": "CAN-ryan-lin",
+   "name": "Ryan Lin",
+   "team": "CAN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0112
+  },
+  {
+   "id": "CAN-brek-liske",
+   "name": "Brek Liske",
+   "team": "CAN",
+   "pos": "D",
+   "book": false,
+   "share": 0.0165
   },
   {
    "id": "CAN-cameron-reid",
@@ -444,668 +1560,228 @@
    "share": 0.0008
   },
   {
-   "id": "USA-brooks-rogowski",
-   "name": "Brooks Rogowski",
-   "team": "USA",
-   "pos": "F",
-   "book": false,
-   "share": 0.0266
-  },
-  {
-   "id": "USA-cole-mckinney",
-   "name": "Cole McKinney",
-   "team": "USA",
-   "pos": "F",
-   "book": false,
-   "share": 0.0473
-  },
-  {
-   "id": "USA-drew-schock",
-   "name": "Drew Schock",
-   "team": "USA",
+   "id": "CAN-daxon-rudolph",
+   "name": "Daxon Rudolph",
+   "team": "CAN",
    "pos": "D",
    "book": false,
-   "share": 0.0328
+   "share": 0.053
   },
   {
-   "id": "USA-jacob-kvasnicka",
-   "name": "Jacob Kvasnicka",
-   "team": "USA",
-   "pos": "F",
-   "book": false,
-   "share": 0.0388
-  },
-  {
-   "id": "USA-carter-amico",
-   "name": "Carter Amico",
-   "team": "USA",
+   "id": "CAN-keaton-verhoeff",
+   "name": "Keaton Verhoeff",
+   "team": "CAN",
    "pos": "D",
    "book": false,
-   "share": 0.028
+   "share": 0.0118
   },
   {
-   "id": "USA-chase-reid",
-   "name": "Chase Reid",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0212
-  },
-  {
-   "id": "USA-victor-plante",
-   "name": "Victor Plante",
-   "team": "USA",
+   "id": "CAN-maddox-dagenais",
+   "name": "Maddox Dagenais",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.0189
+   "share": 0.0379
   },
   {
-   "id": "USA-tommy-bleyl",
-   "name": "Tommy Bleyl",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0009
-  },
-  {
-   "id": "USA-l-j-mooney",
-   "name": "L.J. Mooney",
-   "team": "USA",
+   "id": "CAN-beckett-hamilton",
+   "name": "Beckett Hamilton",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.023
+   "share": 0.0601
   },
   {
-   "id": "USA-jack-hextall",
-   "name": "Jack Hextall",
-   "team": "USA",
+   "id": "CAN-tommy-lafreniere",
+   "name": "Tommy Lafrenière",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.0162
+   "share": 0.033
   },
   {
-   "id": "USA-teddy-mutryn",
-   "name": "Teddy Mutryn",
-   "team": "USA",
+   "id": "CAN-tynan-lawrence",
+   "name": "Tynan Lawrence",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.0154
+   "share": 0.0545
   },
   {
-   "id": "USA-asher-barnett",
-   "name": "Asher Barnett",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0136
-  },
-  {
-   "id": "USA-henry-brzustewicz",
-   "name": "Henry Brzustewicz",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0077
-  },
-  {
-   "id": "USA-mason-west",
-   "name": "Mason West",
-   "team": "USA",
+   "id": "CAN-caleb-malhotra",
+   "name": "Caleb Malhotra",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.0162
+   "share": 0.0284
   },
   {
-   "id": "USA-sean-barnhill",
-   "name": "Sean Barnhill",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0009
-  },
-  {
-   "id": "USA-jacob-rombach",
-   "name": "Jacob Rombach",
-   "team": "USA",
-   "pos": "D",
-   "book": false,
-   "share": 0.0009
-  },
-  {
-   "id": "SWE-milan-sundstrom",
-   "name": "Milan Sundström",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0309
-  },
-  {
-   "id": "SWE-axel-elofsson",
-   "name": "Axel Elofsson",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0077
-  },
-  {
-   "id": "SWE-leo-sundqvist",
-   "name": "Leo Sundqvist",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0298
-  },
-  {
-   "id": "SWE-david-lovgren",
-   "name": "David Lövgren",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0165
-  },
-  {
-   "id": "SWE-rocky-langvardt",
-   "name": "Rocky Langvardt",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0064
-  },
-  {
-   "id": "SWE-bosse-meijer",
-   "name": "Bosse Meijer",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.037
-  },
-  {
-   "id": "SWE-liam-pettersson",
-   "name": "Liam Pettersson",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0126
-  },
-  {
-   "id": "SWE-oliver-sjostrom",
-   "name": "Oliver Sjöström",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0153
-  },
-  {
-   "id": "SWE-william-hakansson",
-   "name": "William Håkansson",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0008
-  },
-  {
-   "id": "SWE-malte-gustafsson",
-   "name": "Malte Gustafsson",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0008
-  },
-  {
-   "id": "SWE-karl-annborn",
-   "name": "Karl Annborn",
-   "team": "SWE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0123
-  },
-  {
-   "id": "SWE-milton-gastrin",
-   "name": "Milton Gästrin",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0192
-  },
-  {
-   "id": "SWE-morgan-anderberg",
-   "name": "Morgan Anderberg",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0024
-  },
-  {
-   "id": "SWE-casper-juustovaara-karlsson",
-   "name": "Casper Juustovaara Karlsson",
-   "team": "SWE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0024
-  },
-  {
-   "id": "FIN-paavo-fugleberg",
-   "name": "Paavo Fugleberg",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0345
-  },
-  {
-   "id": "FIN-luca-santala",
-   "name": "Luca Santala",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0381
-  },
-  {
-   "id": "FIN-oscar-hemming",
-   "name": "Oscar Hemming",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.037
-  },
-  {
-   "id": "FIN-leevi-kokkonen",
-   "name": "Leevi Kokkonen",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0076
-  },
-  {
-   "id": "FIN-julius-saari",
-   "name": "Julius Saari",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.007
-  },
-  {
-   "id": "FIN-veeti-ruotsalainen",
-   "name": "Veeti Ruotsalainen",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0141
-  },
-  {
-   "id": "FIN-anttoni-uronen",
-   "name": "Anttoni Uronen",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0085
-  },
-  {
-   "id": "FIN-jere-somervuori",
-   "name": "Jere Somervuori",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0134
-  },
-  {
-   "id": "FIN-max-laatikainen",
-   "name": "Max Laatikainen",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0091
-  },
-  {
-   "id": "FIN-aapo-katavisto",
-   "name": "Aapo Katavisto",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.0125
-  },
-  {
-   "id": "FIN-lasse-boelius",
-   "name": "Lasse Boelius",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0007
-  },
-  {
-   "id": "FIN-vertti-suvoki",
-   "name": "Vertti Suvoki",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0071
-  },
-  {
-   "id": "FIN-samu-alalauri",
-   "name": "Samu Alalauri",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0059
-  },
-  {
-   "id": "FIN-eetu-orpana",
-   "name": "Eetu Orpana",
-   "team": "FIN",
-   "pos": "F",
-   "book": false,
-   "share": 0.008
-  },
-  {
-   "id": "FIN-jasper-kotajarvi",
-   "name": "Jasper Kotajärvi",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0007
-  },
-  {
-   "id": "FIN-atte-joki",
-   "name": "Atte Joki",
-   "team": "FIN",
-   "pos": "D",
-   "book": false,
-   "share": 0.0007
-  },
-  {
-   "id": "SVK-tobias-tomik",
-   "name": "Tobias Tomik",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0611
-  },
-  {
-   "id": "SVK-jan-chovan",
-   "name": "Jan Chovan",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0714
-  },
-  {
-   "id": "SVK-filip-kovalcik",
-   "name": "Filip Kovalcik",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.021
-  },
-  {
-   "id": "SVK-adam-goljer",
-   "name": "Adam Goljer",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0527
-  },
-  {
-   "id": "SVK-michal-svrcek",
-   "name": "Michal Svrcek",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0593
-  },
-  {
-   "id": "SVK-samuel-kamay",
-   "name": "Samuel Kamay",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0565
-  },
-  {
-   "id": "SVK-luka-radivojevic",
-   "name": "Luka Radivojevic",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0019
-  },
-  {
-   "id": "SVK-timothy-kanda",
-   "name": "Timothy Kanda",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0622
-  },
-  {
-   "id": "SVK-jakub-dubravik",
-   "name": "Jakub Dubravik",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0368
-  },
-  {
-   "id": "SVK-patryk-zubek",
-   "name": "Patryk Zubek",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0142
-  },
-  {
-   "id": "SVK-andreas-straka",
-   "name": "Andreas Straka",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0481
-  },
-  {
-   "id": "SVK-lucian-bernat",
-   "name": "Lucian Bernat",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.034
-  },
-  {
-   "id": "SVK-samuel-murin",
-   "name": "Samuel Murin",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0122
-  },
-  {
-   "id": "SVK-patrik-kusmiak",
-   "name": "Patrik Kusmiak",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0112
-  },
-  {
-   "id": "SVK-ivan-berciik",
-   "name": "Ivan Berciik",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0257
-  },
-  {
-   "id": "SVK-adam-kalman",
-   "name": "Adam Kalman",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0137
-  },
-  {
-   "id": "SVK-jakub-florio",
-   "name": "Jakub Florio",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.021
-  },
-  {
-   "id": "SVK-ivan-matta",
-   "name": "Ivan Matta",
-   "team": "SVK",
-   "pos": "F",
-   "book": false,
-   "share": 0.0181
-  },
-  {
-   "id": "SVK-lukas-tomka",
-   "name": "Lukas Tomka",
-   "team": "SVK",
+   "id": "CAN-jack-nesbitt",
+   "name": "Jack Nesbitt",
+   "team": "CAN",
    "pos": "F",
    "book": false,
    "share": 0.0264
   },
   {
-   "id": "SVK-michal-capos",
-   "name": "Michal Capos",
-   "team": "SVK",
-   "pos": "D",
-   "book": false,
-   "share": 0.0114
-  },
-  {
-   "id": "CZE-jakub-lev",
-   "name": "Jakub Lev",
-   "team": "CZE",
+   "id": "CAN-maddox-schultz",
+   "name": "Maddox Schultz",
+   "team": "CAN",
    "pos": "F",
    "book": false,
-   "share": 0.0149
+   "share": 0.0595
   },
   {
-   "id": "CZE-vladimir-dravecky",
-   "name": "Vladimir Dravecky",
-   "team": "CZE",
+   "id": "NOR-sondre-berg",
+   "name": "Sondre Berg",
+   "team": "NOR",
    "pos": "D",
    "book": false,
-   "share": 0.0227
+   "share": 0.007
   },
   {
-   "id": "CZE-michal-sebesta",
-   "name": "Michal Sebesta",
-   "team": "CZE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0108
-  },
-  {
-   "id": "CZE-jakub-fritz",
-   "name": "Jakub Fritz",
-   "team": "CZE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0234
-  },
-  {
-   "id": "CZE-vit-zahejsky",
-   "name": "Vit Zahejsky",
-   "team": "CZE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0307
-  },
-  {
-   "id": "CZE-viktor-samal",
-   "name": "Viktor Samal",
-   "team": "CZE",
-   "pos": "F",
-   "book": false,
-   "share": 0.0201
-  },
-  {
-   "id": "CZE-ondrej-rumi",
-   "name": "Ondrej Rumi",
-   "team": "CZE",
+   "id": "NOR-axel-eker-christoffersen",
+   "name": "Axel Eker Christoffersen",
+   "team": "NOR",
    "pos": "D",
    "book": false,
-   "share": 0.0222
+   "share": 0.0023
   },
   {
-   "id": "CZE-matyas-kucharcik",
-   "name": "Matyas Kucharcik",
-   "team": "CZE",
+   "id": "NOR-noah-sand-gagnas",
+   "name": "Noah Sandø Gagnås",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.0006
+  },
+  {
+   "id": "NOR-alexander-moltu-kj-nig",
+   "name": "Alexander Moltu Kjønig",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.0006
+  },
+  {
+   "id": "NOR-fredrik-tunge-lunde",
+   "name": "Fredrik Tunge Lunde",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.0006
+  },
+  {
+   "id": "NOR-marius-maattanen",
+   "name": "Marius Määttänen",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.0026
+  },
+  {
+   "id": "NOR-nils-sunde",
+   "name": "Nils Sunde",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.003
+  },
+  {
+   "id": "NOR-philip-tollefsen",
+   "name": "Philip Tollefsen",
+   "team": "NOR",
+   "pos": "D",
+   "book": false,
+   "share": 0.0096
+  },
+  {
+   "id": "NOR-niclas-kylevik-ekeland",
+   "name": "Niclas Kylevik Ekeland",
+   "team": "NOR",
    "pos": "F",
    "book": false,
-   "share": 0.0406
+   "share": 0.02
   },
   {
-   "id": "CZE-lukas-kachlir",
-   "name": "Lukas Kachlir",
-   "team": "CZE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0248
-  },
-  {
-   "id": "CZE-jakub-vanecek",
-   "name": "Jakub Vanecek",
-   "team": "CZE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0131
-  },
-  {
-   "id": "CZE-jiri-kamas",
-   "name": "Jiri Kamas",
-   "team": "CZE",
-   "pos": "D",
-   "book": false,
-   "share": 0.0106
-  },
-  {
-   "id": "CZE-petr-tomek",
-   "name": "Petr Tomek",
-   "team": "CZE",
+   "id": "NOR-jonas-frostestad-gulbrandsen",
+   "name": "Jonas Frostestad Gulbrandsen",
+   "team": "NOR",
    "pos": "F",
    "book": false,
-   "share": 0.0356
+   "share": 0.0091
   },
   {
-   "id": "CZE-vit-macek",
-   "name": "Vit Macek",
-   "team": "CZE",
+   "id": "NOR-elis-hansson",
+   "name": "Elis Hansson",
+   "team": "NOR",
    "pos": "F",
    "book": false,
-   "share": 0.0193
+   "share": 0.0367
   },
   {
-   "id": "CZE-dominik-ripa",
-   "name": "Dominik Ripa",
-   "team": "CZE",
+   "id": "NOR-birk-hjelmas",
+   "name": "Birk Hjelmås",
+   "team": "NOR",
    "pos": "F",
    "book": false,
-   "share": 0.0136
+   "share": 0.0083
   },
   {
-   "id": "CZE-teodor-vapenik",
-   "name": "Teodor Vapenik",
-   "team": "CZE",
-   "pos": "D",
+   "id": "NOR-ola-hyldmo",
+   "name": "Ola Hyldmo",
+   "team": "NOR",
+   "pos": "F",
    "book": false,
-   "share": 0.0111
+   "share": 0.0088
   },
   {
-   "id": "CZE-matyas-michalek",
-   "name": "Matyas Michalek",
-   "team": "CZE",
-   "pos": "D",
+   "id": "NOR-august-jones-nilsson",
+   "name": "August Jones-Nilsson",
+   "team": "NOR",
+   "pos": "F",
    "book": false,
-   "share": 0.0035
+   "share": 0.0141
   },
   {
-   "id": "CZE-radim-mrtka",
-   "name": "Radim Mrtka",
-   "team": "CZE",
-   "pos": "D",
+   "id": "NOR-casper-kj-lmoen",
+   "name": "Casper Kjølmoen",
+   "team": "NOR",
+   "pos": "F",
    "book": false,
-   "share": 0.0054
+   "share": 0.0212
+  },
+  {
+   "id": "NOR-mathias-wetlesen-lierhagen",
+   "name": "Mathias Wetlesen Lierhagen",
+   "team": "NOR",
+   "pos": "F",
+   "book": false,
+   "share": 0.0057
+  },
+  {
+   "id": "NOR-tobias-aase-stensland",
+   "name": "Tobias Aase Stensland",
+   "team": "NOR",
+   "pos": "F",
+   "book": false,
+   "share": 0.0252
+  },
+  {
+   "id": "NOR-romeo-edvardsen-s-rensen",
+   "name": "Romeo Edvardsen Sørensen",
+   "team": "NOR",
+   "pos": "F",
+   "book": false,
+   "share": 0.0293
+  },
+  {
+   "id": "NOR-linus-loob-trygg",
+   "name": "Linus Loob Trygg",
+   "team": "NOR",
+   "pos": "F",
+   "book": false,
+   "share": 0.0112
   }
  ]
 }
